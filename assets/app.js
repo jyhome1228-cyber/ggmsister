@@ -1,0 +1,8 @@
+'use strict';
+const programs=[['상담차트 판독법 & 재생프로그램','상담차트 해석과 실기 교육'],['상담차트 판독법 & 근막 테크닉','고객 상담과 근막 관리 실기'],['테라노바 EMS 바디케어','기기 이해와 실전 바디케어 응용'],['문제성 피부 건강미 테크닉','문제성 피부 관리 교육'],['기업 협업 세미나','에스테틱 브랜드와 함께하는 교육']];
+const past=[['08.24','대구','상담차트 판독법 + 재생프로그램 실기','프로핏 · 연도 확인 필요'],['09.21','대구','상담차트 판독법 + 재생프로그램 실기 2차 앵콜','프로핏 · 연도 확인 필요'],['10.07','부산','엘코스메틱 세미나',''],['10.20','미확인','리시 컴퍼니 세미나','지역 확인 필요'],['11.02','대구','테라노바 EMS 바디케어 세미나',''],['11.03','광주','상담차트 판독법 + 근막 테크닉 세미나','뷰티슬림'],['11.23','부산','테라노바 EMS 바디케어 세미나','']];
+const future=[['2026.12.14','대구','문제성 피부 건강미 테크닉','예정'],['2027.01.11','부산','TALK. TOUCH. TECH.','L COSMETIC · 예정']];
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+function events(root,items){root.replaceChildren();for(const [date,city,title,note] of items){const r=el('article','','event'),d=el('div');d.append(el('strong',title));if(note)d.append(el('small',note));r.append(el('time',date),el('span',city),d);root.append(r)}}
+for(const [title,desc] of programs){const p=el('article','','program');p.append(el('h3',title),el('p',desc));document.querySelector('#programs').append(p)}
+const history=document.querySelector('#history'),filters=document.querySelector('#filters');for(const city of ['전체',...new Set(past.map(x=>x[1]))]){const b=el('button',city);b.type='button';b.setAttribute('aria-pressed',String(city==='전체'));b.addEventListener('click',()=>{for(const other of filters.children)other.setAttribute('aria-pressed',String(other===b));events(history,past.filter(x=>city==='전체'||x[1]===city).slice().reverse())});filters.append(b)}events(history,past.slice().reverse());events(document.querySelector('#upcoming'),future);
