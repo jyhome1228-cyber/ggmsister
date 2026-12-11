@@ -119,3 +119,20 @@ function renderArchive(){
 }
 for(const city of ['전체',...new Set(archiveRecords.map(x=>x.city))]){const b=el('button',city);b.type='button';b.setAttribute('aria-pressed',String(city==='전체'));b.addEventListener('click',()=>{cityFilter=city;for(const other of filters.children)other.setAttribute('aria-pressed',String(other===b));renderArchive()});filters.append(b)}
 yearSelect.addEventListener('change',renderArchive);programSelect.addEventListener('change',renderArchive);search.addEventListener('input',renderArchive);renderArchive();events(document.querySelector('#upcoming'),future);
+
+/* S06 review catalogue */
+const reviewRows=(window.GGM_PUBLIC_REVIEWS||[]).filter(x=>x.approved===true&&x.id&&x.excerpt&&archiveRecords.some(e=>e.id===x.eventId));
+const reviewEvent=document.querySelector('#review-event'),reviewTopic=document.querySelector('#review-topic'),reviewList=document.querySelector('#review-list'),reviewCount=document.querySelector('#review-count'),reviewMore=document.querySelector('#review-more'),reviewDialog=document.querySelector('#review-dialog');
+let reviewLimit=9,featuredIndex=0,reviewTrigger=null;
+for(const e of archiveRecords){const o=el('option',e.date+' · '+e.city+' · '+e.title);o.value=e.id;reviewEvent.append(o)}
+for(const t of window.GGM_REVIEW_TOPICS||[]){const o=el('option',t);o.value=t;reviewTopic.append(o)}
+function reviewLabel(x){const e=archiveRecords.find(e=>e.id===x.eventId);return e.city+' · '+e.title+' · '+e.date}
+function openReview(x,trigger){reviewTrigger=trigger;const root=document.querySelector('#review-detail');root.replaceChildren();const title=el('h3','수강생 후기');title.id='review-dialog-title';root.append(title,el('p',reviewLabel(x),'note'),el('blockquote',x.body||x.excerpt),el('p',x.attribution||'세미나 참여자','note'));for(const src of x.images||[]){const img=el('img');img.src=src;img.alt='공개 동의를 받은 익명 후기 이미지';img.loading='lazy';root.append(img)}reviewDialog.showModal()}
+document.querySelector('#review-close').addEventListener('click',()=>reviewDialog.close());reviewDialog.addEventListener('close',()=>{if(reviewTrigger&&document.contains(reviewTrigger))reviewTrigger.focus({preventScroll:true})});
+function reviewCard(x){const card=el('article','','review-card');card.append(el('p',x.topic,'eyebrow'),el('blockquote',x.excerpt),el('p',x.attribution||'세미나 참여자','review-attribution'),el('p',reviewLabel(x),'note'));const b=el('button','후기 전문 보기');b.type='button';b.addEventListener('click',()=>openReview(x,b));card.append(b);return card}
+function renderReviews(){const rows=reviewRows.filter(x=>(!reviewEvent.value||x.eventId===reviewEvent.value)&&(!reviewTopic.value||x.topic===reviewTopic.value));reviewList.replaceChildren();reviewCount.textContent='공개 후기 '+rows.length+'건';reviewMore.hidden=rows.length<=reviewLimit;if(!rows.length){reviewList.append(el('p',reviewRows.length?'선택한 조건에 맞는 후기가 없습니다.':'수강생 후기 자료는 확인 및 공개 준비 중입니다.','review-empty'));return}for(const x of rows.slice(0,reviewLimit))reviewList.append(reviewCard(x))}
+for(const select of [reviewEvent,reviewTopic])select.addEventListener('change',()=>{reviewLimit=9;renderReviews()});reviewMore.addEventListener('click',()=>{reviewLimit+=9;renderReviews()});
+const featured=reviewRows.filter(x=>x.featured).slice(0,6);
+function renderFeatured(){document.querySelector('#review-featured').hidden=!featured.length;if(!featured.length)return;document.querySelector('#review-highlight').replaceChildren(reviewCard(featured[featuredIndex]));for(const id of ['review-prev','review-next'])document.querySelector('#'+id).disabled=featured.length<2}
+document.querySelector('#review-prev').addEventListener('click',()=>{if(featured.length){featuredIndex=(featuredIndex+featured.length-1)%featured.length;renderFeatured()}});document.querySelector('#review-next').addEventListener('click',()=>{if(featured.length){featuredIndex=(featuredIndex+1)%featured.length;renderFeatured()}});
+renderReviews();renderFeatured();
