@@ -80,4 +80,42 @@ for(const p of programs){
  if(p.id==='ems'){const a=el('a','수강 후기 보기','text-link');a.href='#reviews';body.append(a);}
  detail.append(body);card.append(intro,detail);document.querySelector('#programs').append(card);
 }
-const history=document.querySelector('#history'),filters=document.querySelector('#filters');for(const city of ['전체',...new Set(past.map(x=>x[1]))]){const b=el('button',city);b.type='button';b.setAttribute('aria-pressed',String(city==='전체'));b.addEventListener('click',()=>{for(const other of filters.children)other.setAttribute('aria-pressed',String(other===b));events(history,past.filter(x=>city==='전체'||x[1]===city).slice().reverse())});filters.append(b)}events(history,past.slice().reverse());events(document.querySelector('#upcoming'),future);
+
+const archiveMeta=[
+{id:'profit-0824',year:null,program:'consultation',partner:'프로핏'},
+{id:'profit-0921',year:null,program:'consultation',partner:'프로핏'},
+{id:'lcosmetic-1007',year:2026,program:'collab',partner:'엘코스메틱'},
+{id:'rici-1020',year:2026,program:'collab',partner:'리시 컴퍼니'},
+{id:'daegu-ems-1102',year:2026,program:'ems'},
+{id:'gwangju-1103',year:2026,program:'fascia',partner:'뷰티슬림'},
+{id:'busan-ems-1123',year:2026,program:'ems',reviewPending:true}
+];
+const archiveRecords=past.map(([date,city,title,note],i)=>({...archiveMeta[i],date,city,title,note,poster:null,photos:[],reviewIds:[]}));
+const history=document.querySelector('#history'),filters=document.querySelector('#filters'),yearSelect=document.querySelector('#archive-year'),programSelect=document.querySelector('#archive-program'),search=document.querySelector('#archive-search'),count=document.querySelector('#archive-count'),dialog=document.querySelector('#archive-dialog'),detailRoot=document.querySelector('#archive-detail');
+let cityFilter='전체',lastTrigger=null;
+for(const p of programs){const o=el('option',p.name);o.value=p.id;programSelect.append(o)}
+function showRecord(record,trigger){
+ lastTrigger=trigger;detailRoot.replaceChildren();
+ const title=el('h3',record.title);title.id='archive-dialog-title';
+ detailRoot.append(el('p',(record.year?record.year+'년 · ':'연도 확인 중 · ')+record.date+' · '+record.city,'archive-date'),title);
+ if(record.note)detailRoot.append(el('p',record.note,'note'));
+ const program=programs.find(p=>p.id===record.program);
+ if(record.partner)detailRoot.append(el('p','협력사: '+record.partner));
+ if(program){detailRoot.append(el('h4','관련 교육 프로그램'),el('p',program.desc));const a=el('a','교육 프로그램 보기','text-link');a.href='#program-'+program.id;a.addEventListener('click',()=>{dialog.close();document.querySelector(a.getAttribute('href')+' details').open=true});detailRoot.append(a)}
+ if(record.poster||record.photos.length){const gallery=el('div','','archive-gallery');for(const src of [record.poster,...record.photos].filter(Boolean)){const img=el('img');img.src=src;img.alt=record.title+' 교육 자료';img.loading='lazy';gallery.append(img)}detailRoot.append(el('h4','교육 현장'),gallery)}else{detailRoot.append(el('h4','교육 현장'),el('p','포스터 및 현장 사진 준비 중','note'))}
+ if(record.reviewPending){detailRoot.append(el('h4','수강생 후기'),el('p','후기 자료를 검수하고 있습니다.','note'));const a=el('a','후기 영역 보기','text-link');a.href='#reviews';a.addEventListener('click',()=>dialog.close());detailRoot.append(a)}
+ dialog.showModal();
+}
+document.querySelector('#archive-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{if(lastTrigger&&document.contains(lastTrigger))lastTrigger.focus({preventScroll:true})});
+function renderArchive(){
+ const q=search.value.trim().toLocaleLowerCase();
+ const rows=archiveRecords.filter(x=>(cityFilter==='전체'||x.city===cityFilter)&&(!yearSelect.value||(yearSelect.value==='unknown'?x.year===null:String(x.year)===yearSelect.value))&&(!programSelect.value||x.program===programSelect.value)&&(!q||[x.title,x.city,x.partner,x.date].join(' ').toLocaleLowerCase().includes(q))).slice().reverse();
+ history.replaceChildren();count.textContent=rows.length+'건의 교육 기록';
+ if(!rows.length){history.append(el('p','조건에 맞는 교육 기록이 없습니다.','archive-empty'));return}
+ for(const x of rows){const item=el('article','','archive-entry'),date=el('div','','archive-date-block'),copy=el('div','','archive-copy'),b=el('button','상세 보기','archive-button');
+ date.append(el('small',x.year?String(x.year)+' · 잠정':'연도 확인 중'),el('strong',x.date));
+ copy.append(el('p',x.city+(x.partner?' · '+x.partner:''),'archive-city'),el('h3',x.title));if(x.note)copy.append(el('p',x.note,'note'));
+ b.type='button';b.setAttribute('aria-label',x.title+' '+x.date+' 상세 보기');b.addEventListener('click',()=>showRecord(x,b));item.append(date,copy,b);history.append(item);}
+}
+for(const city of ['전체',...new Set(archiveRecords.map(x=>x.city))]){const b=el('button',city);b.type='button';b.setAttribute('aria-pressed',String(city==='전체'));b.addEventListener('click',()=>{cityFilter=city;for(const other of filters.children)other.setAttribute('aria-pressed',String(other===b));renderArchive()});filters.append(b)}
+yearSelect.addEventListener('change',renderArchive);programSelect.addEventListener('change',renderArchive);search.addEventListener('input',renderArchive);renderArchive();events(document.querySelector('#upcoming'),future);
