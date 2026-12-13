@@ -331,3 +331,81 @@ dialog::backdrop{background:#26343e99}
 .public-site .footer-inner{padding-block:28px}
 }
 @media(max-width:380px){.public-site{--gutter:16px}.public-site .site-main>.editorial-hero{padding:24px 18px}.editorial-hero .hero-lead{font-size:29px}#home-upcoming .event{grid-template-columns:1fr;gap:6px}}
+
+/* C-Finder inspired neutral editorial system — health seminar palette only */
+.public-site{--ink:#242424;--brand-ink:#242424;--line:#e1e6ec;--brand-pale:#f7f9fb;--brand-soft:#edf2f6;--gutter:clamp(20px,4vw,48px);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.public-site .header-inner{min-height:76px}
+.public-site #site-nav{gap:32px}
+.public-site #site-nav a{font-size:15px;font-weight:550;padding:24px 0 22px;border-bottom-width:2px;color:#242424}
+.public-site #site-nav a[aria-current=page]{color:var(--brand-dark);font-weight:650}
+.public-site h1,.public-site h2,.public-site h3,.public-site h4{color:#191919;letter-spacing:-.035em}
+.public-site .site-main>section[id]>h1{font-size:clamp(28px,2.5vw,36px);line-height:1.4;font-weight:730;margin-bottom:14px}
+.public-site .home-section h2,.public-site .section-heading h2,.public-site .section-heading h3{font-size:clamp(24px,2.15vw,32px);font-weight:700;line-height:1.38}
+.public-site .home-section{padding-block:64px}
+.public-site .home-heading{margin-bottom:28px}
+.public-site .site-main>.editorial-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:white;min-height:440px;padding:76px 24px 68px;gap:0;border-bottom:1px solid var(--line)}
+.editorial-hero .hero-copy{width:100%;max-width:850px}
+.editorial-hero .hero-copy>.eyebrow{font-size:13px;letter-spacing:.08em;font-weight:650;margin-bottom:16px}
+.editorial-hero .hero-copy h1{font-size:clamp(32px,3.4vw,46px);line-height:1.35;font-weight:730;margin:0 0 14px;color:var(--brand-dark)}
+.editorial-hero .hero-lead{font-size:clamp(25px,2.6vw,36px);line-height:1.45;font-weight:650;letter-spacing:-.04em;margin:0 0 20px;color:#191919}
+.editorial-hero .hero-description{margin:0 auto;max-width:680px;font-size:16px;line-height:1.8;color:#242424}
+.editorial-hero .hero-actions{justify-content:center;gap:10px;margin-top:28px}
+.editorial-hero .hero-actions .cta,.public-site .cta{border-radius:8px;min-height:48px;padding:12px 24px;font-size:15px}
+.editorial-hero .hero-actions .text-link{border:1px solid #d7dfe6;border-radius:8px;padding:12px 24px;min-height:48px;color:#242424;background:#fff}
+.editorial-hero .hero-brand-art{display:none}
+.public-site .home-schedule{border:0;padding-top:44px}
+#home-upcoming{gap:16px;border:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#home-upcoming .event,#home-upcoming .event+.event{border:1px solid var(--line);border-radius:12px;background:#fff;padding:24px;grid-template-columns:minmax(100px,.55fr) minmax(0,1.45fr);gap:20px}
+#home-upcoming .event-meta time{font-size:17px}
+#home-upcoming .event-copy strong{font-size:18px;font-weight:650}
+.public-site .home-programs{border:0;gap:16px}
+.public-site .home-programs>a,.public-site .home-programs>a+a{border:1px solid var(--line);border-radius:12px;min-height:216px;background:var(--brand-pale);padding:26px}
+.public-site .home-programs>a:hover{background:var(--brand-soft);border-color:#c8d4df}
+.public-site .home-programs h3{font-size:20px;line-height:1.5;font-weight:700}
+.public-site .home-instructor{border-radius:12px;background:var(--brand-soft);padding:clamp(24px,3.3vw,50px);gap:clamp(24px,4vw,64px)}
+.public-site .intro-topics h3{font-size:20px}
+.public-site .site-main>.home-reviews{border:0;background:var(--brand-pale);border-radius:12px;padding:32px}
+.public-site .site-footer{background:#fff;border-top:1px solid var(--line);color:#242424}
+.public-site .footer-meta{border-color:var(--line)}
+.public-site .seminar-schedule{border:0;background:var(--brand-soft);border-radius:12px;padding:clamp(24px,3vw,40px);margin:30px 0 32px}
+.public-site .seminar-feature{border:1px solid var(--line);background:white;border-radius:12px;padding:clamp(24px,3vw,40px)}
+.public-site .seminar-feature h2{font-size:clamp(25px,2.4vw,32px)}
+.public-site .program-list{border:0}
+.public-site .program-detail{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:24px;gap:30px}
+.public-site .program-expand{border-radius:8px}
+.public-site .program-expand summary{font-size:15px}
+.public-site .profile-panel{border-radius:12px;background:var(--brand-soft)}
+.public-site .expertise-list{border:0;gap:12px}
+.public-site .expertise-list article{border:1px solid var(--line);border-radius:10px;background:#fff}
+.public-site .philosophy{border-radius:12px}
+.public-site .archive-toolbar,.public-site .review-toolbar{background:var(--brand-pale);border-radius:12px;padding:20px}
+.public-site .insights-grid{border:0;gap:14px}
+.public-site .insights-grid article,.public-site .insights-grid article:nth-child(even){border:1px solid var(--line);border-radius:12px;background:var(--brand-pale);padding:24px}
+.public-site .review-empty{border-radius:12px}
+@media(max-width:900px){.public-site #site-nav{gap:22px}.public-site .home-programs>a{padding:22px}#home-upcoming .event,#home-upcoming .event+.event{grid-template-columns:1fr;gap:8px}}
+@media(max-width:720px){
+.public-site{--gutter:20px;font-size:15px}
+.public-site .header-inner{min-height:68px}
+.public-site #site-nav{gap:4px 18px}
+.public-site #site-nav a{font-size:14px;padding:10px 0}
+.public-site .site-main>.editorial-hero{min-height:0;padding:52px 6px 44px}
+.editorial-hero .hero-copy h1{font-size:32px}
+.editorial-hero .hero-lead{font-size:25px}
+.editorial-hero .hero-description{font-size:15px}
+.editorial-hero .hero-actions .cta,.editorial-hero .hero-actions .text-link{padding:10px 16px;font-size:14px;min-height:44px}
+.public-site .home-section{padding-block:36px}
+.public-site .home-heading{margin-bottom:18px}
+#home-upcoming{grid-template-columns:1fr;gap:10px}
+#home-upcoming .event,#home-upcoming .event+.event{padding:18px;grid-template-columns:100px minmax(0,1fr);gap:12px}
+#home-upcoming .event-copy strong{font-size:16px}
+.public-site .home-programs{gap:10px}
+.public-site .home-programs>a,.public-site .home-programs>a+a{padding:20px;min-height:0}
+.public-site .home-instructor{padding:24px}
+.public-site .site-main>section[id]{padding-block:38px 52px}
+.public-site .seminar-schedule,.public-site .seminar-feature{padding:22px}
+.public-site .program-detail{padding:18px;gap:16px}
+.public-site .archive-toolbar,.public-site .review-toolbar{padding:16px}
+.public-site .insights-grid article,.public-site .insights-grid article:nth-child(even){padding:18px}
+.public-site .site-main>.home-reviews{padding:24px}
+}
+@media(max-width:380px){.public-site{--gutter:16px}#home-upcoming .event,#home-upcoming .event+.event{grid-template-columns:1fr;gap:6px}.editorial-hero .hero-copy h1{font-size:29px}}
