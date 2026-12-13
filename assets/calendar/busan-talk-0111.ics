@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Geongangmi//Seminar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:busan-talk-0111@gangmisister.com
+DTSTAMP:20261213T160820Z
+DTSTART:20270111T020000Z
+DTEND:20270111T080000Z
+SUMMARY:건강미 세미나 · TALK. TOUCH. TECH.
+LOCATION:부산 · 상세 장소 확인 후 안내
+DESCRIPTION:고객 상담과 실전 테크닉\, AI 마케팅을 주제로 
+ 한 건강미 세미나입니다.\n한국 시간 2027년 1월 11일 11:00
+ –17:00.\n상세 장소·교육비·신청 방법은 세미나 페이지
+ 에서 확인해 주세요.
+URL:https://gangmisister.com/events/busan-talk-0111/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
