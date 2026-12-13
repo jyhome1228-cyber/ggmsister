@@ -12,3 +12,15 @@ body>header .brand span{color:var(--brand-dark)}
 .admin nav button[aria-pressed=true]:hover,.admin .primary:hover,.admin #add:hover{background:var(--brand-dark);color:white}
 .admin button:not([aria-pressed=true]):hover,.admin .import:hover{border-color:var(--brand)}
 .admin #fields input:focus,.admin #fields textarea:focus,.admin #fields select:focus{outline:2px solid var(--brand-dark);outline-offset:2px}
+
+/* Content refinement */
+.admin .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.admin .metric,.admin .item{border-radius:10px}
+.admin .metric{border-top:1px solid var(--line);padding:16px}
+.admin .metric span{font-size:13px}.admin .metric strong{font-size:24px}
+.admin .notice{border-radius:8px;border-left:0;line-height:1.7}
+.admin-search{display:flex;align-items:center;gap:14px;margin-top:18px}.admin-search label{font-size:13px;font-weight:600;flex-shrink:0}.admin-search input{min-width:0;width:min(420px,100%);background:white;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.admin .item{align-items:flex-start}.admin .item>div:last-child{flex-shrink:0}
+.admin .import{display:inline-flex;align-items:center;border-radius:8px}
+@media(max-width:1000px){.admin .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.admin-search{flex-direction:column;align-items:stretch;gap:6px}.admin .item>div:last-child{flex-shrink:1}.admin .metric{padding:12px}}
