@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://gangmisister.com/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gangmisister.com/</loc></url>
+  <url><loc>https://gangmisister.com/instructor/</loc></url>
+  <url><loc>https://gangmisister.com/seminar/</loc></url>
+  <url><loc>https://gangmisister.com/archive/</loc></url>
+  <url><loc>https://gangmisister.com/reviews/</loc></url>
+</urlset>
