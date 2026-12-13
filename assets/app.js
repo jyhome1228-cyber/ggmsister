@@ -136,3 +136,15 @@ const featured=reviewRows.filter(x=>x.featured).slice(0,6);
 function renderFeatured(){document.querySelector('#review-featured').hidden=!featured.length;if(!featured.length)return;document.querySelector('#review-highlight').replaceChildren(reviewCard(featured[featuredIndex]));for(const id of ['review-prev','review-next'])document.querySelector('#'+id).disabled=featured.length<2}
 document.querySelector('#review-prev').addEventListener('click',()=>{if(featured.length){featuredIndex=(featuredIndex+featured.length-1)%featured.length;renderFeatured()}});document.querySelector('#review-next').addEventListener('click',()=>{if(featured.length){featuredIndex=(featuredIndex+1)%featured.length;renderFeatured()}});
 renderReviews();renderFeatured();
+
+/* S08 accessible responsive navigation */
+const siteNav=document.querySelector('#site-nav'),navToggle=document.querySelector('.nav-toggle'),mobileNav=matchMedia('(max-width:650px)');
+function setMenu(open){navToggle.setAttribute('aria-expanded',String(open));siteNav.hidden=mobileNav.matches&&!open;navToggle.textContent=open?'닫기':'메뉴'}
+function syncMenu(){navToggle.hidden=!mobileNav.matches;setMenu(false)}
+syncMenu();mobileNav.addEventListener('change',syncMenu);
+navToggle.addEventListener('click',()=>setMenu(navToggle.getAttribute('aria-expanded')!=='true'));
+siteNav.addEventListener('click',e=>{if(e.target.closest('a')&&mobileNav.matches)setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileNav.matches&&navToggle.getAttribute('aria-expanded')==='true'){setMenu(false);navToggle.focus()}});
+const navLinks=[...siteNav.querySelectorAll('a')];
+function markSection(){const id=location.hash;navLinks.forEach(a=>{if(a.getAttribute('href')===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+window.addEventListener('hashchange',markSection);markSection();
