@@ -459,3 +459,44 @@ a.archive-button{display:inline-flex;align-items:center;justify-content:center;m
 .event-review-panel{background:var(--brand-pale);border-radius:12px;padding:28px;margin-bottom:40px}
 .event-related a{display:flex;flex-direction:column;gap:5px;padding:17px 0;border-top:1px solid var(--line)}.event-related a span{font-size:13px;color:var(--brand-dark)}.event-related a strong{font-size:16px;font-weight:600}.event-related a:hover strong{color:var(--brand-dark)}
 @media(max-width:720px){.event-detail-hero,.event-detail-body{grid-template-columns:1fr;gap:22px}.event-detail-body{padding:28px 0}.event-detail-body>div+div{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}.event-facts{padding:14px 18px}.event-review-panel{padding:22px}}
+
+/* D04 — review editorial layout */
+.review-page-head{text-align:center;padding:12px 0 32px}
+.review-page-head h1{font-size:clamp(28px,3vw,38px);margin:0 0 12px}
+.review-page-head p{margin:0;color:#242424}
+.review-context{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;background:var(--brand-soft);border-radius:12px;padding:22px 28px;margin-bottom:26px}
+.review-context-date{font-size:14px;color:var(--brand-dark);font-weight:600}
+.review-context strong{font-size:17px;flex:1}
+.review-context .text-link{margin-left:auto}
+#reviews .review-insights{margin:16px 0 36px}
+#reviews .insights-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#reviews .insights-grid article{padding:24px 20px;background:white;border:1px solid var(--line)}
+#reviews .insights-grid h3{font-size:18px;line-height:1.5}
+#reviews .insights-grid p{font-size:15px;line-height:1.75}
+.review-collection{margin-top:26px}
+.review-results{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:20px 0 14px}
+.review-results:has(> [hidden]):not(:has(> :not([hidden]))){display:none}
+.review-results #review-count{margin:0}
+#review-search{min-height:42px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:min(260px,100%);font-size:15px;background:white}
+#reviews .review-grid{gap:16px}
+#reviews .review-card{border-radius:12px;border:1px solid var(--line);padding:24px;box-shadow:none}
+.review-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.review-tag{font-size:13px;color:var(--brand-dark);font-weight:650}
+.review-quote-mark{font-family:Georgia,serif;font-size:48px;line-height:.85;color:var(--brand);height:30px}
+#reviews .review-card blockquote{font-size:18px;font-weight:550;line-height:1.8;margin:16px 0 24px;word-break:keep-all}
+.review-card-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:16px}
+.review-card-foot .review-attribution{margin:0 0 4px}
+.review-card-foot .note{margin-bottom:14px}
+.review-detail-button{border-radius:8px;font-size:14px}
+#review-featured{margin:0 0 30px}
+#review-highlight .review-card{background:var(--brand-soft);padding:clamp(24px,3.5vw,44px);border:0}
+#review-highlight .review-card blockquote{font-size:clamp(20px,2.2vw,28px);max-width:880px}
+#review-dialog{width:760px;max-width:calc(100% - 32px);padding:clamp(20px,3vw,34px);border-radius:12px}
+#review-detail .review-detail-quote{background:var(--brand-soft);padding:22px;border-radius:10px;font-size:19px;line-height:1.8;font-weight:550}
+.review-full-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;margin-bottom:24px}
+#review-detail h4{font-size:17px;margin:24px 0 12px}
+.review-image-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.review-image-link{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#review-detail .review-image-link img{width:100%;height:auto;margin:0}
+@media(max-width:1000px){#reviews .insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.review-page-head{padding:0 0 22px}.review-context{padding:18px;gap:8px;flex-direction:column;align-items:flex-start}.review-context .text-link{margin-left:0}#reviews .insights-grid{grid-template-columns:1fr}#reviews .insights-grid article,#reviews .review-card{padding:20px}.review-results{align-items:flex-start;flex-direction:column}.review-results label,#review-search{width:100%}.review-image-gallery{grid-template-columns:1fr}}
