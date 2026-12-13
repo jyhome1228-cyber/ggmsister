@@ -80,9 +80,10 @@ const archiveMeta=[
 {id:'busan-ems-1123',year:2026,program:'ems',reviewPending:true}
 ];
 const archiveRecords=past.map(([date,city,title,note],i)=>({...archiveMeta[i],date,city,title,note,poster:null,photos:[],reviewIds:[]}));
-const page=document.body.dataset.page||'home',base=page==='home'?'./':'../';
+const page=document.body.dataset.page||'home',base=page==='home'?'./':page==='detail'?'../../':'../';
 const $=s=>document.querySelector(s);
 const url=(route='',suffix='')=>base+(route?route+'/':'')+suffix;
+const eventUrl=id=>url('events',encodeURIComponent(id)+'/');
 function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined&&txt!==null)e.textContent=txt;if(cls)e.className=cls;return e}
 function link(text,href,cls='text-link'){const a=el('a',text,cls);a.href=href;return a}
 function button(text,fn,cls){const b=el('button',text,cls);b.type='button';b.addEventListener('click',fn);return b}
@@ -92,7 +93,7 @@ function events(root,items,kind='related'){
  if(!root)return;root.replaceChildren();
  if(!items.length){root.append(el('p','등록된 일정이 없습니다.','empty-message'));return}
  for(const [date,city,title,note] of items){const row=el('article',null,'event'),meta=el('div',null,'event-meta'),copy=el('div',null,'event-copy'),isFuture=future.some(x=>x[0]===date&&x[2]===title);
- const time=el('time',date);if(/^\d{4}\.\d{2}\.\d{2}$/.test(date))time.dateTime=date.replaceAll('.','-');meta.append(time,el('span',city));copy.append(el('strong',title));if(isFuture){const clean=(note||'').replace(/\s*·?\s*예정$/,'').trim();copy.append(el('small',[clean,scheduleState(date)].filter(Boolean).join(' · '),'event-status'))}else if(note)copy.append(el('small',note));
+ const time=el('time',date);if(/^\d{4}\.\d{2}\.\d{2}$/.test(date))time.dateTime=date.replaceAll('.','-');meta.append(time,el('span',city));const match=archiveRecords.find(x=>x.date===date&&x.city===city&&x.title===title);const id=match?.id||(date==='2026.12.14'?'daegu-skin-1214':date==='2027.01.11'?'busan-talk-0111':null);const heading=el('strong',title);if(id){heading.replaceChildren(link(title,eventUrl(id),'event-title-link'))}copy.append(heading);if(isFuture){const clean=(note||'').replace(/\s*·?\s*예정$/,'').trim();copy.append(el('small',[clean,scheduleState(date)].filter(Boolean).join(' · '),'event-status'))}else if(note)copy.append(el('small',note));
  row.append(meta,copy);root.append(row);}
 }
 function initHome(){
@@ -100,7 +101,7 @@ function initHome(){
  events($('#home-upcoming'),upcoming.length?upcoming.slice(0,2):future.slice(-2),'schedule');
  const root=$('#home-archive');root.replaceChildren();
  for(const x of archiveRecords.slice().reverse().slice(0,3)){
- const a=link('',url('archive','?event='+encodeURIComponent(x.id)),'home-archive-row');
+ const a=link('',eventUrl(x.id),'home-archive-row');
  a.append(el('span',x.date,'home-archive-date'),el('div',x.city,'home-archive-city'),el('strong',x.title),el('span','상세 보기','home-archive-more'));root.append(a)}
  // Preserve bookmarked section URLs from the previous single-page site.
  const hash=location.hash.slice(1),route=hash.startsWith('program-')||hash==='schedule'?'seminar':['instructor','seminar','archive','reviews'].includes(hash)?hash:null;
@@ -146,11 +147,11 @@ function initArchive(){
  if(!rows.length){root.append(el('p','조건에 맞는 교육 기록이 없습니다.','empty-message'));return}
  for(const x of rows){const item=el('article',null,'archive-entry'),date=el('div',null,'archive-date-block'),copy=el('div',null,'archive-copy');const program=programs.find(p=>p.id===x.program);const art=el('div',null,'archive-cover');const src=x.poster||x.photos[0];if(src){const img=el('img');img.src=src;img.alt=x.title+' 현장';img.loading='lazy';art.append(img)}else{art.append(el('span',program?program.en:'Seminar','archive-cover-category'),el('strong',x.city==='미확인'?'건강미 세미나':x.city+' 세미나','archive-cover-city'),el('span',x.date,'archive-cover-date'));art.classList.add('archive-cover-text')}
  date.append(el('small',x.year?String(x.year)+' · 잠정':'연도 확인 중'),el('strong',x.date));copy.append(el('p',x.city+(x.partner?' · '+x.partner:''),'archive-city'),el('h3',x.title));if(x.note)copy.append(el('p',x.note,'note'));
- const b=button('상세 보기',()=>show(x,b),'archive-button');b.setAttribute('aria-label',x.title+' '+x.date+' 상세 보기');b.dataset.eventId=x.id;item.append(art,date,copy,b);root.append(item)}
+ const b=link('상세 보기',eventUrl(x.id),'archive-button');b.setAttribute('aria-label',x.title+' '+x.date+' 상세 보기');b.dataset.eventId=x.id;item.append(art,date,copy,b);root.append(item)}
  }
  for(const c of cities){const b=button(c,()=>{city=c;for(const other of filters.children)other.setAttribute('aria-pressed',String(other===b));render()});b.setAttribute('aria-pressed',String(c===city));filters.append(b)}
  for(const s of [years,ps])s.addEventListener('change',render);search.addEventListener('input',render);const gridButton=$('#archive-grid'),listButton=$('#archive-list');for(const [b,v] of [[gridButton,'grid'],[listButton,'list']])b.addEventListener('click',()=>{view=v;gridButton.setAttribute('aria-pressed',String(v==='grid'));listButton.setAttribute('aria-pressed',String(v==='list'));render()});render();
- const event=archiveRecords.find(x=>x.id===params.get('event'));if(event){const b=[...root.querySelectorAll('button')].find(x=>x.dataset.eventId===event.id);show(event,b)}
+ const event=archiveRecords.find(x=>x.id===params.get('event'));if(event)location.replace(eventUrl(event.id));
 }
 function initReviews(){
  const ev=$('#review-event'),topic=$('#review-topic'),list=$('#review-list'),count=$('#review-count'),more=$('#review-more'),dialog=$('#review-dialog'),toolbar=$('.review-toolbar');let limit=9,index=0,last=null;
@@ -179,5 +180,5 @@ function initNav(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&toggle.getAttribute('aria-expanded')==='true'){set(false);toggle.focus()}});
 }
 initNav();
-if(page==='home')initHome();else if(page==='seminar')initPrograms();else if(page==='archive')initArchive();else if(page==='reviews')initReviews();
+if(page==='home')initHome();else if(page==='seminar')initPrograms();else if(page==='archive')initArchive();else if(page==='reviews')initReviews();else if(page==='detail'){const status=$('[data-event-date]');if(status)status.textContent=scheduleState(status.dataset.eventDate.replaceAll('-','.'));}
 })();
