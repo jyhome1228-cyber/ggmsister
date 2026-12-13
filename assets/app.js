@@ -154,22 +154,37 @@ function initArchive(){
  const event=archiveRecords.find(x=>x.id===params.get('event'));if(event)location.replace(eventUrl(event.id));
 }
 function initReviews(){
- const ev=$('#review-event'),topic=$('#review-topic'),list=$('#review-list'),count=$('#review-count'),more=$('#review-more'),dialog=$('#review-dialog'),toolbar=$('.review-toolbar');let limit=9,index=0,last=null;
+ const ev=$('#review-event'),topic=$('#review-topic'),list=$('#review-list'),count=$('#review-count'),more=$('#review-more'),dialog=$('#review-dialog'),toolbar=$('.review-toolbar'),search=$('#review-search'),context=$('#review-context');let limit=9,index=0,last=null;
+ const requested=new URLSearchParams(location.search).get('event');
+ const selectedEvent=archiveRecords.find(e=>e.id===requested);
  function label(x){const e=archiveRecords.find(e=>e.id===x.eventId);return e.city+' · '+e.title+' · '+e.date}
- if(!reviewRows.length){list.append(el('div','수강생 후기 자료를 정리하고 있습니다. 검수가 완료된 후기를 순차적으로 공개할 예정입니다.','review-empty'));list.append(link('세미나 이력 보기',url('archive'),'text-link'));return}
- toolbar.hidden=false;count.hidden=false;
- for(const e of archiveRecords.filter(e=>reviewRows.some(x=>x.eventId===e.id))){const o=el('option',e.date+' · '+e.city+' · '+e.title);o.value=e.id;ev.append(o)}
- const requested=new URLSearchParams(location.search).get('event');if(reviewRows.some(x=>x.eventId===requested))ev.value=requested;
+ function showContext(e){context.replaceChildren();context.hidden=!e;if(e){context.append(el('div',e.city+' · '+e.date,'review-context-date'),el('strong',e.title),link('세미나 상세 보기',eventUrl(e.id),'text-link'))}}
+ showContext(selectedEvent);
+ const insights=$('.review-insights');if(insights)insights.hidden=!!selectedEvent&&selectedEvent.id!=='busan-ems-1123';
+ if(!reviewRows.length){list.append(el('div','개별 수강 후기는 원문 및 공개 여부를 확인한 후 순차적으로 게시됩니다.','review-empty'));list.append(link(selectedEvent?'세미나 상세 보기':'세미나 이력 보기',selectedEvent?eventUrl(selectedEvent.id):url('archive'),'text-link'));return}
+ toolbar.hidden=false;count.hidden=false;$('#review-search-wrap').hidden=false;
+ for(const e of archiveRecords.filter(e=>reviewRows.some(x=>x.eventId===e.id)||e.id===requested)){const o=el('option',e.date+' · '+e.city+' · '+e.title);o.value=e.id;ev.append(o)}
+ if(selectedEvent)ev.value=selectedEvent.id;
  for(const t of new Set(reviewRows.map(x=>x.topic).filter(Boolean))){const o=el('option',t);o.value=t;topic.append(o)}
- function openReview(x,trigger){last=trigger;const root=$('#review-detail');root.replaceChildren();const title=el('h3','수강생 후기');title.id='review-dialog-title';root.append(title,el('p',label(x),'note'),el('blockquote',x.body||x.excerpt),el('p',x.attribution||'세미나 참여자','note'));for(const src of x.images||[]){const img=el('img');img.src=src;img.alt='익명 후기 이미지';img.loading='lazy';root.append(img)}dialog.showModal()}
+ function openReview(x,trigger){
+ last=trigger;const root=$('#review-detail');root.replaceChildren();const title=el('h3','수강생 후기');title.id='review-dialog-title';
+ root.append(el('p',x.topic,'review-tag'),title,el('p',label(x),'note'),el('blockquote',x.excerpt,'review-detail-quote'));
+ if(x.body&&x.body!==x.excerpt){root.append(el('h4',x.bodyComplete===true?'후기 전문':'추가 후기 발췌'),el('p',x.body,'review-full-text'))}
+ root.append(el('p',x.attribution||'세미나 참여자','review-attribution'));
+ const images=Array.isArray(x.images)?x.images:[];
+ if(images.length){root.append(el('h4','후기 이미지'));const gallery=el('div',null,'review-image-gallery');for(const src of images){if(typeof src!=='string'||!src.trim())continue;const img=el('img');img.src=src;img.alt='공개 동의를 받은 익명 후기 이미지';img.loading='lazy';const a=link('',src,'review-image-link');a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','후기 이미지 원본 크기로 보기');a.append(img);gallery.append(a)}root.append(gallery)}
+ root.append(link('관련 세미나 보기',eventUrl(x.eventId),'text-link'));dialog.showModal()
+ }
  setupDialog(dialog,$('#review-close'),()=>last);
- function card(x){const c=el('article',null,'review-card');c.append(el('p',x.topic,'eyebrow'),el('blockquote',x.excerpt),el('p',x.attribution||'세미나 참여자','review-attribution'),el('p',label(x),'note'));const b=button('후기 전문 보기',()=>openReview(x,b));c.append(b);return c}
- function render(){const rows=reviewRows.filter(x=>(!ev.value||x.eventId===ev.value)&&(!topic.value||x.topic===topic.value));list.replaceChildren();count.textContent='공개 후기 '+rows.length+'건';more.hidden=rows.length<=limit;if(!rows.length){list.append(el('p','선택한 조건에 맞는 후기가 없습니다.','review-empty'));return}for(const x of rows.slice(0,limit))list.append(card(x))}
- for(const s of [ev,topic])s.addEventListener('change',()=>{limit=9;render()});more.addEventListener('click',()=>{limit+=9;render()});
- const featured=reviewRows.filter(x=>x.featured).slice(0,6);
- function feature(){if(!featured.length)return;$('#review-featured').hidden=false;$('#review-highlight').replaceChildren(card(featured[index]));for(const s of ['#review-prev','#review-next'])$(s).disabled=featured.length<2}
+ function card(x){const c=el('article',null,'review-card');const header=el('div',null,'review-card-head');header.append(el('span',x.topic||'수강 후기','review-tag'),el('span','“','review-quote-mark'));c.append(header,el('blockquote',x.excerpt));const foot=el('div',null,'review-card-foot');foot.append(el('p',x.attribution||'세미나 참여자','review-attribution'),el('p',label(x),'note'));const b=button(x.bodyComplete===true?'후기 전문 보기':'후기 상세 보기',()=>openReview(x,b),'review-detail-button');foot.append(b);c.append(foot);return c}
+ function filtered(){const q=search.value.trim().toLocaleLowerCase();return reviewRows.filter(x=>(!ev.value||x.eventId===ev.value)&&(!topic.value||x.topic===topic.value)&&(!q||[x.excerpt,x.body,x.topic,label(x)].filter(Boolean).join(' ').toLocaleLowerCase().includes(q)))}
+ function render(){const rows=filtered();list.replaceChildren();count.textContent='공개 후기 '+rows.length+'건';more.hidden=rows.length<=limit;if(!rows.length){list.append(el('p','선택한 조건에 맞는 후기가 없습니다.','review-empty'));return}for(const x of rows.slice(0,limit))list.append(card(x))}
+ let featured=[];
+ function feature(){featured=filtered().filter(x=>x.featured).slice(0,6);$('#review-featured').hidden=!featured.length;if(!featured.length)return;index=(index+featured.length)%featured.length;$('#review-highlight').replaceChildren(card(featured[index]));for(const s of ['#review-prev','#review-next'])$(s).disabled=featured.length<2}
+ function refresh(){limit=9;index=0;showContext(archiveRecords.find(e=>e.id===ev.value));if(insights)insights.hidden=!!ev.value&&ev.value!=='busan-ems-1123';render();feature()}
+ for(const s of [ev,topic])s.addEventListener('change',refresh);search.addEventListener('input',refresh);more.addEventListener('click',()=>{limit+=9;render()});
  $('#review-prev').addEventListener('click',()=>{if(featured.length){index=(index+featured.length-1)%featured.length;feature()}});$('#review-next').addEventListener('click',()=>{if(featured.length){index=(index+1)%featured.length;feature()}});
- render();feature();
+ refresh();
 }
 function initNav(){
  const nav=$('#site-nav'),toggle=$('.nav-toggle');if(!nav||!toggle)return;const mobile=matchMedia('(max-width: 720px)');
