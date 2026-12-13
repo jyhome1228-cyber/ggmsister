@@ -97,6 +97,7 @@ function events(root,items,kind='related'){
  row.append(meta,copy);root.append(row);}
 }
 function initHome(){
+ initHomeReviews();
  const upcoming=future.filter(x=>x[0].replaceAll('.','-')>=today());
  events($('#home-upcoming'),upcoming.length?upcoming.slice(0,2):future.slice(-2),'schedule');
  const root=$('#home-archive');root.replaceChildren();
@@ -106,6 +107,35 @@ function initHome(){
  // Preserve bookmarked section URLs from the previous single-page site.
  const hash=location.hash.slice(1),route=hash.startsWith('program-')||hash==='schedule'?'seminar':['instructor','seminar','archive','reviews'].includes(hash)?hash:null;
  if(route)location.replace(url(route,hash===route?'':'#'+hash));
+}
+function initHomeReviews(){
+ const panel=$('#home-review-featured'),summary=$('#home-review-summary'),grid=$('#home-review-grid'),controls=$('#home-review-controls');
+ if(!panel||!summary||!grid||!controls)return;
+ const rows=reviewRows.filter(x=>x.featured===true).slice(0,6);
+ if(!rows.length)return;
+ panel.hidden=false;summary.hidden=true;
+ const mobile=matchMedia('(max-width: 720px)'),tablet=matchMedia('(max-width: 1000px)');
+ let index=0;
+ const prev=$('#home-review-prev'),next=$('#home-review-next'),position=$('#home-review-position');
+ function render(){
+ const size=mobile.matches?1:tablet.matches?2:3;
+ const pages=Math.ceil(rows.length/size);index=Math.min(index,pages-1);
+ grid.replaceChildren();
+ for(const x of rows.slice(index*size,(index+1)*size)){
+ const e=archiveRecords.find(y=>y.id===x.eventId);
+ const card=el('article',null,'home-review-card');
+ card.append(el('p',x.topic||'수강 후기','review-tag'),el('blockquote',x.excerpt));
+ const footer=el('div',null,'home-review-card-foot');
+ footer.append(el('p',x.attribution||'세미나 참여자'),el('p',e.city+' · '+e.title,'note'),link('후기 상세 보기',url('reviews','?event='+encodeURIComponent(x.eventId)+'&review='+encodeURIComponent(x.id)),'text-link'));
+ card.append(footer);grid.append(card);
+ }
+ controls.hidden=pages<=1;prev.disabled=index===0;next.disabled=index>=pages-1;
+ position.textContent=(index+1)+' / '+pages;
+ }
+ prev.addEventListener('click',()=>{index=Math.max(0,index-1);render()});
+ next.addEventListener('click',()=>{index++;render()});
+ for(const mq of [mobile,tablet]){if(mq.addEventListener)mq.addEventListener('change',()=>{index=0;render()});else mq.addListener(()=>{index=0;render()})}
+ render();
 }
 function initPrograms(){
  events($('#upcoming'),future,'schedule');
@@ -185,6 +215,9 @@ function initReviews(){
  for(const s of [ev,topic])s.addEventListener('change',refresh);search.addEventListener('input',refresh);more.addEventListener('click',()=>{limit+=9;render()});
  $('#review-prev').addEventListener('click',()=>{if(featured.length){index=(index+featured.length-1)%featured.length;feature()}});$('#review-next').addEventListener('click',()=>{if(featured.length){index=(index+1)%featured.length;feature()}});
  refresh();
+ const requestedReview=new URLSearchParams(location.search).get('review');
+ const direct=reviewRows.find(x=>x.id===requestedReview&&(!requested||x.eventId===requested));
+ if(direct)openReview(direct,null);
 }
 function initNav(){
  const nav=$('#site-nav'),toggle=$('.nav-toggle');if(!nav||!toggle)return;const mobile=matchMedia('(max-width: 720px)');
