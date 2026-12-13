@@ -69,6 +69,10 @@ const programs=[
 ];
 const past=[['08.24','대구','상담차트 판독법 + 재생프로그램 실기','프로핏 · 연도 확인 필요'],['09.21','대구','상담차트 판독법 + 재생프로그램 실기 2차 앵콜','프로핏 · 연도 확인 필요'],['10.07','부산','엘코스메틱 세미나',''],['10.20','미확인','리시 컴퍼니 세미나','지역 확인 필요'],['11.02','대구','테라노바 EMS 바디케어 세미나',''],['11.03','광주','상담차트 판독법 + 근막 테크닉 세미나','뷰티슬림'],['11.23','부산','테라노바 EMS 바디케어 세미나','']];
 const future=[['2026.12.14','대구','문제성 피부 건강미 테크닉','예정'],['2027.01.11','부산','TALK. TOUCH. TECH.','L COSMETIC · 예정']];
+const scheduleMeta={
+ '2026.12.14':{id:'daegu-skin-1214',time:'시간 추후 안내',description:'문제성 피부 관리에 관한 건강미의 테크닉을 살펴보는 교육입니다.'},
+ '2027.01.11':{id:'busan-talk-0111',time:'11:00–17:00',description:'고객 상담과 관리 테크닉, AI 마케팅을 함께 만나는 협업 세미나입니다.'}
+};
 
 const archiveMeta=[
 {id:'profit-0824',year:null,program:'consultation',partner:'프로핏'},
@@ -89,6 +93,27 @@ function link(text,href,cls='text-link'){const a=el('a',text,cls);a.href=href;re
 function button(text,fn,cls){const b=el('button',text,cls);b.type='button';b.addEventListener('click',fn);return b}
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function scheduleState(date){const iso=date.replaceAll('.','-');return iso<today()?'개최 여부 확인 중':iso===today()?'오늘 예정':'개최 예정'}
+function upcomingEvents(){return future.filter(x=>x[0].replaceAll('.','-')>=today()).sort((a,b)=>a[0].localeCompare(b[0]))}
+function displayDate(date){const [y,m,d]=date.split('.');const day=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',weekday:'long'}).format(new Date(date.replaceAll('.','-')+'T12:00:00+09:00'));return `${y}. ${m}. ${d} · ${day}`}
+function renderSchedule(root){
+ if(!root)return;root.replaceChildren();const items=upcomingEvents();
+ if(!items.length){const empty=el('div',null,'schedule-empty');empty.append(el('h3','다음 교육 일정을 기다려 주세요.'),el('p','새 일정이 등록되면 이곳에서 확인할 수 있습니다.'),link('교육 분야 살펴보기',url('seminar','#program-title'),'text-link'));root.append(empty);return}
+ for(const [date,city,title] of items){
+  const meta=scheduleMeta[date],card=link('',eventUrl(meta.id),'schedule-card'),dateBlock=el('div',null,'schedule-date'),copy=el('div',null,'schedule-copy');
+  const time=el('time',date.slice(5).replace('.', ' / '));time.dateTime=date.replaceAll('.','-');dateBlock.append(el('span',date.slice(0,4)),time,el('span',displayDate(date).split(' · ')[1]));
+  const top=el('div',null,'schedule-card-top');top.append(el('span',city,'city-label'),el('span',scheduleState(date),'schedule-state'));
+  copy.append(top,el('h3',title),el('p',meta.time,'schedule-time'),el('span','교육 내용 · 참여 안내','schedule-link'));
+  card.append(dateBlock,copy);card.setAttribute('aria-label',`${displayDate(date)} ${city} ${title} 상세 안내`);root.append(card);
+ }
+}
+function renderNextSeminar(){
+ const root=$('#next-seminar'),item=upcomingEvents()[0];if(!root||!item)return;
+ const [date,city,title]=item,meta=scheduleMeta[date];root.replaceChildren();
+ const top=el('div',null,'next-top');top.append(el('p','가장 가까운 세미나','next-label'),el('span',scheduleState(date),'next-state'));
+ const time=el('time',displayDate(date),'next-date');time.dateTime=date.replaceAll('.','-');
+ root.append(top,el('p',city+' 세미나','next-city'),time,el('h2',title),el('p',meta.description,'next-description'));
+ const foot=el('div',null,'next-footer');foot.append(link('교육 내용과 참여 안내',eventUrl(meta.id),'cta'),el('span',meta.time,'next-time'));root.append(foot);
+}
 function events(root,items,kind='related'){
  if(!root)return;root.replaceChildren();
  if(!items.length){root.append(el('p','등록된 일정이 없습니다.','empty-message'));return}
@@ -98,8 +123,7 @@ function events(root,items,kind='related'){
 }
 function initHome(){
  initHomeReviews();
- const upcoming=future.filter(x=>x[0].replaceAll('.','-')>=today());
- events($('#home-upcoming'),upcoming.slice(0,2),'schedule');
+ renderNextSeminar();renderSchedule($('#home-upcoming'));
  const root=$('#home-archive');root.replaceChildren();
  for(const x of archiveRecords.slice().reverse().slice(0,3)){
  const a=link('',eventUrl(x.id),'home-archive-row');
@@ -138,19 +162,19 @@ function initHomeReviews(){
  render();
 }
 function initPrograms(){
- events($('#upcoming'),future,'schedule');
+ renderSchedule($('#upcoming'));
  const root=$('#programs'),jump=$('#program-jump');if(!root)return;
  const short={consultation:'상담차트·재생',fascia:'근막 테크닉',ems:'EMS 바디케어',skin:'문제성 피부',collab:'기업 협업'};
  for(const p of programs){
  if(jump)jump.append(link(short[p.id]||p.name,'#program-'+p.id,'program-jump-link'));
  const card=el('article',null,'program-detail');card.id='program-'+p.id;
- const intro=el('div',null,'program-intro');intro.append(el('p',p.en,'eyebrow'),el('h3',p.name),el('p',p.desc));
+ const intro=el('div',null,'program-intro');intro.append(el('h3',p.name),el('p',p.desc));
  const audience=el('div',null,'program-audience');audience.append(el('h4','추천 대상'),el('p',p.audience));intro.append(audience);
  const detail=el('div',null,'program-content');detail.append(el('h4',p.pending?'안내된 교육 주제':'주요 교육 주제'));
  const ul=el('ul',null,'program-topic-list');for(const t of p.topics)ul.append(el('li',t));detail.append(ul);
  if(p.pending)detail.append(el('p','세부 커리큘럼은 확인 후 안내합니다.','note'));
  const related=[...past,...future].filter(x=>p.match.split('|').some(s=>x[2].includes(s)));
- if(related.length){const list=el('div',null,'related-events');detail.append(el('h4','관련 세미나'));events(list,related.slice().reverse());detail.append(list)}
+ if(related.length){const disclosure=el('details',null,'program-related');disclosure.append(el('summary','관련 세미나 '+related.length+'건'));const list=el('div',null,'related-events');events(list,related.slice().reverse());disclosure.append(list);detail.append(disclosure)}
  const actions=el('div',null,'program-actions');if(archiveRecords.some(x=>x.program===p.id))actions.append(link('교육 이력 보기',url('archive','?program='+p.id),'text-link'));
  if(p.id==='ems')actions.append(link('수강 후기 보기',url('reviews','?event=busan-ems-1123'),'text-link'));
  detail.append(actions);card.append(intro,detail);root.append(card);
@@ -158,7 +182,7 @@ function initPrograms(){
  const target=location.hash.slice(1);
  if(/^program-[a-z]+$/.test(target)){const node=document.getElementById(target);if(node)requestAnimationFrame(()=>node.scrollIntoView({block:'start'}))}
 }
-const reviewRows=(Array.isArray(window.GGM_PUBLIC_REVIEWS)?window.GGM_PUBLIC_REVIEWS:[]).filter(x=>x.approved===true&&x.id&&x.excerpt&&archiveRecords.some(e=>e.id===x.eventId));
+const reviewRows=(Array.isArray(window.GGM_PUBLIC_REVIEWS)?window.GGM_PUBLIC_REVIEWS:[]).filter(x=>x&&x.approved===true&&x.id&&x.excerpt&&archiveRecords.some(e=>e.id===x.eventId));
 function setupDialog(dialog,close,restore){close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{const target=restore();if(target&&document.contains(target))target.focus({preventScroll:true})});dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}})}
 function initArchive(){
  const root=$('#history'),filters=$('#filters'),years=$('#archive-year'),ps=$('#archive-program'),search=$('#archive-search'),count=$('#archive-count');let city='전체',view='grid';
@@ -215,13 +239,29 @@ function initReviews(){
  if(direct)openReview(direct,null);
 }
 function initNav(){
- const nav=$('#site-nav'),toggle=$('.nav-toggle');if(!nav||!toggle)return;const mobile=matchMedia('(max-width: 720px)');
- function set(open){toggle.setAttribute('aria-expanded',String(open));nav.hidden=mobile.matches&&!open;toggle.textContent=open?'닫기':'메뉴'}
+ const nav=$('#site-nav'),toggle=$('.nav-toggle');if(!nav||!toggle)return;const mobile=matchMedia('(max-width: 900px)');
+ function set(open){toggle.setAttribute('aria-expanded',String(open));nav.hidden=mobile.matches&&!open;toggle.textContent=open?'닫기':'메뉴';toggle.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');document.body.classList.toggle('nav-open',mobile.matches&&open)}
  function sync(){toggle.hidden=!mobile.matches;set(false)}
  sync();if(mobile.addEventListener)mobile.addEventListener('change',sync);else mobile.addListener(sync);
  toggle.addEventListener('click',()=>set(toggle.getAttribute('aria-expanded')!=='true'));nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&toggle.getAttribute('aria-expanded')==='true'){set(false);toggle.focus()}});
+ document.addEventListener('click',e=>{if(mobile.matches&&!e.target.closest('.site-header'))set(false)});
+ nav.addEventListener('focusout',e=>{if(mobile.matches&&e.relatedTarget&&!e.relatedTarget.closest('.site-header'))set(false)});
+}
+function initEventSharing(){
+ const trigger=$('[data-share-event]');if(!trigger)return;
+ const status=$('.share-status');
+ trigger.addEventListener('click',async()=>{
+  const title=$('#event-title')?.textContent||document.title;
+  // Share the current deployment host; discard tracking parameters and section anchors.
+  const shareUrl=new URL(location.pathname,location.origin).href;
+  const message='건강미 세미나 · '+title;
+  if(navigator.share){try{await navigator.share({title:message,text:'교육 내용과 참여 안내를 확인해 보세요.',url:shareUrl});status.textContent='';return}catch(error){if(error.name==='AbortError')return}}
+  try{if(!navigator.clipboard?.writeText)throw new Error('clipboard-unavailable');await navigator.clipboard.writeText(shareUrl);status.replaceChildren(el('span','세미나 링크를 복사했습니다.'));}
+  catch(error){status.replaceChildren(el('span','아래 주소를 복사해 공유해 주세요.'));const input=el('input',null,'share-url');input.type='text';input.value=shareUrl;input.readOnly=true;input.setAttribute('aria-label','공유할 세미나 주소');status.append(input);input.focus();input.select();}
+ });
 }
 initNav();
-if(page==='home')initHome();else if(page==='seminar')initPrograms();else if(page==='archive')initArchive();else if(page==='reviews')initReviews();else if(page==='detail'){const status=$('[data-event-date]');if(status)status.textContent=scheduleState(status.dataset.eventDate.replaceAll('-','.'));}
+if(page==='home')initHome();else if(page==='seminar')initPrograms();else if(page==='archive')initArchive();else if(page==='reviews')initReviews();else if(page==='detail'){const status=$('[data-event-date]');if(status){status.textContent=scheduleState(status.dataset.eventDate.replaceAll('-','.'));if(status.dataset.eventDate<today()){const participation=$('#participation .note');if(participation)participation.textContent='안내된 날짜가 지난 일정입니다. 현재 접수 가능한 교육은 새로운 세미나 일정을 확인해 주세요.';}}initEventSharing();}
 })();
+

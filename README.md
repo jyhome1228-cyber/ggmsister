@@ -1,23 +1,41 @@
-# GANGMI SISTER
-독립 세미나 홈페이지 초기 개발판. 목표 도메인: gangmisister.com.
-메뉴: 강사 소개 / 세미나 소개 / 세미나 이력 / 후기.
-정적 HTML/CSS/JS, 상대 경로 기반. GitHub Pages 설정 및 DNS 연결은 별도 필요.
-현재 noindex 설정. 공개 전 강사 프로필, 행사 날짜·연도, 사진 및 후기 이용 동의 검수 필요.
-후기 자료 51장 접수(이미지 수, 작성자 수 아님). 부산 EMS 바디케어 11월 23일로 잠정 분류. 공개 저장소이므로 원본 및 미승인 후기 본문은 업로드하지 않음. 연속 캡처 통합 후 승인된 익명 후기만 게시.
-청주 11월 30일, 선릉, 중국 심천, 부산 추가 회차는 확인 전 공개 목록에서 제외.
-예정 일정은 2026-12-11 기준이며 추후 상태 갱신 필요.
+# 건강미 세미나
 
-## 사이트 개편
-- 메인 / instructor/ / seminar/ / archive/ / reviews/ 독립 페이지 구성. 기존 메인 해시 URL은 해당 페이지로 연결.
-- #69829D 교육 브랜드 컬러 고정, 공통 CSS 통합, 헤더·푸터·반응형 레이아웃 및 교육 일정/이력 중심 메인 화면.
-- 예정 일자는 서울 시간 기준으로 표시하며 지난 일정은 개최 여부 확인 중으로 표시(자동 개최 완료 처리하지 않음).
-- 코드 검수: HTML 상대 경로와 ID, JS 문법, 모의 DOM 기반 모바일 메뉴/교육 상세/이력 필터와 검색/상세 팝업/후기 승인 필터/관리자 초기화 확인. 실제 배포 브라우저 검수는 별도 필요.
-- 관리자 기존 JS 문법 오류 수정. 관리자 저장은 여전히 브라우저 로컬 초안이며 Firebase 인증 및 서버 저장은 미연결 상태.
-- 실제 프로필 사진, 공식 로고, 세미나 포스터, 공개 동의가 확인된 후기 콘텐츠는 별도 확보 후 반영.
+에스테틱 전문가를 위한 세미나 홍보 사이트. 정적 HTML / CSS / JavaScript로 구성하며 GitHub Pages에서 서비스합니다.
 
-## 2026-12-14 site refinement
-- Shared CSS consolidated from approximately 50 KB to 29 KB; main, four content pages, nine seminar detail pages and local editor use the same design revision. Brand identity: symbol + 건강미 세미나; #69829D, 1440px shell, Pretendard.
-- Homepage editorial hero, five program entry links, upcoming-only schedule, review section. Program topics and event links visible without expanding accordions; archive cards link directly to detail pages and offer filter reset.
-- Local editor imports both 51 capture records and 30 provisional review groups. Groups remain separate from publishable reviews, with source IDs and names preserved as local text. No raw private captures or unapproved review text added to the repository. Firebase live sync is not configured.
-- QA: public/admin JS syntax; static IDs and relative file links across 15 HTML pages; mocked DOM for navigation, programs, filters, direct detail/review links, featured review pagination and 30-group import with duplicate prevention. Live browser rendering not verified.
-- Outstanding: official instructor portrait, event poster/photos, review publication permission, disputed event dates/years, Firebase authentication and server persistence, launch approval. Keep noindex until launch approval.
+- 주소: https://gangmisister.com/
+- 구성: 홈, 강사 소개, 세미나 일정·교육 안내, 교육 이력, 후기, 세미나 상세 9개
+- 디자인: 심볼 + 건강미 세미나, #69829D / #506780, Pretendard, 최대 본문 폭 1440px
+
+## 2026-12-14 홍보 흐름 개선
+
+- 홈 첫 화면에 가장 가까운 일정을 표시하고 일정 → 교육 내용 → 참여 안내로 연결했습니다.
+- 일정 카드는 날짜·요일·지역·교육명·시간을 한 단위로 보여 주며 카드 전체를 선택할 수 있습니다.
+- 서울 날짜를 기준으로 지난 일정을 예정 목록에서 제외합니다. 지난 일정의 실제 개최 여부는 자동으로 확정하지 않습니다.
+- PC 헤더의 일정 안내 버튼과 모바일 하단 고정 버튼을 공통으로 적용했습니다. 900px 이하에서 메뉴를 접어 태블릿에서의 충돌도 방지합니다.
+- 프로그램의 주요 교육 내용과 추천 대상은 기본 표시하며, 관련 과거 이력만 펼쳐 볼 수 있습니다.
+- 예정 행사 상세에 참여 안내, 일정 공유, 링크 복사 및 수동 복사 대안을 추가했습니다. 다른 회차·다음 일정으로 연결하는 경로를 정리했습니다.
+- 후기 자료의 주제 요약은 직접 인용과 구분합니다. 공개 후기 데이터가 없을 때 허위 수치나 임의 후기를 표시하지 않습니다.
+- 실제 심볼과 웹 글꼴로 렌더한 1200×630 공유 이미지를 모든 공개 페이지의 Open Graph / Twitter 메타에 연결했습니다.
+- Pretendard variable WOFF2를 자체 호스팅합니다. 공식 원본을 수정하지 않았으며 OFL 라이선스는 assets/fonts/OFL.txt에 포함했습니다.
+
+## 검증
+
+2026-12-14 실제 Chromium으로 주요 8페이지를 320 / 360 / 390 / 768 / 900 / 1024 / 1440px에서 검증했습니다.
+
+- 56개 페이지·화면 폭 조합: 문서 가로 넘침 0, 로컬 자산 로딩 실패 0, JavaScript 오류 0
+- Pretendard 로딩 정상
+- 모바일 메뉴와 포커스 복귀, 고정 버튼, 일정·참여 안내 앵커, 프로그램 이력 펼침, FAQ 키보드 동작 확인
+- 공유 API / 복사 / 수동 복사 / 취소 분기는 브라우저 API 응답을 제어해 확인했습니다. 실제 iOS·Android 공유창을 테스트한 것은 아닙니다.
+- 2026-12-15 및 2027-01-12 날짜를 주입해 지난 일정 제외와 대표 일정 교체·빈 일정 상태를 확인했습니다.
+- HTML 상대경로 및 페이지 내 앵커 검사에서 오류 없음
+
+## 콘텐츠 업데이트
+
+- 일정: assets/app.js의 future와 scheduleMeta. 실제 신청 링크·장소·교육비는 확인된 회차별 상세 페이지에 반영합니다.
+- 교육 프로그램과 이력: assets/app.js의 programs / past / archiveMeta.
+- 공개 후기: assets/reviews.js의 GGM_PUBLIC_REVIEWS. 소스 원문과 공개 여부를 확인한 익명 데이터만 넣습니다.
+- 관리자: /admin/은 브라우저 localStorage에 저장하는 편집 초안 도구입니다. Firebase 서버 저장·인증·자동 발행은 연결되어 있지 않습니다.
+
+현재 첨부자료로 공통 신청·문의처는 확인되지 않았습니다. 예정 행사의 미확정 장소·시간·교육비·접수 방법은 상세 화면에서 안내 대기 상태로 표시합니다. 이전에 설정된 noindex 상태는 유지합니다.
+
+후기 자료 51장은 이미지 수이며 작성자 수가 아닙니다. 30개 잠정 묶음과 원본 캡처는 공개 저장소에 포함하지 않습니다. 일부 과거 행사 연도는 아직 잠정값입니다.
