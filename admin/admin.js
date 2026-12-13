@@ -7,7 +7,14 @@ reviews:{label:'후기 관리',fields:[['title','교육명','text'],['eventId','
 };
 const seed={profile:[{id:'profile-1',title:'강미언니',role:'건강미 이사 · 에스테틱 교육 강사',body:''}],seminars:[{id:'profit-0824',title:'상담차트 판독법 + 재생프로그램 실기',date:'08.24 (연도 확인 중)',city:'대구',partner:'프로핏',status:'확인 중'},{id:'profit-0921',title:'상담차트 판독법 + 재생프로그램 실기 2차 앵콜',date:'09.21 (연도 확인 중)',city:'대구',partner:'프로핏',status:'확인 중'},{id:'lcosmetic-1007',title:'엘코스메틱 세미나',date:'2026.10.07 (잠정)',city:'부산',status:'확인 중'},{id:'rici-1020',title:'리시 컴퍼니 세미나',date:'2026.10.20 (잠정)',city:'',status:'확인 중'},{id:'daegu-ems-1102',title:'테라노바 EMS 바디케어 세미나',date:'2026.11.02 (잠정)',city:'대구',status:'확인 중'},{id:'gwangju-1103',title:'상담차트 판독법 + 근막 테크닉',date:'2026.11.03 (잠정)',city:'광주',partner:'뷰티슬림',status:'확인 중'},{id:'busan-ems-1123',title:'테라노바 EMS 바디케어 세미나',date:'2026.11.23 (잠정)',city:'부산',status:'확인 중'},{id:'daegu-skin-1214',title:'문제성 피부 건강미 테크닉',date:'2026.12.14',city:'대구',status:'예정'},{id:'busan-talk-0111',title:'TALK. TOUCH. TECH.',date:'2027.01.11',city:'부산',partner:'L COSMETIC',status:'예정'}],reviews:[]};
 const $=s=>document.querySelector(s), dialog=$('#editor');let data=structuredClone(seed),tab='seminars',editing=null;
-function valid(x){return x&&Object.keys(schemas).every(k=>Array.isArray(x[k])&&x[k].every(v=>v&&typeof v.id==='string'&&typeof v.title==='string'&&Object.values(v).every(a=>typeof a==='string'))&&new Set(Object.keys(schemas).flatMap(k=>x[k].map(v=>k+':'+v.id))).size===Object.keys(schemas).reduce((n,k)=>n+x[k].length,0)}
+function valid(x){
+ if(!x||typeof x!=='object')return false;
+ return Object.keys(schemas).every(k=>{
+  const rows=x[k];
+  if(!Array.isArray(rows)||!rows.every(v=>v&&typeof v.id==='string'&&typeof v.title==='string'&&Object.values(v).every(a=>typeof a==='string')))return false;
+  return new Set(rows.map(v=>v.id)).size===rows.length;
+ });
+}
 try{const stored=JSON.parse(localStorage.getItem(key));if(valid(stored))data=stored}catch(e){}
 function node(tag,text){const n=document.createElement(tag);n.textContent=text||'';return n}
 function say(t){$('#status').textContent=t}
