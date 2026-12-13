@@ -14,3 +14,10 @@
 - 코드 검수: HTML 상대 경로와 ID, JS 문법, 모의 DOM 기반 모바일 메뉴/교육 상세/이력 필터와 검색/상세 팝업/후기 승인 필터/관리자 초기화 확인. 실제 배포 브라우저 검수는 별도 필요.
 - 관리자 기존 JS 문법 오류 수정. 관리자 저장은 여전히 브라우저 로컬 초안이며 Firebase 인증 및 서버 저장은 미연결 상태.
 - 실제 프로필 사진, 공식 로고, 세미나 포스터, 공개 동의가 확인된 후기 콘텐츠는 별도 확보 후 반영.
+
+## 2026-12-14 site refinement
+- Shared CSS consolidated from approximately 50 KB to 29 KB; main, four content pages, nine seminar detail pages and local editor use the same design revision. Brand identity: symbol + 건강미 세미나; #69829D, 1440px shell, Pretendard.
+- Homepage editorial hero, five program entry links, upcoming-only schedule, review section. Program topics and event links visible without expanding accordions; archive cards link directly to detail pages and offer filter reset.
+- Local editor imports both 51 capture records and 30 provisional review groups. Groups remain separate from publishable reviews, with source IDs and names preserved as local text. No raw private captures or unapproved review text added to the repository. Firebase live sync is not configured.
+- QA: public/admin JS syntax; static IDs and relative file links across 15 HTML pages; mocked DOM for navigation, programs, filters, direct detail/review links, featured review pagination and 30-group import with duplicate prevention. Live browser rendering not verified.
+- Outstanding: official instructor portrait, event poster/photos, review publication permission, disputed event dates/years, Firebase authentication and server persistence, launch approval. Keep noindex until launch approval.
