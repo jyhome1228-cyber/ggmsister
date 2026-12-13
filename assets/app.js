@@ -99,7 +99,7 @@ function events(root,items,kind='related'){
 function initHome(){
  initHomeReviews();
  const upcoming=future.filter(x=>x[0].replaceAll('.','-')>=today());
- events($('#home-upcoming'),upcoming.length?upcoming.slice(0,2):future.slice(-2),'schedule');
+ events($('#home-upcoming'),upcoming.slice(0,2),'schedule');
  const root=$('#home-archive');root.replaceChildren();
  for(const x of archiveRecords.slice().reverse().slice(0,3)){
  const a=link('',eventUrl(x.id),'home-archive-row');
@@ -139,48 +139,43 @@ function initHomeReviews(){
 }
 function initPrograms(){
  events($('#upcoming'),future,'schedule');
+ const root=$('#programs'),jump=$('#program-jump');if(!root)return;
+ const short={consultation:'상담차트·재생',fascia:'근막 테크닉',ems:'EMS 바디케어',skin:'문제성 피부',collab:'기업 협업'};
  for(const p of programs){
+ if(jump)jump.append(link(short[p.id]||p.name,'#program-'+p.id,'program-jump-link'));
  const card=el('article',null,'program-detail');card.id='program-'+p.id;
  const intro=el('div',null,'program-intro');intro.append(el('p',p.en,'eyebrow'),el('h3',p.name),el('p',p.desc));
- const detail=el('details',null,'program-expand');detail.append(el('summary','교육 내용 및 관련 일정'));
- const body=el('div',null,'program-body');body.append(el('h4',p.pending?'공개된 교육 주제':'주요 교육 주제'));const ul=el('ul');for(const topic of p.topics)ul.append(el('li',topic));body.append(ul,el('h4','추천 대상'),el('p',p.audience));if(p.pending)body.append(el('p','세부 커리큘럼은 확정 후 안내합니다.','note'));
+ const audience=el('div',null,'program-audience');audience.append(el('h4','추천 대상'),el('p',p.audience));intro.append(audience);
+ const detail=el('div',null,'program-content');detail.append(el('h4',p.pending?'안내된 교육 주제':'주요 교육 주제'));
+ const ul=el('ul',null,'program-topic-list');for(const t of p.topics)ul.append(el('li',t));detail.append(ul);
+ if(p.pending)detail.append(el('p','세부 커리큘럼은 확인 후 안내합니다.','note'));
  const related=[...past,...future].filter(x=>p.match.split('|').some(s=>x[2].includes(s)));
- if(related.length){body.append(el('h4','관련 세미나'));const list=el('div',null,'related-events');events(list,related.slice().reverse());body.append(list);}
- if(archiveRecords.some(x=>x.program===p.id))body.append(link('해당 교육 이력 보기',url('archive','?program='+p.id)));
- if(p.id==='ems')body.append(link('수강 후기 보기',url('reviews','?event=busan-ems-1123')));
- detail.append(body);card.append(intro,detail);$('#programs').append(card);
+ if(related.length){const list=el('div',null,'related-events');detail.append(el('h4','관련 세미나'));events(list,related.slice().reverse());detail.append(list)}
+ const actions=el('div',null,'program-actions');if(archiveRecords.some(x=>x.program===p.id))actions.append(link('교육 이력 보기',url('archive','?program='+p.id),'text-link'));
+ if(p.id==='ems')actions.append(link('수강 후기 보기',url('reviews','?event=busan-ems-1123'),'text-link'));
+ detail.append(actions);card.append(intro,detail);root.append(card);
  }
- function revealProgram(){const target=location.hash.match(/^#program-([a-z]+)$/);if(target){const node=document.getElementById('program-'+target[1]);if(node){node.querySelector('details').open=true;requestAnimationFrame(()=>node.scrollIntoView({block:'start'}))}}}
- revealProgram();window.addEventListener('hashchange',revealProgram);
+ const target=location.hash.slice(1);
+ if(/^program-[a-z]+$/.test(target)){const node=document.getElementById(target);if(node)requestAnimationFrame(()=>node.scrollIntoView({block:'start'}))}
 }
 const reviewRows=(Array.isArray(window.GGM_PUBLIC_REVIEWS)?window.GGM_PUBLIC_REVIEWS:[]).filter(x=>x.approved===true&&x.id&&x.excerpt&&archiveRecords.some(e=>e.id===x.eventId));
 function setupDialog(dialog,close,restore){close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{const target=restore();if(target&&document.contains(target))target.focus({preventScroll:true})});dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}})}
 function initArchive(){
- const root=$('#history'),filters=$('#filters'),years=$('#archive-year'),ps=$('#archive-program'),search=$('#archive-search'),count=$('#archive-count'),dialog=$('#archive-dialog'),detail=$('#archive-detail');let city='전체',last=null,view='grid';
+ const root=$('#history'),filters=$('#filters'),years=$('#archive-year'),ps=$('#archive-program'),search=$('#archive-search'),count=$('#archive-count');let city='전체',view='grid';
  const params=new URLSearchParams(location.search);
  for(const p of programs){const o=el('option',p.name);o.value=p.id;ps.append(o)}if(programs.some(p=>p.id===params.get('program')))ps.value=params.get('program');
  const cities=['전체',...new Set(archiveRecords.map(x=>x.city))];if(cities.includes(params.get('city')))city=params.get('city');
- function show(x,trigger){
- last=trigger;detail.replaceChildren();const title=el('h3',x.title);title.id='archive-dialog-title';detail.append(el('p',(x.year?x.year+'년 (잠정)':'연도 확인 중')+' · '+x.date+' · '+x.city,'archive-date'),title);
- if(x.note)detail.append(el('p',x.note,'note'));if(x.partner)detail.append(el('p','협력사: '+x.partner));
- const p=programs.find(y=>y.id===x.program);if(p){detail.append(el('h4','관련 교육 프로그램'),el('p',p.desc),link('교육 프로그램 보기',url('seminar','#program-'+p.id)))}
- if(x.poster||x.photos.length){const gallery=el('div',null,'archive-gallery');for(const src of [x.poster,...x.photos].filter(Boolean)){const img=el('img');img.src=src;img.alt=x.title+' 교육 자료';img.loading='lazy';gallery.append(img)}detail.append(el('h4','교육 현장'),gallery)}
- else detail.append(el('h4','교육 현장'),el('p','포스터와 현장 사진은 준비 중입니다.','note'));
- if(reviewRows.some(y=>y.eventId===x.id)||x.reviewPending){detail.append(el('h4','수강생 후기'),link('해당 세미나 후기 보기',url('reviews','?event='+encodeURIComponent(x.id))))}
- if(!dialog.open)dialog.showModal();
- }
- setupDialog(dialog,$('#archive-close'),()=>last);
  function render(){
  const q=search.value.trim().toLocaleLowerCase();
  const rows=archiveRecords.filter(x=>(city==='전체'||x.city===city)&&(!years.value||(years.value==='unknown'?x.year===null:String(x.year)===years.value))&&(!ps.value||x.program===ps.value)&&(!q||[x.title,x.city,x.partner,x.date].join(' ').toLocaleLowerCase().includes(q))).slice().reverse();
  root.replaceChildren();count.textContent=rows.length+'건의 교육 기록';root.classList.toggle('archive-cards',view==='grid');
  if(!rows.length){root.append(el('p','조건에 맞는 교육 기록이 없습니다.','empty-message'));return}
- for(const x of rows){const item=el('article',null,'archive-entry'),date=el('div',null,'archive-date-block'),copy=el('div',null,'archive-copy');const program=programs.find(p=>p.id===x.program);const art=el('div',null,'archive-cover');const src=x.poster||x.photos[0];if(src){const img=el('img');img.src=src;img.alt=x.title+' 현장';img.loading='lazy';art.append(img)}else{art.append(el('span',program?program.en:'Seminar','archive-cover-category'),el('strong',x.city==='미확인'?'건강미 세미나':x.city+' 세미나','archive-cover-city'),el('span',x.date,'archive-cover-date'));art.classList.add('archive-cover-text')}
+ for(const x of rows){const item=link('',eventUrl(x.id),'archive-entry'),date=el('div',null,'archive-date-block'),copy=el('div',null,'archive-copy');const program=programs.find(p=>p.id===x.program);const art=el('div',null,'archive-cover');const src=x.poster||x.photos[0];if(src){const img=el('img');img.src=src;img.alt=x.title+' 현장';img.loading='lazy';art.append(img)}else{art.append(el('span',program?program.en:'Seminar','archive-cover-category'),el('strong',x.city==='미확인'?'건강미 세미나':x.city+' 세미나','archive-cover-city'),el('span',x.date,'archive-cover-date'));art.classList.add('archive-cover-text')}
  date.append(el('small',x.year?String(x.year)+' · 잠정':'연도 확인 중'),el('strong',x.date));copy.append(el('p',x.city+(x.partner?' · '+x.partner:''),'archive-city'),el('h3',x.title));if(x.note)copy.append(el('p',x.note,'note'));
- const b=link('상세 보기',eventUrl(x.id),'archive-button');b.setAttribute('aria-label',x.title+' '+x.date+' 상세 보기');b.dataset.eventId=x.id;item.append(art,date,copy,b);root.append(item)}
+ const b=el('span','상세 보기','archive-button');item.setAttribute('aria-label',x.title+' '+x.date+' 상세 보기');item.dataset.eventId=x.id;item.append(art,date,copy,b);root.append(item)}
  }
  for(const c of cities){const b=button(c,()=>{city=c;for(const other of filters.children)other.setAttribute('aria-pressed',String(other===b));render()});b.setAttribute('aria-pressed',String(c===city));filters.append(b)}
- for(const s of [years,ps])s.addEventListener('change',render);search.addEventListener('input',render);const gridButton=$('#archive-grid'),listButton=$('#archive-list');for(const [b,v] of [[gridButton,'grid'],[listButton,'list']])b.addEventListener('click',()=>{view=v;gridButton.setAttribute('aria-pressed',String(v==='grid'));listButton.setAttribute('aria-pressed',String(v==='list'));render()});render();
+ for(const s of [years,ps])s.addEventListener('change',render);search.addEventListener('input',render);const gridButton=$('#archive-grid'),listButton=$('#archive-list');for(const [b,v] of [[gridButton,'grid'],[listButton,'list']])b.addEventListener('click',()=>{view=v;gridButton.setAttribute('aria-pressed',String(v==='grid'));listButton.setAttribute('aria-pressed',String(v==='list'));render()});$('#archive-reset')?.addEventListener('click',()=>{city='전체';years.value='';ps.value='';search.value='';for(const other of filters.children)other.setAttribute('aria-pressed',String(other.textContent==='전체'));render()});render();
  const event=archiveRecords.find(x=>x.id===params.get('event'));if(event)location.replace(eventUrl(event.id));
 }
 function initReviews(){
