@@ -500,3 +500,27 @@ a.archive-button{display:inline-flex;align-items:center;justify-content:center;m
 #review-detail .review-image-link img{width:100%;height:auto;margin:0}
 @media(max-width:1000px){#reviews .insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.review-page-head{padding:0 0 22px}.review-context{padding:18px;gap:8px;flex-direction:column;align-items:flex-start}.review-context .text-link{margin-left:0}#reviews .insights-grid{grid-template-columns:1fr}#reviews .insights-grid article,#reviews .review-card{padding:20px}.review-results{align-items:flex-start;flex-direction:column}.review-results label,#review-search{width:100%}.review-image-gallery{grid-template-columns:1fr}}
+
+/* D05 shared Korean lockup and home review collection */
+.brand.brand-lockup{gap:11px;align-items:center}
+.brand.brand-lockup .brand-mark{width:25px;height:43px;object-fit:contain}
+.brand.brand-lockup .brand-name{font-family:inherit;font-size:20px;font-weight:650;letter-spacing:-.045em;color:#506780;line-height:1.35}
+.brand-name small{font-size:12px;font-weight:500;margin-left:6px}
+.public-site .footer-brand{gap:10px;flex-wrap:nowrap}
+.public-site .footer-brand .footer-mark{width:24px;height:40px;object-fit:contain;filter:none}
+.public-site .footer-brand span{font-family:inherit;font-size:18px;font-weight:650;color:#506780;letter-spacing:-.035em}
+.home-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-review-card{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:24px;background:white}
+.home-review-card blockquote{font-size:18px;font-weight:550;line-height:1.75;margin:16px 0 22px;overflow-wrap:anywhere;white-space:pre-line}
+.home-review-card-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.home-review-card-foot p{font-size:14px;margin:0 0 6px}
+.home-review-card-foot .note{font-size:13px}
+.home-review-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px;font-size:14px;color:var(--brand-dark)}
+.home-review-controls button{border-radius:8px}
+.home-review-summary{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px;background:var(--brand-pale);border-radius:12px}
+.home-review-summary h3{font-size:21px;margin:0 0 10px}
+.home-review-summary p{margin-bottom:8px}
+.home-review-summary p:last-child{margin:0}
+.home-review-summary .cta{flex-shrink:0}
+@media(max-width:1000px){.home-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.brand.brand-lockup{gap:8px}.brand.brand-lockup .brand-mark{width:22px;height:37px}.brand.brand-lockup .brand-name{font-size:18px}.home-review-grid{grid-template-columns:1fr}.home-review-card{padding:20px}.home-review-summary{flex-direction:column;align-items:flex-start;padding:22px;gap:16px}.home-review-summary h3{font-size:19px}}
