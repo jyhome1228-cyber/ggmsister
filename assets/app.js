@@ -125,7 +125,7 @@ function initPrograms(){
 const reviewRows=(Array.isArray(window.GGM_PUBLIC_REVIEWS)?window.GGM_PUBLIC_REVIEWS:[]).filter(x=>x.approved===true&&x.id&&x.excerpt&&archiveRecords.some(e=>e.id===x.eventId));
 function setupDialog(dialog,close,restore){close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{const target=restore();if(target&&document.contains(target))target.focus({preventScroll:true})});dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}})}
 function initArchive(){
- const root=$('#history'),filters=$('#filters'),years=$('#archive-year'),ps=$('#archive-program'),search=$('#archive-search'),count=$('#archive-count'),dialog=$('#archive-dialog'),detail=$('#archive-detail');let city='전체',last=null;
+ const root=$('#history'),filters=$('#filters'),years=$('#archive-year'),ps=$('#archive-program'),search=$('#archive-search'),count=$('#archive-count'),dialog=$('#archive-dialog'),detail=$('#archive-detail');let city='전체',last=null,view='grid';
  const params=new URLSearchParams(location.search);
  for(const p of programs){const o=el('option',p.name);o.value=p.id;ps.append(o)}if(programs.some(p=>p.id===params.get('program')))ps.value=params.get('program');
  const cities=['전체',...new Set(archiveRecords.map(x=>x.city))];if(cities.includes(params.get('city')))city=params.get('city');
@@ -142,14 +142,14 @@ function initArchive(){
  function render(){
  const q=search.value.trim().toLocaleLowerCase();
  const rows=archiveRecords.filter(x=>(city==='전체'||x.city===city)&&(!years.value||(years.value==='unknown'?x.year===null:String(x.year)===years.value))&&(!ps.value||x.program===ps.value)&&(!q||[x.title,x.city,x.partner,x.date].join(' ').toLocaleLowerCase().includes(q))).slice().reverse();
- root.replaceChildren();count.textContent=rows.length+'건의 교육 기록';
+ root.replaceChildren();count.textContent=rows.length+'건의 교육 기록';root.classList.toggle('archive-cards',view==='grid');
  if(!rows.length){root.append(el('p','조건에 맞는 교육 기록이 없습니다.','empty-message'));return}
- for(const x of rows){const item=el('article',null,'archive-entry'),date=el('div',null,'archive-date-block'),copy=el('div',null,'archive-copy');
+ for(const x of rows){const item=el('article',null,'archive-entry'),date=el('div',null,'archive-date-block'),copy=el('div',null,'archive-copy');const program=programs.find(p=>p.id===x.program);const art=el('div',null,'archive-cover');const src=x.poster||x.photos[0];if(src){const img=el('img');img.src=src;img.alt=x.title+' 현장';img.loading='lazy';art.append(img)}else{art.append(el('span',program?program.en:'Seminar','archive-cover-category'),el('strong',x.city==='미확인'?'건강미 세미나':x.city+' 세미나','archive-cover-city'),el('span',x.date,'archive-cover-date'));art.classList.add('archive-cover-text')}
  date.append(el('small',x.year?String(x.year)+' · 잠정':'연도 확인 중'),el('strong',x.date));copy.append(el('p',x.city+(x.partner?' · '+x.partner:''),'archive-city'),el('h3',x.title));if(x.note)copy.append(el('p',x.note,'note'));
- const b=button('상세 보기',()=>show(x,b),'archive-button');b.setAttribute('aria-label',x.title+' '+x.date+' 상세 보기');b.dataset.eventId=x.id;item.append(date,copy,b);root.append(item)}
+ const b=button('상세 보기',()=>show(x,b),'archive-button');b.setAttribute('aria-label',x.title+' '+x.date+' 상세 보기');b.dataset.eventId=x.id;item.append(art,date,copy,b);root.append(item)}
  }
  for(const c of cities){const b=button(c,()=>{city=c;for(const other of filters.children)other.setAttribute('aria-pressed',String(other===b));render()});b.setAttribute('aria-pressed',String(c===city));filters.append(b)}
- for(const s of [years,ps])s.addEventListener('change',render);search.addEventListener('input',render);render();
+ for(const s of [years,ps])s.addEventListener('change',render);search.addEventListener('input',render);const gridButton=$('#archive-grid'),listButton=$('#archive-list');for(const [b,v] of [[gridButton,'grid'],[listButton,'list']])b.addEventListener('click',()=>{view=v;gridButton.setAttribute('aria-pressed',String(v==='grid'));listButton.setAttribute('aria-pressed',String(v==='list'));render()});render();
  const event=archiveRecords.find(x=>x.id===params.get('event'));if(event){const b=[...root.querySelectorAll('button')].find(x=>x.dataset.eventId===event.id);show(event,b)}
 }
 function initReviews(){
