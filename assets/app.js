@@ -264,7 +264,9 @@ function initReviews(){
   const root=$('#review-detail');root.replaceChildren();
   const title=el('h3',x.title||'수강생 후기');title.id='review-dialog-title';
   root.append(el('p',x.topic||'수강 후기','review-tag'),title,el('p',label(x),'note'));
-  root.append(el('blockquote',x.body||x.excerpt,'review-full-text'));
+  const content=el('div',null,'review-full-text');
+  for(const paragraph of (x.body||x.excerpt).split(/\\n\\s*\\n/).map(s=>s.replace(/\\n/g,' ').trim()).filter(Boolean))content.append(el('p',paragraph,'review-paragraph'));
+  root.append(content);
   root.append(el('p',x.attribution||'부산 세미나 수강 후기','review-attribution'));
   root.append(link('관련 세미나 보기',eventUrl(x.eventId),'text-link'));
   dialog.showModal();dialog.scrollTop=0;$('#review-close').focus({preventScroll:true});
