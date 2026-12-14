@@ -24,3 +24,5 @@ body>header .brand span{color:var(--brand-dark)}
 .admin .import{display:inline-flex;align-items:center;border-radius:8px}
 @media(max-width:1000px){.admin .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.admin-search{flex-direction:column;align-items:stretch;gap:6px}.admin .item>div:last-child{flex-shrink:1}.admin .metric{padding:12px}}
+
+.admin-application-note{padding:18px 22px;background:#f7f9fb;border:1px solid #dbe4ec;border-radius:10px;margin-bottom:18px}.admin-application-note h2{font-size:18px;margin:0 0 10px}.admin-application-note p{font-size:14px;margin:0 0 7px}.admin-application-note p:last-child{margin:0}
