@@ -463,3 +463,16 @@ dialog::backdrop{background:#26343e99}
 @media(max-width:1000px) and (min-width:721px){.review-toolbar{grid-template-columns:1fr 1fr}.review-toolbar .review-search-label{grid-column:1}.review-toolbar>button{justify-self:start}.review-results{align-items:flex-start}.review-source-note{max-width:330px;text-align:right}}
 @media(max-width:720px){.review-card{padding:22px;min-height:0}.review-toolbar{grid-template-columns:1fr 1fr;padding:16px;gap:12px}.review-toolbar>label:first-child{grid-column:1/-1}.review-toolbar .review-search-label{grid-column:1/-1}.review-toolbar>button{grid-column:2;grid-row:2;align-self:end;justify-self:end}.review-results{gap:6px;margin:20px 0 16px}.review-source-note{font-size:12px;max-width:100%;text-align:left}.review-card-quote{-webkit-line-clamp:6}.review-grid{gap:14px}.review-full-text{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.review-card{transition:none}}
+
+/* Review editorial typography: preserve author voice, avoid excessive line breaks */
+#review-dialog .review-full-text{font-size:16px;line-height:1.75;white-space:normal;letter-spacing:-.02em;margin:22px 0 24px;word-break:keep-all;overflow-wrap:anywhere}
+#review-dialog .review-full-text .review-paragraph{margin:0 0 16px;line-height:inherit}
+#review-dialog .review-full-text .review-paragraph:last-child{margin-bottom:0}
+.review-static-paragraphs{margin-top:14px}
+.review-static-paragraphs p{margin:0 0 16px!important;font-size:15px;line-height:1.75!important;white-space:normal!important;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.review-static-paragraphs p:last-child{margin-bottom:0!important}
+.review-card .review-card-quote,.home-review-card blockquote{line-height:1.72;letter-spacing:-.02em;word-break:keep-all;white-space:normal}
+#review-dialog .dialog-head{margin-bottom:20px}
+#review-detail>.note{margin-bottom:20px}
+#review-detail>.review-attribution{margin-top:22px}
+@media(max-width:720px){#review-dialog .review-full-text{font-size:15px;line-height:1.75}.review-static-paragraphs p{font-size:15px}}
