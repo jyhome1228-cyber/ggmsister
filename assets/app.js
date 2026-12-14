@@ -135,14 +135,14 @@ function initHome(){
 function initHomeReviews(){
  const panel=$('#home-review-featured'),summary=$('#home-review-summary'),grid=$('#home-review-grid'),controls=$('#home-review-controls');
  if(!panel||!summary||!grid||!controls)return;
- const rows=reviewRows.filter(x=>x.featured===true).slice(0,6);
+ const rows=reviewRows.filter(x=>x.featured===true).slice(0,8);
  if(!rows.length)return;
  panel.hidden=false;summary.hidden=true;
  const mobile=matchMedia('(max-width: 720px)'),tablet=matchMedia('(max-width: 1000px)');
  let index=0;
  const prev=$('#home-review-prev'),next=$('#home-review-next'),position=$('#home-review-position');
  function render(){
- const size=mobile.matches?1:tablet.matches?2:3;
+ const size=mobile.matches?1:tablet.matches?2:4;
  const pages=Math.ceil(rows.length/size);index=Math.min(index,pages-1);
  grid.replaceChildren();
  for(const x of rows.slice(index*size,(index+1)*size)){
@@ -243,40 +243,81 @@ function initArchive(){
  syncControls();render();$('.archive-controls').hidden=false;$('.archive-results-head').hidden=false;
 }
 function initReviews(){
- const ev=$('#review-event'),topic=$('#review-topic'),list=$('#review-list'),count=$('#review-count'),more=$('#review-more'),dialog=$('#review-dialog'),toolbar=$('.review-toolbar'),search=$('#review-search'),context=$('#review-context');let limit=9,index=0,last=null;
- const requested=new URLSearchParams(location.search).get('event');
- const selectedEvent=archiveRecords.find(e=>e.id===requested);
- function label(x){const e=archiveRecords.find(e=>e.id===x.eventId);return e.city+' · '+e.title+' · '+e.date}
- function showContext(e){context.replaceChildren();context.hidden=!e;if(e){context.append(el('div',e.city+' · '+e.date,'review-context-date'),el('strong',e.title),link('세미나 상세 보기',eventUrl(e.id),'text-link'))}}
- showContext(selectedEvent);
- const insights=$('.review-insights');if(insights)insights.hidden=!!selectedEvent&&selectedEvent.id!=='busan-ems-1123';
- if(!reviewRows.length){list.append(el('div','개별 수강 후기는 원문 및 공개 여부를 확인한 후 순차적으로 게시됩니다.','review-empty'));list.append(link(selectedEvent?'세미나 상세 보기':'세미나 이력 보기',selectedEvent?eventUrl(selectedEvent.id):url('archive'),'text-link'));return}
- toolbar.hidden=false;count.hidden=false;$('#review-search-wrap').hidden=false;
- for(const e of archiveRecords.filter(e=>reviewRows.some(x=>x.eventId===e.id)||e.id===requested)){const o=el('option',e.date+' · '+e.city+' · '+e.title);o.value=e.id;ev.append(o)}
+ const ev=$('#review-event'),topic=$('#review-topic'),list=$('#review-list'),count=$('#review-count'),more=$('#review-more'),dialog=$('#review-dialog'),toolbar=$('.review-toolbar'),search=$('#review-search'),context=$('#review-context');
+ if(!ev||!topic||!list||!count||!more||!dialog||!search)return;
+ const pageSize=12,params=new URLSearchParams(location.search);
+ const requested=params.get('event'),selectedEvent=archiveRecords.find(e=>e.id===requested);
+ let limit=pageSize,last=null;
+ function label(x){const e=archiveRecords.find(e=>e.id===x.eventId);return e.city+' · '+e.title}
+ function showContext(e){
+  context.replaceChildren();context.hidden=!e;
+  if(e)context.append(el('span',e.city+' 세미나','review-context-date'),el('strong',e.title),link('세미나 상세 보기',eventUrl(e.id),'text-link'));
+ }
+ if(!reviewRows.length)return;
+ for(const e of archiveRecords.filter(e=>reviewRows.some(x=>x.eventId===e.id)||e.id===requested)){
+  const o=el('option',e.city+' · '+e.title);o.value=e.id;ev.append(o);
+ }
  if(selectedEvent)ev.value=selectedEvent.id;
- for(const t of new Set(reviewRows.map(x=>x.topic).filter(Boolean))){const o=el('option',t);o.value=t;topic.append(o)}
+ for(const value of new Set(reviewRows.map(x=>x.topic).filter(Boolean))){const o=el('option',value);o.value=value;topic.append(o)}
  function openReview(x,trigger){
- last=trigger;const root=$('#review-detail');root.replaceChildren();const title=el('h3','수강생 후기');title.id='review-dialog-title';
- root.append(el('p',x.topic,'review-tag'),title,el('p',label(x),'note'),el('blockquote',x.excerpt,'review-detail-quote'));
- if(x.body&&x.body!==x.excerpt){root.append(el('h4',x.bodyComplete===true?'후기 전문':'추가 후기 발췌'),el('p',x.body,'review-full-text'))}
- root.append(el('p',x.attribution||'세미나 참여자','review-attribution'));
- const images=Array.isArray(x.images)?x.images:[];
- if(images.length){root.append(el('h4','후기 이미지'));const gallery=el('div',null,'review-image-gallery');for(const src of images){if(typeof src!=='string'||!src.trim())continue;const img=el('img');img.src=src;img.alt='공개 동의를 받은 익명 후기 이미지';img.loading='lazy';const a=link('',src,'review-image-link');a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','후기 이미지 원본 크기로 보기');a.append(img);gallery.append(a)}root.append(gallery)}
- root.append(link('관련 세미나 보기',eventUrl(x.eventId),'text-link'));dialog.showModal()
+  last=trigger;
+  const root=$('#review-detail');root.replaceChildren();
+  const title=el('h3',x.title||'수강생 후기');title.id='review-dialog-title';
+  root.append(el('p',x.topic||'수강 후기','review-tag'),title,el('p',label(x),'note'));
+  root.append(el('blockquote',x.body||x.excerpt,'review-full-text'));
+  root.append(el('p',x.attribution||'부산 세미나 수강 후기','review-attribution'));
+  root.append(link('관련 세미나 보기',eventUrl(x.eventId),'text-link'));
+  dialog.showModal();dialog.scrollTop=0;$('#review-close').focus({preventScroll:true});
  }
  setupDialog(dialog,$('#review-close'),()=>last);
- function card(x){const c=el('article',null,'review-card');const header=el('div',null,'review-card-head');header.append(el('span',x.topic||'수강 후기','review-tag'),el('span','“','review-quote-mark'));c.append(header,el('blockquote',x.excerpt));const foot=el('div',null,'review-card-foot');foot.append(el('p',x.attribution||'세미나 참여자','review-attribution'),el('p',label(x),'note'));const b=button(x.bodyComplete===true?'후기 전문 보기':'후기 상세 보기',()=>openReview(x,b),'review-detail-button');foot.append(b);c.append(foot);return c}
- function filtered(){const q=search.value.trim().toLocaleLowerCase();return reviewRows.filter(x=>(!ev.value||x.eventId===ev.value)&&(!topic.value||x.topic===topic.value)&&(!q||[x.excerpt,x.body,x.topic,label(x)].filter(Boolean).join(' ').toLocaleLowerCase().includes(q)))}
- function render(){const rows=filtered();list.replaceChildren();count.textContent='공개 후기 '+rows.length+'건';more.hidden=rows.length<=limit;if(!rows.length){list.append(el('p','선택한 조건에 맞는 후기가 없습니다.','review-empty'));return}for(const x of rows.slice(0,limit))list.append(card(x))}
- let featured=[];
- function feature(){featured=filtered().filter(x=>x.featured).slice(0,6);$('#review-featured').hidden=!featured.length;if(!featured.length)return;index=(index+featured.length)%featured.length;$('#review-highlight').replaceChildren(card(featured[index]));for(const s of ['#review-prev','#review-next'])$(s).disabled=featured.length<2}
- function refresh(){limit=9;index=0;showContext(archiveRecords.find(e=>e.id===ev.value));if(insights)insights.hidden=!!ev.value&&ev.value!=='busan-ems-1123';render();feature()}
- for(const s of [ev,topic])s.addEventListener('change',refresh);search.addEventListener('input',refresh);more.addEventListener('click',()=>{limit+=9;render()});
- $('#review-prev').addEventListener('click',()=>{if(featured.length){index=(index+featured.length-1)%featured.length;feature()}});$('#review-next').addEventListener('click',()=>{if(featured.length){index=(index+1)%featured.length;feature()}});
- refresh();
- const requestedReview=new URLSearchParams(location.search).get('review');
- const direct=reviewRows.find(x=>x.id===requestedReview&&(!requested||x.eventId===requested));
- if(direct)openReview(direct,null);
+ function card(x){
+  const c=el('article',null,'review-card');c.dataset.reviewId=x.id;
+  const header=el('div',null,'review-card-head');header.append(el('span',x.topic||'수강 후기','review-tag'));
+  c.append(header,el('blockquote',x.excerpt,'review-card-quote'));
+  const foot=el('div',null,'review-card-foot');
+  foot.append(el('p',x.attribution||'부산 세미나 수강 후기','review-attribution'));
+  if(x.body!==x.excerpt||x.excerpt.length>80){
+   const b=button('후기 더 읽기',()=>openReview(x,b),'review-detail-button');
+   b.setAttribute('aria-label',(x.topic||'수강')+' 후기 더 읽기');foot.append(b);
+  }
+  c.append(foot);return c;
+ }
+ function filtered(){
+  const q=search.value.trim().toLocaleLowerCase();
+  return reviewRows.filter(x=>(!ev.value||x.eventId===ev.value)&&(!topic.value||x.topic===topic.value)&&(!q||[x.excerpt,x.body,x.topic,label(x)].filter(Boolean).join(' ').toLocaleLowerCase().includes(q)));
+ }
+ function reset(){ev.value='';topic.value='';search.value='';refresh()}
+ function render(){
+  const rows=filtered();list.replaceChildren();
+  const shown=Math.min(rows.length,limit);
+  count.textContent='후기 발췌 '+rows.length+'개'+(shown<rows.length?' · '+shown+'개 표시':'');
+  more.hidden=rows.length<=limit;
+  more.textContent='후기 더 보기 ('+Math.min(pageSize,Math.max(0,rows.length-limit))+'개)';
+  if(!rows.length){
+   const empty=el('div',null,'review-empty');
+   empty.append(el('p','조건에 맞는 후기가 없습니다. 다른 주제나 검색어로 찾아보세요.'),button('전체 후기 보기',reset,'review-reset-inline'));
+   list.append(empty);return;
+  }
+  for(const x of rows.slice(0,limit))list.append(card(x));
+ }
+ function refresh(){limit=pageSize;showContext(archiveRecords.find(e=>e.id===ev.value));render()}
+ for(const select of [ev,topic])select.addEventListener('change',refresh);
+ search.maxLength=120;
+ search.addEventListener('input',e=>{if(!e.isComposing)refresh()});
+ search.addEventListener('compositionend',refresh);
+ $('#review-reset')?.addEventListener('click',reset);
+ more.addEventListener('click',()=>{
+  const firstNew=limit;limit+=pageSize;render();
+  [...list.children].slice(firstNew).find(x=>x.querySelector('button'))?.querySelector('button').focus();
+ });
+ refresh();toolbar.hidden=false;count.hidden=false;
+ const direct=reviewRows.find(x=>x.id===params.get('review')&&(!requested||x.eventId===requested));
+ if(direct){
+  const position=filtered().findIndex(x=>x.id===direct.id);
+  if(position>=limit){limit=Math.ceil((position+1)/pageSize)*pageSize;render()}
+  const trigger=[...list.children].find(x=>x.dataset.reviewId===direct.id)?.querySelector('button');
+  openReview(direct,trigger||null);
+ }
 }
 function initNav(){
  const nav=$('#site-nav'),toggle=$('.nav-toggle');if(!nav||!toggle)return;const mobile=matchMedia('(max-width: 900px)');
@@ -308,4 +349,5 @@ function initEventSharing(){
 initNav();
 if(page==='home')initHome();else if(page==='seminar')initPrograms();else if(page==='archive')initArchive();else if(page==='reviews')initReviews();else if(page==='detail'){const status=$('[data-event-date]');if(status){status.textContent=scheduleState(status.dataset.eventDate.replaceAll('-','.'));if(status.dataset.eventDate<today()){const participation=$('#participation .note');if(participation)participation.textContent='안내된 날짜가 지난 일정입니다. 현재 접수 가능한 교육은 새로운 세미나 일정을 확인해 주세요.';}}initEventSharing();}
 })();
+
 
