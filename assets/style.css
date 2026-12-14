@@ -547,3 +547,9 @@ dialog::backdrop{background:#26343e99}
 .home-speaker-avatar{float:right;width:100px;height:100px;object-fit:contain;object-position:center bottom;margin:0 0 10px 18px;background:#e5edf4;border-radius:12px}
 @media(max-width:900px){.instructor-credentials>div{padding:18px 14px}.instructor-credentials strong{font-size:20px}}
 @media(max-width:720px){.instructor-editorial-photo{grid-template-columns:1fr;gap:24px}.instructor-portrait-panel{aspect-ratio:1.5;min-height:210px;max-height:310px}.instructor-portrait{width:80%;height:100%}.instructor-editorial-photo .instructor-bio h2{font-size:27px}.instructor-credentials{grid-template-columns:1fr;margin-top:26px}.instructor-credentials>div{flex-direction:row;align-items:baseline;gap:18px;padding:15px 4px}.instructor-credentials>div+div{border-left:0;border-top:1px solid #e1e6ec}.instructor-credentials strong{min-width:85px;font-size:20px}.instructor-credentials span{font-size:14px}.home-speaker-avatar{width:84px;height:84px}}
+
+/* Keep optimized photographic background seamlessly aligned */
+.instructor-portrait-panel{background:#edf2f6}
+.instructor-portrait{width:min(95%,340px);height:auto;max-height:340px}
+.home-speaker-avatar{background:#edf2f6}
+@media(max-width:720px){.instructor-portrait{width:min(82%,310px);max-height:310px}}
