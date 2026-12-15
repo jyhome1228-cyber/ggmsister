@@ -320,7 +320,6 @@ function initArchive(){
    const item=el('details',null,'archive-entry archive-entry-expandable');
    item.name='archive-inline-history';item.dataset.eventId=x.id;
    const trigger=el('summary',null,'archive-entry-summary');
-   trigger.setAttribute('aria-label',x.title+' '+x.date+' 교육 내용 펼치기');
    const date=el('div',null,'archive-date-block'),copy=el('div',null,'archive-copy');
    const art=el('div',null,'archive-cover archive-cover-photo');
    const img=el('img');img.src='../assets/seminar-classroom-grayscale.webp';img.alt='건강미 세미나 강의 현장 대표 사진';img.width=640;img.height=360;img.loading='lazy';img.decoding='async';art.append(img);
