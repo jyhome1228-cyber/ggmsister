@@ -136,30 +136,79 @@ function initHomeReviews(){
  const panel=$('#home-review-featured'),summary=$('#home-review-summary'),grid=$('#home-review-grid'),controls=$('#home-review-controls');
  if(!panel||!summary||!grid||!controls)return;
  const rows=reviewRows.filter(x=>x.featured===true).slice(0,8);
- if(!rows.length)return;
+ if(!rows.length){panel.hidden=true;summary.hidden=false;return;}
  panel.hidden=false;summary.hidden=true;
- const mobile=matchMedia('(max-width: 720px)'),tablet=matchMedia('(max-width: 1000px)');
- let index=0;
- const prev=$('#home-review-prev'),next=$('#home-review-next'),position=$('#home-review-position');
+ const mobile=matchMedia('(max-width: 720px)'),tablet=matchMedia('(max-width: 1000px)'),reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ const prev=$('#home-review-prev'),next=$('#home-review-next'),position=$('#home-review-position'),toggle=$('#home-review-toggle');
+ let index=0,autoplayPaused=false,timer=null,touchStartX=null;
+ const pageSize=()=>mobile.matches?1:tablet.matches?2:4;
+ const pageCount=()=>Math.ceil(rows.length/pageSize());
+ const shorten=value=>{
+  const s=String(value).replace(/\\s+/g,' ').trim();
+  if(s.length<=108)return s;
+  let cut=s.slice(0,108).replace(/\\s+\\S*$/,'');
+  if(cut.length<77)cut=s.slice(0,108);
+  return cut+'…';
+ };
+ function card(x){
+  const e=archiveRecords.find(y=>y.id===x.eventId);
+  const c=el('article',null,'home-review-card');
+  const head=el('div',null,'home-review-card-head');
+  const stars=el('span','★★★★★','home-review-stars');stars.setAttribute('aria-hidden','true');
+  head.append(el('span',x.topic||'수강 후기','home-review-topic'),stars);
+  const foot=el('div',null,'home-review-card-foot');
+  const a=link('후기 읽기',url('reviews','?event='+encodeURIComponent(x.eventId)+'&review='+encodeURIComponent(x.id)),'home-review-card-link');
+  a.setAttribute('aria-label',(x.topic||'수강')+' 후기 상세 읽기');
+  foot.append(el('span',e?e.city+' 세미나 수강 후기':'수강생 후기'),a);
+  c.append(head,el('blockquote',shorten(x.excerpt)),foot);
+  return c;
+ }
  function render(){
- const size=mobile.matches?1:tablet.matches?2:4;
- const pages=Math.ceil(rows.length/size);index=Math.min(index,pages-1);
- grid.replaceChildren();
- for(const x of rows.slice(index*size,(index+1)*size)){
- const e=archiveRecords.find(y=>y.id===x.eventId);
- const card=el('article',null,'home-review-card');
- card.append(el('p',x.topic||'수강 후기','review-tag'),el('blockquote',x.excerpt));
- const footer=el('div',null,'home-review-card-foot');
- footer.append(el('p',x.attribution||'세미나 참여자'),el('p',e.city+' · '+e.title,'note'),link('후기 상세 보기',url('reviews','?event='+encodeURIComponent(x.eventId)+'&review='+encodeURIComponent(x.id)),'text-link'));
- card.append(footer);grid.append(card);
+  const count=pageCount();index=(index%count+count)%count;
+  grid.replaceChildren(...rows.slice(index*pageSize(),(index+1)*pageSize()).map(card));
+  grid.classList.remove('home-review-animate');
+  if(!reducedMotion.matches){void grid.offsetWidth;grid.classList.add('home-review-animate');}
+  controls.hidden=count<=1;
+  prev.disabled=count<=1;next.disabled=count<=1;
+  position.textContent=(index+1)+' / '+count;
+  toggle.textContent=autoplayPaused?'재생':'일시정지';
+  toggle.setAttribute('aria-pressed',String(autoplayPaused));
+  toggle.setAttribute('aria-label',autoplayPaused?'후기 자동 롤링 재생':'후기 자동 롤링 일시정지');
  }
- controls.hidden=pages<=1;prev.disabled=index===0;next.disabled=index>=pages-1;
- position.textContent=(index+1)+' / '+pages;
+ function stopAuto(){if(timer!==null){clearInterval(timer);timer=null;}}
+ function canAuto(){return pageCount()>1&&!autoplayPaused&&!reducedMotion.matches&&!document.hidden&&!panel.matches(':hover')&&!controls.matches(':hover')&&!panel.contains(document.activeElement)&&!controls.contains(document.activeElement);}
+ function updateAuto(){
+  stopAuto();
+  if(canAuto())timer=setInterval(()=>{index=(index+1)%pageCount();render();},6000);
  }
- prev.addEventListener('click',()=>{index=Math.max(0,index-1);render()});
- next.addEventListener('click',()=>{index++;render()});
- for(const mq of [mobile,tablet]){if(mq.addEventListener)mq.addEventListener('change',()=>{index=0;render()});else mq.addListener(()=>{index=0;render()})}
- render();
+ function navigate(delta){index=(index+delta+pageCount())%pageCount();render();updateAuto();}
+ prev.addEventListener('click',()=>navigate(-1));
+ next.addEventListener('click',()=>navigate(1));
+ toggle.addEventListener('click',()=>{
+  autoplayPaused=!autoplayPaused;
+  render();updateAuto();
+ });
+ for(const node of [panel,controls]){
+  node.addEventListener('mouseenter',updateAuto);
+  node.addEventListener('mouseleave',updateAuto);
+  node.addEventListener('focusin',updateAuto);
+  node.addEventListener('focusout',()=>setTimeout(updateAuto,0));
+ }
+ grid.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0]?.screenX??null;},{passive:true});
+ grid.addEventListener('touchend',e=>{
+  if(touchStartX===null)return;
+  const dx=(e.changedTouches[0]?.screenX??touchStartX)-touchStartX;
+  touchStartX=null;
+  if(Math.abs(dx)>45)navigate(dx<0?1:-1);
+ },{passive:true});
+ const onResize=()=>{index=0;render();updateAuto();};
+ for(const mq of [mobile,tablet,reducedMotion]){
+  if(mq.addEventListener)mq.addEventListener('change',onResize);
+  else if(mq.addListener)mq.addListener(onResize);
+ }
+ document.addEventListener('visibilitychange',updateAuto);
+ window.addEventListener('pagehide',stopAuto,{once:true});
+ render();updateAuto();
 }
 function initPrograms(){
  renderSchedule($('#upcoming'));
