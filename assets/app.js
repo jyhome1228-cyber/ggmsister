@@ -276,7 +276,7 @@ function initReviews(){
   const c=el('article',null,'review-card');c.dataset.reviewId=x.id;
   const header=el('div',null,'review-card-head');
   const origin=el('span',null,'review-origin');origin.append(el('span','★','review-origin-icon'),' 실제 수강 후기');
-  const stars=el('span','✦ ★ ✦','review-card-stars');stars.setAttribute('aria-hidden','true');
+  const stars=el('span','★★★★★','review-card-stars');stars.setAttribute('aria-hidden','true');
   header.append(origin,stars);
   c.append(header,el('span',x.topic||'수강 후기','review-tag'),el('blockquote',x.excerpt,'review-card-quote'));
   const foot=el('div',null,'review-card-foot');
