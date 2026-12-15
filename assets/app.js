@@ -144,9 +144,9 @@ function initHomeReviews(){
  const pageSize=()=>mobile.matches?1:tablet.matches?2:4;
  const pageCount=()=>Math.ceil(rows.length/pageSize());
  const shorten=value=>{
-  const s=String(value).replace(/\\s+/g,' ').trim();
+  const s=String(value).replace(/\s+/g,' ').trim();
   if(s.length<=108)return s;
-  let cut=s.slice(0,108).replace(/\\s+\\S*$/,'');
+  let cut=s.slice(0,108).replace(/\s+\S*$/,'');
   if(cut.length<77)cut=s.slice(0,108);
   return cut+'…';
  };
