@@ -1025,3 +1025,55 @@ body[data-page="home"] .home-hero-photo .hero-secondary-link:hover{color:#fff}
  body[data-page="home"] .home-hero-photo>.hero-copy{min-height:360px;padding:22px 20px}
  body[data-page="home"] .home-hero-photo h1,body[data-page="home"] .home-hero-photo h1 span{font-size:26px}
 }
+
+/* High-resolution 1942px hero + two real education photographs */
+body[data-page="home"] .home-hero-photo .home-hero-photo-image{
+  width:100%;height:100%;object-fit:cover;object-position:center 46%;
+  filter:grayscale(1) contrast(1.03);image-rendering:auto;
+}
+body[data-page="home"] .home-hero-photo .home-hero-photo-frame::after{
+  background:linear-gradient(90deg,
+    rgba(12,24,35,.93) 0%,
+    rgba(16,33,48,.79) 36%,
+    rgba(30,49,65,.37) 68%,
+    rgba(32,52,70,.12) 100%);
+}
+body[data-page="home"] .home-photo-section{padding-block:32px 34px}
+body[data-page="home"] .home-photo-section .home-heading{margin-bottom:16px}
+body[data-page="home"] .home-photo-grid{
+  display:grid;grid-template-columns:1.06fr .94fr;gap:14px;align-items:start;
+}
+body[data-page="home"] .home-photo-feature{min-width:0;margin:0}
+body[data-page="home"] .home-photo-frame{
+  position:relative;isolation:isolate;aspect-ratio:1672 / 941;
+  overflow:hidden;border-radius:9px;background:#e8eef3;
+}
+body[data-page="home"] .home-photo-frame img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  filter:saturate(.48) contrast(.98);transition:transform .3s ease;
+}
+body[data-page="home"] .home-photo-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:rgba(105,130,157,.15);mix-blend-mode:multiply;
+}
+body[data-page="home"] .home-photo-feature:hover img{transform:scale(1.012)}
+body[data-page="home"] .home-photo-feature figcaption{
+  display:flex;align-items:baseline;justify-content:space-between;
+  flex-wrap:wrap;gap:5px 16px;padding:13px 2px 0;
+}
+body[data-page="home"] .home-photo-feature figcaption strong{
+  font-size:15px;font-weight:650;letter-spacing:-.025em;color:#283847;
+}
+body[data-page="home"] .home-photo-feature figcaption span{
+  font-size:12px;line-height:1.6;color:#738293;
+}
+@media(max-width:720px){
+  body[data-page="home"] .home-hero-photo .home-hero-photo-image{object-position:68% 43%}
+  body[data-page="home"] .home-photo-section{padding-block:24px 27px}
+  body[data-page="home"] .home-photo-grid{grid-template-columns:1fr;gap:22px}
+  body[data-page="home"] .home-photo-feature figcaption{padding-top:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="home"] .home-photo-frame img{transition:none}
+  body[data-page="home"] .home-photo-feature:hover img{transform:none}
+}
