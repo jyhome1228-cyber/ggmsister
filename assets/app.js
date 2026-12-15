@@ -83,6 +83,53 @@ const archiveMeta=[
 {id:'gwangju-1103',year:2026,program:'fascia',partner:'뷰티슬림'},
 {id:'busan-ems-1123',year:2026,program:'ems',reviewPending:true}
 ];
+const archiveDetails={
+  "busan-ems-1123": {
+    "description": "테라노바 EMS 바디케어 교육 기록입니다. 부산 세미나 수강 후기에서 기기 활용과 실기, 고객 상담 및 샵 운영에 관한 경험이 확인됩니다.",
+    "topics": [
+      "기기 이론과 실전 활용",
+      "근막 테크닉",
+      "고객 상담 및 샵 운영",
+      "질의응답"
+    ],
+    "note": "교육 내용은 제공된 부산 수강 후기를 바탕으로 정리했습니다."
+  },
+  "gwangju-1103": {
+    "description": "광주 뷰티슬림과 함께 상담차트 판독법과 근막 테크닉을 다룬 세미나입니다.",
+    "topics": [
+      "상담차트 판독법",
+      "근막 테크닉"
+    ]
+  },
+  "daegu-ems-1102": {
+    "description": "대구에서 진행한 테라노바 EMS 바디케어 교육입니다. 세부 실기 구성은 추가 확인 중입니다.",
+    "topics": [
+      "테라노바 EMS 바디케어"
+    ]
+  },
+  "rici-1020": {
+    "description": "리시 컴퍼니와 함께한 기업 협업 세미나입니다. 진행 지역과 세부 교육 주제는 확인 중입니다.",
+    "topics": []
+  },
+  "lcosmetic-1007": {
+    "description": "엘코스메틱과 함께한 부산 협업 세미나입니다. 구체적인 교육 커리큘럼은 확인 후 보강합니다.",
+    "topics": []
+  },
+  "profit-0921": {
+    "description": "상담차트 판독법과 재생프로그램 실기를 주제로 진행한 2차 앵콜 세미나입니다.",
+    "topics": [
+      "상담차트 판독법",
+      "재생프로그램 실기"
+    ]
+  },
+  "profit-0824": {
+    "description": "대구 프로핏에서 상담차트 판독법과 재생프로그램 실기를 주제로 진행한 교육입니다.",
+    "topics": [
+      "상담차트 판독법",
+      "재생프로그램 실기"
+    ]
+  }
+};
 const archiveRecords=past.map(([date,city,title,note],i)=>({...archiveMeta[i],date,city,title,note,poster:null,photos:[],reviewIds:[]}));
 const page=document.body.dataset.page||'home',base=page==='home'?'./':page==='detail'?'../../':'../';
 const $=s=>document.querySelector(s);
@@ -270,11 +317,26 @@ function initArchive(){
   const next=filterUrl();if(next.href!==location.href)history.replaceState(history.state,'',next);
   if(!rows.length){const empty=el('div',null,'archive-empty');empty.append(el('h3','조건에 맞는 교육 기록이 없습니다.'),el('p','지역이나 교육 분야를 바꾸거나 검색어를 짧게 입력해 보세요.'),button('필터 초기화',reset,'cta secondary'));root.append(empty);return}
   for(const x of rows){
-   const item=link('',eventUrl(x.id),'archive-entry'),date=el('div',null,'archive-date-block'),copy=el('div',null,'archive-copy');
+   const item=el('details',null,'archive-entry archive-entry-expandable');
+   item.name='archive-inline-history';item.dataset.eventId=x.id;
+   const trigger=el('summary',null,'archive-entry-summary');
+   trigger.setAttribute('aria-label',x.title+' '+x.date+' 교육 내용 펼치기');
+   const date=el('div',null,'archive-date-block'),copy=el('div',null,'archive-copy');
    const art=el('div',null,'archive-cover archive-cover-photo');
    const img=el('img');img.src='../assets/seminar-classroom-grayscale.webp';img.alt='건강미 세미나 강의 현장 대표 사진';img.width=640;img.height=360;img.loading='lazy';img.decoding='async';art.append(img);
-   date.append(el('small',x.year?String(x.year)+' · 잠정':'연도 확인 중'),el('strong',x.date));copy.append(el('p',x.city+(x.partner?' · '+x.partner:''),'archive-city'),el('h3',x.title));if(x.note)copy.append(el('p',x.note,'note'));
-   item.setAttribute('aria-label',x.title+' '+x.date+' 상세 보기');item.dataset.eventId=x.id;item.append(art,date,copy,el('span','상세 보기','archive-button'));root.append(item);
+   date.append(el('small',x.year?String(x.year)+' · 잠정':'연도 확인 중'),el('strong',x.date));
+   copy.append(el('p',x.city+(x.partner?' · '+x.partner:''),'archive-city'),el('h3',x.title));
+   if(x.note)copy.append(el('p',x.note,'note'));
+   const action=el('span',null,'archive-button');
+   action.append(el('span','내용 보기','archive-open-label'),el('span','접기','archive-close-label'),el('span',null,'archive-expand-chevron'));
+   action.lastChild?.setAttribute('aria-hidden','true');
+   trigger.append(art,date,copy,action);
+   const info=archiveDetails[x.id];
+   const panel=el('div',null,'archive-inline-detail');
+   panel.append(el('h4','교육 내용'),el('p',info?.description||'교육 세부 내용은 확인 중입니다.'));
+   if(info?.topics?.length){const ul=el('ul');for(const topic of info.topics)ul.append(el('li',topic));panel.append(ul)}
+   if(info?.note)panel.append(el('p',info.note,'archive-inline-note'));
+   item.append(trigger,panel);root.append(item);
   }
  }
  filters.replaceChildren();
