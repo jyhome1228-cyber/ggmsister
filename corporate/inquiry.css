@@ -1,0 +1,69 @@
+/* Corporate educational partnership proposal — 2026-12-15 */
+.corporate-page{padding:clamp(36px,4.5vw,60px) 0 76px}
+.corporate-page-heading{margin-bottom:27px}
+.corporate-page-heading .eyebrow{font-size:12px;letter-spacing:.04em;margin-bottom:9px}
+.corporate-page-heading h1{font-size:clamp(25px,2.4vw,32px);font-weight:690;margin-bottom:10px}
+.corporate-page-heading>p:last-child{font-size:15px;line-height:1.72;color:#536171;margin:0}
+.corporate-intro{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 22px;margin-bottom:30px;background:#f1f5f8;border:1px solid #e6ebf1;border-radius:9px}
+.corporate-intro strong{font-size:16px;color:#2f4153;font-weight:650}
+.corporate-intro p{margin:4px 0 0;font-size:13px;color:#6a7b89}
+.corporate-intro .text-link{font-size:13px;white-space:nowrap}
+.corporate-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.65fr);gap:clamp(25px,4vw,58px);align-items:start}
+.corporate-form{min-width:0}
+.corporate-form fieldset{padding:0 0 26px;margin:0 0 26px;border:0;border-bottom:1px solid #e1e6ec;min-width:0}
+.corporate-form fieldset legend{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:680;color:#222;padding:0 0 21px}
+.corporate-step{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border:1px solid #d9e4ed;border-radius:50%;font-size:12px;color:#506780;font-weight:650}
+.corporate-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 16px}
+.corporate-field{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:13px;font-weight:600;color:#293c4c}
+.corporate-field>span:first-child{line-height:1.45}
+.corporate-field em{color:#a14e4e;font-style:normal}
+.corporate-field input,.corporate-field select,.corporate-field textarea{min-width:0;width:100%;padding:11px 13px;border:1px solid #d9e2ea;border-radius:7px;background:white;color:#202d3b;line-height:1.5;font-size:15px;font-weight:400}
+.corporate-field input,.corporate-field select{min-height:45px}
+.corporate-field textarea{resize:vertical;min-height:115px}
+.corporate-field input:focus,.corporate-field select:focus,.corporate-field textarea:focus{outline:2px solid #9eb4c6;outline-offset:1px}
+.corporate-field input::placeholder,.corporate-field textarea::placeholder{color:#9aa4ae}
+.corporate-field-wide{grid-column:1/-1}
+.corporate-inline-note,.field-help{font-size:12px;color:#647485;font-weight:400}
+.corporate-inline-note{margin:11px 0 0}
+.field-help{margin-top:-3px}
+.field-optional{font-size:12px;color:#86919c;font-weight:400}
+.corporate-subheading{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:14px;font-weight:650}
+.corporate-subheading span{font-size:12px;color:#7a8894;font-weight:400}
+.corporate-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.corporate-choice{display:flex;align-items:center;gap:10px;cursor:pointer;border:1px solid #e1e6ec;border-radius:7px;background:#fff;padding:12px 13px;font-size:14px;line-height:1.55;min-height:48px}
+.corporate-choice:hover{border-color:#b1c1d2;background:#f8fafc}
+.corporate-choice:has(input:checked){border-color:#809bb3;background:#f0f5f9}
+.corporate-choice input{accent-color:#506780;width:15px;height:15px;flex-shrink:0}
+.corporate-fields-after{margin-top:19px}
+.corporate-days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.corporate-days label{position:relative;cursor:pointer;min-width:0}
+.corporate-days input{position:absolute;opacity:0;width:1px;height:1px}
+.corporate-days span{display:grid;place-items:center;width:100%;min-height:43px;border:1px solid #dce4eb;border-radius:6px;font-size:13px;background:white;color:#526474;transition:background .15s}
+.corporate-days input:checked+span{background:#506780;border-color:#506780;color:white}
+.corporate-days input:focus-visible+span{outline:2px solid #69829d;outline-offset:3px}
+.corporate-days label:hover span{border-color:#8eabc3}
+.corporate-form-actions{margin-top:28px}
+.corporate-draft-notice{padding:15px 18px;background:#f7f9fb;border-radius:8px;border:1px solid #e3e9ef;color:#576574;font-size:13px;line-height:1.75;margin:0 0 18px}
+.corporate-draft-notice strong{color:#475c72}
+.corporate-form-buttons,.corporate-preview-actions{display:flex;flex-wrap:wrap;gap:10px}
+.corporate-secondary-button{min-height:45px;background:#fff;border:1px solid #cad6e1;color:#4b6379;border-radius:7px;padding:10px 16px;font-size:14px;font-weight:600}
+.corporate-secondary-button:hover{background:#f4f8fa}
+.corporate-error{color:#a33333;font-size:13px;margin:14px 0 0}
+.corporate-sidebar{position:sticky;top:98px}
+.corporate-sidebar-inner{background:#edf2f6;border-radius:10px;padding:25px}
+.corporate-sidebar h2{font-size:22px;line-height:1.45;margin:0 0 12px}
+.corporate-sidebar p:not(.eyebrow){font-size:14px;line-height:1.72;color:#65788b;margin:0 0 20px}
+.corporate-sidebar-line{display:flex;flex-direction:column;gap:3px;padding:13px 0;border-top:1px solid #d6e1eb}
+.corporate-sidebar-line strong{font-size:14px;font-weight:650}
+.corporate-sidebar-line span{font-size:13px;color:#627487}
+.corporate-sidebar .text-link{margin-top:18px}
+.corporate-preview-wrap{margin-top:42px;padding:28px;border:1px solid #d8e3ed;border-radius:10px;background:#f7f9fb;scroll-margin-top:110px}
+.corporate-preview-wrap h2{font-size:21px;margin:0 0 8px}
+.corporate-preview-wrap p:not(.eyebrow){font-size:13px;color:#586a7b;margin:0 0 16px}
+.corporate-preview-wrap textarea{width:100%;min-height:300px;border:1px solid #d7e1ea;border-radius:8px;padding:17px 19px;background:#fff;line-height:1.8;font-size:14px;resize:vertical;white-space:pre-wrap;color:#303d4a}
+.corporate-preview-actions{margin-top:15px}
+.corporate-copy-status{margin:11px 0 0;font-size:13px;color:#506780}
+@media(max-width:1000px){.corporate-layout{grid-template-columns:minmax(0,1fr) 245px;gap:23px}.corporate-sidebar-inner{padding:20px}.corporate-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.corporate-page{padding:32px 0 50px}.corporate-page-heading h1{font-size:25px}.corporate-page-heading>p:last-child{font-size:14px}.corporate-intro{flex-wrap:wrap;padding:17px}.corporate-layout{grid-template-columns:1fr}.corporate-fields{grid-template-columns:1fr;gap:15px}.corporate-sidebar{position:static;order:-1}.corporate-sidebar-inner{padding:18px}.corporate-sidebar h2{font-size:19px}.corporate-sidebar-line{display:none}.corporate-choice-grid{grid-template-columns:1fr 1fr;gap:8px}.corporate-choice{font-size:13px;padding:10px}.corporate-form fieldset legend{font-size:17px}.corporate-days{grid-template-columns:repeat(4,minmax(0,1fr))}.corporate-form-buttons .cta{flex:1}.corporate-preview-wrap{padding:20px}.corporate-preview-wrap textarea{min-height:260px}}
+@media(max-width:380px){.corporate-choice-grid{grid-template-columns:1fr}.corporate-intro .text-link{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.corporate-days span{transition:none}}
