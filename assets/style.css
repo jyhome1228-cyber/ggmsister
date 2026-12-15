@@ -786,3 +786,14 @@ body[data-page="home"] .home-corporate-strip>.text-link{font-size:13px;white-spa
   body[data-page="home"] .home-corporate-strip{align-items:flex-start;flex-direction:column;gap:9px;padding:20px 0 25px;margin-bottom:26px}
   body[data-page="home"] .home-corporate-strip h2{font-size:18px}
 }
+
+/* Actual seminar classroom thumbnail — desaturated with brand slate overlay */
+#archive .archive-cover-photo{position:relative;isolation:isolate;overflow:hidden;background:#ccd7e1;border-radius:10px}
+#archive .archive-cover-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%;filter:grayscale(1) contrast(.98);transition:transform .25s ease}
+#archive .archive-cover-photo::after{position:absolute;inset:0;content:"";background:rgba(105,130,157,.33);mix-blend-mode:multiply;pointer-events:none}
+#archive .archive-cards .archive-entry:hover .archive-cover-photo img{transform:scale(1.018)}
+#archive .archive-cards .archive-entry{gap:9px}
+#archive .archive-cards .archive-copy h3{font-size:16px;line-height:1.56;font-weight:650}
+#archive .archive-cards .archive-button{font-size:13px}
+#archive .archive-entry:focus-visible{outline:2px solid #69829d;outline-offset:4px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#archive .archive-cover-photo img{transition:none}#archive .archive-cards .archive-entry:hover .archive-cover-photo img{transform:none}}
