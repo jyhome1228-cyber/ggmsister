@@ -123,7 +123,7 @@ function events(root,items,kind='related'){
 }
 function initHome(){
  initHomeReviews();
- renderNextSeminar();renderSchedule($('#home-upcoming'));
+ renderNextSeminar();
  const root=$('#home-archive');root.replaceChildren();
  for(const x of archiveRecords.slice().reverse().slice(0,3)){
  const a=link('',eventUrl(x.id),'home-archive-row');
