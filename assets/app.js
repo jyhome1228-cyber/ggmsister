@@ -413,7 +413,7 @@ function initPhotoFallbacks(){
    img.src=local;
   };
   img.addEventListener('error',fallback,{once:true});
-  if(img.complete&&img.naturalWidth===0)fallback();
+  if(img.loading!=='lazy'&&img.complete&&img.naturalWidth===0)fallback();
  }
 }
 initNav();
