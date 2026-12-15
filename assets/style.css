@@ -769,3 +769,20 @@ body[data-page="home"] .home-instructor-clean{grid-template-columns:105px minmax
 body[data-page="home"] .home-instructor-photo,body[data-page="home"] .home-instructor-photo img{height:145px}
 body[data-page="home"] .home-instructor-copy h2{font-size:19px}
 }
+
+/* Business education inquiry entry: small and consistent with compact homepage */
+@media(min-width:1001px){
+  #site-nav{gap:clamp(12px,1.45vw,24px)}
+  #site-nav a{font-size:14px}
+}
+body[data-page="home"] .home-corporate-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:23px 0 31px;margin:2px 0 32px;border-top:1px solid #e2e7ec;
+}
+body[data-page="home"] .home-corporate-strip .eyebrow{font-size:11px;margin:0 0 5px;letter-spacing:-.01em}
+body[data-page="home"] .home-corporate-strip h2{font-size:19px;font-weight:650;line-height:1.5;margin:0}
+body[data-page="home"] .home-corporate-strip>.text-link{font-size:13px;white-space:nowrap}
+@media(max-width:720px){
+  body[data-page="home"] .home-corporate-strip{align-items:flex-start;flex-direction:column;gap:9px;padding:20px 0 25px;margin-bottom:26px}
+  body[data-page="home"] .home-corporate-strip h2{font-size:18px}
+}
