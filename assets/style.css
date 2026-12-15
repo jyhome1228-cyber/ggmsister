@@ -1077,3 +1077,124 @@ body[data-page="home"] .home-photo-feature figcaption span{
   body[data-page="home"] .home-photo-frame img{transition:none}
   body[data-page="home"] .home-photo-feature:hover img{transform:none}
 }
+
+
+/* Editorial main instructor feature: credibility before unnecessary description */
+body[data-page="home"] .home-instructor-feature{
+  display:grid;grid-template-columns:minmax(230px,.37fr) minmax(0,.63fr);
+  align-items:center;gap:0 clamp(28px,4.5vw,72px);
+  padding:27px 0 0;background:#fff;border-top:1px solid #e1e6ec;
+  border-bottom:1px solid #e1e6ec;border-radius:0;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-photo{
+  height:270px;min-width:0;margin:0;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-photo img{
+  height:267px;width:auto;max-width:100%;object-fit:contain;
+  object-position:center bottom;display:block;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy{
+  min-width:0;align-self:center;padding-bottom:20px;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy .eyebrow{
+  color:#69829d;letter-spacing:-.01em;font-size:12px;font-weight:620;
+  margin:0 0 8px;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy h2{
+  font-size:25px;line-height:1.42;font-weight:680;letter-spacing:-.045em;
+  margin:0 0 12px;color:#222;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy h2 span{
+  color:#6e8193;font-size:13px;font-weight:500;letter-spacing:-.015em;margin-left:8px;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy p.home-instructor-lead{
+  font-size:18px;line-height:1.55;font-weight:630;color:#35495e;
+  letter-spacing:-.035em;margin:0 0 10px;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy p.home-instructor-desc{
+  font-size:14px;line-height:1.8;color:#536273;margin:0;
+  word-break:keep-all;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-actions{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 21px;
+  margin-top:19px;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-actions .cta{
+  font-size:13px;min-height:41px;padding:8px 16px;border-radius:6px;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-actions .text-link{
+  font-size:13px;font-weight:620;color:#506780;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-proof{
+  grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;border-top:1px solid #e4e9ee;
+  margin-top:0;min-width:0;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-proof>div{
+  display:flex;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;
+  gap:5px 13px;min-width:0;padding:17px 20px;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-proof>div:first-child{padding-left:0}
+body[data-page="home"] .home-instructor-feature .home-instructor-proof>div+div{
+  border-left:1px solid #e4e9ee;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-proof strong{
+  font-size:19px;line-height:1.45;white-space:nowrap;color:#506780;
+  font-weight:690;letter-spacing:-.035em;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-proof span{
+  font-size:12px;line-height:1.5;color:#6f7e8b;word-break:keep-all;
+}
+@media(max-width:1000px){
+ body[data-page="home"] .home-instructor-feature{
+  grid-template-columns:minmax(195px,.34fr) minmax(0,.66fr);gap:0 28px;
+ }
+ body[data-page="home"] .home-instructor-feature .home-instructor-photo{height:245px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-photo img{height:245px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-proof>div{padding:15px 14px}
+}
+@media(max-width:720px){
+ body[data-page="home"] .home-instructor-feature{
+  grid-template-columns:124px minmax(0,1fr);column-gap:15px;padding:18px 0 0;
+  align-items:center;
+ }
+ body[data-page="home"] .home-instructor-feature .home-instructor-photo{height:175px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-photo img{height:175px;max-width:100%}
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy{padding-bottom:10px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy .eyebrow{
+  font-size:10px;line-height:1.5;margin-bottom:5px;
+ }
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy h2{
+  font-size:19px;line-height:1.4;margin-bottom:8px;
+ }
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy h2 span{
+  font-size:11px;margin-left:4px;
+ }
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy p.home-instructor-lead{
+  font-size:13px;line-height:1.6;margin-bottom:7px;
+ }
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy p.home-instructor-desc{
+  font-size:12px;line-height:1.6;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+ }
+ body[data-page="home"] .home-instructor-feature .home-instructor-actions{margin-top:10px;gap:6px 12px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-actions .cta{
+  min-height:33px;padding:7px 10px;font-size:11px;
+ }
+ body[data-page="home"] .home-instructor-feature .home-instructor-actions .text-link{font-size:11px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-proof{margin-top:8px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-proof>div{
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 9px;
+ }
+ body[data-page="home"] .home-instructor-feature .home-instructor-proof>div:first-child{padding-left:0}
+ body[data-page="home"] .home-instructor-feature .home-instructor-proof strong{font-size:16px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-proof span{font-size:10px}
+}
+@media(max-width:380px){
+ body[data-page="home"] .home-instructor-feature{grid-template-columns:108px minmax(0,1fr);column-gap:11px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-photo,
+ body[data-page="home"] .home-instructor-feature .home-instructor-photo img{height:161px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy h2{font-size:18px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-proof strong{font-size:15px}
+}
