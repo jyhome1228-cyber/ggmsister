@@ -797,3 +797,38 @@ body[data-page="home"] .home-corporate-strip>.text-link{font-size:13px;white-spa
 #archive .archive-cards .archive-button{font-size:13px}
 #archive .archive-entry:focus-visible{outline:2px solid #69829d;outline-offset:4px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){#archive .archive-cover-photo img{transition:none}#archive .archive-cards .archive-entry:hover .archive-cover-photo img{transform:none}}
+
+/* Seminar archive cards: click to expand education details without navigating */
+#archive .archive-entry-expandable{display:block;min-width:0;padding:0;border-bottom:1px solid #e2e6ec}
+#archive .archive-cards .archive-entry-expandable{display:block;min-width:0;padding:0}
+#archive .archive-entry-summary{cursor:pointer;list-style:none;outline-offset:4px}
+#archive .archive-entry-summary::-webkit-details-marker{display:none}
+#archive .archive-entry-summary::marker{content:""}
+#archive .archive-cards .archive-entry-summary{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:0 0 17px}
+#archive .archive-list:not(.archive-cards) .archive-entry-summary{display:grid;grid-template-columns:90px minmax(0,1fr) auto;align-items:center;gap:20px;padding:19px 0}
+#archive .archive-entry-summary:focus-visible{outline:2px solid #69829d;border-radius:6px}
+#archive .archive-cards .archive-entry-summary .archive-copy{flex:1}
+#archive .archive-entry-summary .archive-button{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;color:#506780;font-weight:650;font-size:13px;line-height:1.5;text-decoration:underline;text-underline-offset:4px;margin-top:4px}
+#archive .archive-close-label{display:none}
+#archive .archive-entry-expandable[open] .archive-open-label{display:none}
+#archive .archive-entry-expandable[open] .archive-close-label{display:inline}
+#archive .archive-expand-chevron{display:inline-block;width:7px;height:7px;border-right:1.5px solid #506780;border-bottom:1.5px solid #506780;transform:rotate(45deg);transition:transform .18s ease;margin-left:1px;margin-top:-3px}
+#archive .archive-entry-expandable[open] .archive-expand-chevron{transform:rotate(225deg);margin-top:4px}
+#archive .archive-entry-expandable[open] .archive-entry-summary{padding-bottom:16px}
+#archive .archive-entry-expandable[open] .archive-entry-summary .archive-copy h3{color:#506780}
+#archive .archive-inline-detail{border-top:1px solid #dce5ed;background:#f7f9fb;padding:18px 19px 20px;border-radius:0 0 8px 8px}
+#archive .archive-inline-detail h4{font-size:14px;font-weight:650;color:#2f4458;line-height:1.5;margin:0 0 8px}
+#archive .archive-inline-detail p{font-size:13px;line-height:1.75;color:#475565;margin:0 0 9px;word-break:keep-all}
+#archive .archive-inline-detail p:last-child{margin-bottom:0}
+#archive .archive-inline-detail ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+#archive .archive-inline-detail li{position:relative;padding-left:12px;font-size:13px;line-height:1.6;color:#506780}
+#archive .archive-inline-detail li::before{content:"";position:absolute;top:.7em;left:0;width:4px;height:4px;border-radius:50%;background:#819bb2}
+#archive .archive-inline-detail .archive-inline-note{border-top:1px solid #e1e8ee;padding-top:10px;margin-top:12px;color:#738292;font-size:12px}
+#archive .archive-list:not(.archive-cards) .archive-entry-expandable{border-bottom:1px solid var(--line)}
+#archive .archive-list:not(.archive-cards) .archive-inline-detail{padding-left:20px}
+@media(max-width:720px){
+ #archive .archive-list:not(.archive-cards) .archive-entry-summary{grid-template-columns:64px minmax(0,1fr) 30px;gap:8px 12px;padding:16px 0}
+ #archive .archive-inline-detail{padding:16px 15px}
+ #archive .archive-entry-summary .archive-button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#archive .archive-expand-chevron{transition:none}}
