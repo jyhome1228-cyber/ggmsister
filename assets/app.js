@@ -263,7 +263,7 @@ function initReviews(){
   last=trigger;
   const root=$('#review-detail');root.replaceChildren();
   const title=el('h3',x.title||'수강생 후기');title.id='review-dialog-title';
-  root.append(el('p',x.topic||'수강 후기','review-tag'),title,el('p',label(x),'note'));
+  root.append(el('p','★ 수강생이 전한 후기','review-detail-origin'),el('p',x.topic||'수강 후기','review-tag'),title,el('p',label(x),'note'));
   const content=el('div',null,'review-full-text');
   for(const paragraph of (x.body||x.excerpt).split(/\n\s*\n/).map(s=>s.replace(/\n/g,' ').trim()).filter(Boolean))content.append(el('p',paragraph,'review-paragraph'));
   root.append(content);
@@ -274,8 +274,11 @@ function initReviews(){
  setupDialog(dialog,$('#review-close'),()=>last);
  function card(x){
   const c=el('article',null,'review-card');c.dataset.reviewId=x.id;
-  const header=el('div',null,'review-card-head');header.append(el('span',x.topic||'수강 후기','review-tag'));
-  c.append(header,el('blockquote',x.excerpt,'review-card-quote'));
+  const header=el('div',null,'review-card-head');
+  const origin=el('span',null,'review-origin');origin.append(el('span','★','review-origin-icon'),' 실제 수강 후기');
+  const stars=el('span','✦ ★ ✦','review-card-stars');stars.setAttribute('aria-hidden','true');
+  header.append(origin,stars);
+  c.append(header,el('span',x.topic||'수강 후기','review-tag'),el('blockquote',x.excerpt,'review-card-quote'));
   const foot=el('div',null,'review-card-foot');
   foot.append(el('p',x.attribution||'부산 세미나 수강 후기','review-attribution'));
   if(x.body!==x.excerpt||x.excerpt.length>80){
