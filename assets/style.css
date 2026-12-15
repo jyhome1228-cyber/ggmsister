@@ -621,10 +621,9 @@ dialog::backdrop{background:#26343e99}
 #reviews .review-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 13px}
 #reviews .review-origin{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid #d7e1ec;border-radius:30px;background:#f7f9fc;padding:5px 9px;font-size:11px;font-weight:650;color:#526d87;line-height:1.35}
 #reviews .review-origin-icon{font-size:12px;line-height:1;color:#b68b4b}
-#reviews .review-card-stars{display:inline-block;flex:0 0 auto;font-size:13px;letter-spacing:1px;color:#bd9357;opacity:.9}
+#reviews .review-card-stars{display:inline-block;flex:0 0 auto;white-space:nowrap;font-family:Arial,sans-serif;font-size:14px;line-height:1;letter-spacing:1px;color:#bd8d3f}
 #reviews .review-card>.review-tag{display:inline-flex;align-self:flex-start;padding:5px 10px;background:#eef3f8;color:#506780;font-size:11px;line-height:1.35;border-radius:6px;font-weight:600}
-#reviews .review-card blockquote.review-card-quote{position:relative;flex:1;margin:18px 0 21px;padding:0 9px 0 15px;font-size:15px;line-height:1.78;font-weight:500;letter-spacing:-.02em;color:#29333c;word-break:keep-all;white-space:normal;-webkit-line-clamp:7}
-#reviews .review-card blockquote.review-card-quote::before{content:"“";font-family:Georgia,serif;font-size:32px;font-weight:bold;line-height:1;position:absolute;left:-5px;top:-8px;color:#8a9fb6;opacity:.72}
+#reviews .review-card blockquote.review-card-quote{position:relative;flex:1;margin:18px 0 21px;padding:0;font-size:15px;line-height:1.78;font-weight:500;letter-spacing:-.02em;color:#29333c;word-break:keep-all;white-space:normal;-webkit-line-clamp:7}
 #reviews .review-card-foot{margin-top:auto;border-top:1px solid #e7ecf1;min-height:75px;padding-top:14px;display:flex;align-items:flex-start;flex-direction:column;gap:6px}
 #reviews .review-card-foot .review-attribution{position:relative;margin:0;padding-left:19px;font-size:12px;color:#5c7085;font-weight:550}
 #reviews .review-card-foot .review-attribution::before{content:"✧";font-size:15px;position:absolute;left:0;top:-2px;color:#899fb6}
@@ -641,8 +640,7 @@ dialog::backdrop{background:#26343e99}
 #reviews .review-card:focus-within{border-color:#9aaec2}
 .home-review-card{border-radius:12px;background:#fff;border-color:#e2e8ee;box-shadow:0 6px 19px rgba(38,60,83,.045)}
 .home-review-card>.review-tag::before{content:"★";margin-right:7px;color:#b68b4b}
-.home-review-card blockquote{position:relative;padding-left:10px}
-.home-review-card blockquote::before{content:"“";font-family:Georgia,serif;color:#8a9fb6;position:absolute;top:-7px;left:-5px;font-size:27px}
+.home-review-card blockquote{position:relative;padding-left:0}
 @media(min-width:721px) and (max-width:1000px){#reviews .review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){
 #reviews .review-page-head{gap:13px;margin-bottom:22px}
