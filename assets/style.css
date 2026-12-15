@@ -692,3 +692,80 @@ dialog::backdrop{background:#26343e99}
 .home-review-section .home-review-controls button{min-height:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){.home-review-animate{animation:none}.home-review-section .home-review-card{transition:none}}
+
+
+/* 2026-12-15: restrained, conversion-focused home layout, image slot ready */
+body[data-page="home"] .home-hero-refresh{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(26px,4vw,54px);align-items:center;padding:42px 0 29px;min-height:320px}
+body[data-page="home"] .home-hero-refresh .hero-copy{padding:0}
+body[data-page="home"] .home-hero-refresh .hero-kicker{font-size:12px;line-height:1.5;font-weight:650;color:#69829d;margin:0 0 14px;letter-spacing:-.01em}
+body[data-page="home"] .home-hero-refresh h1{font-size:clamp(31px,3vw,41px);line-height:1.34;letter-spacing:-.047em;font-weight:680;margin:0 0 15px}
+body[data-page="home"] .home-hero-refresh h1 span{color:#526d86}
+body[data-page="home"] .home-hero-refresh .hero-description{font-size:15px;line-height:1.75;color:#566472;margin:0}
+body[data-page="home"] .home-hero-refresh .hero-actions{display:flex;align-items:center;gap:12px 20px;margin-top:22px}
+body[data-page="home"] .home-hero-refresh .hero-actions .cta{font-size:14px;min-height:44px;padding:9px 19px}
+body[data-page="home"] .hero-secondary-link{color:#506780;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+body[data-page="home"] .hero-secondary-link span{display:inline-block;margin-left:5px}
+body[data-page="home"] .home-hero-media{position:relative;min-width:0;width:100%;align-self:stretch;display:flex;align-items:center}
+body[data-page="home"] .home-hero-media .next-seminar{display:flex;flex-direction:column;justify-content:center;min-height:275px;max-height:340px;margin:0;padding:28px 32px;background:#eaf0f5;border:1px solid #dce6ed;border-radius:11px}
+body[data-page="home"] .home-hero-media .next-seminar::after{width:130px;height:240px;opacity:.065;right:10px;bottom:-75px}
+body[data-page="home"] .home-hero-media .next-seminar h2{font-size:clamp(19px,1.9vw,24px);line-height:1.4;margin:12px 0 8px}
+body[data-page="home"] .home-hero-media .next-seminar .next-description{font-size:13px;line-height:1.6;margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body[data-page="home"] .home-hero-media .next-seminar .next-date{font-size:16px;font-weight:650}
+body[data-page="home"] .home-hero-media .next-seminar .next-top{margin:0}
+body[data-page="home"] .home-hero-media .next-seminar .next-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:11px;margin-top:18px}
+body[data-page="home"] .home-hero-media .next-seminar .next-footer .cta{font-size:13px;padding:9px 15px;min-height:40px}
+body[data-page="home"] .home-section{padding-block:36px}
+body[data-page="home"] .home-heading{align-items:center;margin-bottom:17px}
+body[data-page="home"] .home-heading h2{font-size:22px;line-height:1.5;font-weight:670}
+body[data-page="home"] .home-heading>.text-link{font-size:13px}
+body[data-page="home"] .home-programs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body[data-page="home"] .home-program-card{padding:21px 22px;min-height:175px;background:#fff;border:1px solid #e0e6ec;border-radius:9px}
+body[data-page="home"] .home-program-card .program-need{font-size:12px;font-weight:650;margin:0 0 11px}
+body[data-page="home"] .home-program-card h3{font-size:18px;line-height:1.48;font-weight:650;margin:0 0 9px}
+body[data-page="home"] .home-program-card>p:not(.program-need){font-size:13px;line-height:1.6;margin:0 0 13px}
+body[data-page="home"] .home-program-card .program-link{font-size:12px;margin-top:auto}
+body[data-page="home"] .home-instructor-clean{display:grid;grid-template-columns:minmax(180px,.35fr) minmax(0,.65fr);gap:clamp(26px,4vw,62px);background:#fff;border-block:1px solid #e1e6ec;border-radius:0;padding:22px 0;align-items:center}
+body[data-page="home"] .home-instructor-photo{height:188px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+body[data-page="home"] .home-instructor-photo img{display:block;width:auto;height:188px;max-width:100%;object-fit:contain;object-position:center bottom}
+body[data-page="home"] .home-instructor-copy .eyebrow{font-size:12px;margin:0 0 6px}
+body[data-page="home"] .home-instructor-copy h2{font-size:24px;line-height:1.5;margin:0 0 10px}
+body[data-page="home"] .home-instructor-copy p:not(.eyebrow){font-size:14px;color:#536273;margin-bottom:12px;line-height:1.65}
+body[data-page="home"] .home-instructor-copy .text-link{font-size:13px}
+body[data-page="home"] #home-archive{border-top:1px solid #e1e6ec}
+body[data-page="home"] .home-archive-row{padding:13px 0;gap:14px}
+body[data-page="home"] .home-archive-date{font-size:18px}
+body[data-page="home"] .home-archive-row strong{font-size:14px}
+body[data-page="home"] .home-archive-city,body[data-page="home"] .home-archive-more{font-size:12px}
+body[data-page="home"] .home-review-section{padding-top:34px}
+body[data-page="home"] .home-review-section .home-review-heading{margin-bottom:17px}
+@media(max-width:1000px) and (min-width:721px){
+body[data-page="home"] .home-programs{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-page="home"] .home-program-card{padding:17px}
+body[data-page="home"] .home-program-card h3{font-size:16px}
+}
+@media(max-width:720px){
+body[data-page="home"] .home-hero-refresh{grid-template-columns:1fr;gap:20px;padding:27px 0 20px;min-height:0}
+body[data-page="home"] .home-hero-refresh h1{font-size:30px;line-height:1.36;margin-bottom:12px}
+body[data-page="home"] .home-hero-refresh .hero-description{font-size:14px}
+body[data-page="home"] .home-hero-refresh .hero-actions{gap:10px 18px;margin-top:18px}
+body[data-page="home"] .home-hero-media .next-seminar{min-height:190px;max-height:none;padding:21px 22px}
+body[data-page="home"] .home-hero-media .next-seminar h2{font-size:21px}
+body[data-page="home"] .home-section{padding-block:28px}
+body[data-page="home"] .home-heading h2{font-size:21px}
+body[data-page="home"] .home-programs{grid-template-columns:1fr;gap:10px}
+body[data-page="home"] .home-program-card{min-height:0;padding:18px}
+body[data-page="home"] .home-program-card h3{font-size:18px;margin-bottom:5px}
+body[data-page="home"] .home-program-card .program-link{margin-top:8px}
+body[data-page="home"] .home-instructor-clean{grid-template-columns:124px minmax(0,1fr);gap:14px;padding:23px 0}
+body[data-page="home"] .home-instructor-photo{height:156px}
+body[data-page="home"] .home-instructor-photo img{height:156px}
+body[data-page="home"] .home-instructor-copy h2{font-size:20px}
+body[data-page="home"] .home-instructor-copy p:not(.eyebrow){font-size:13px}
+body[data-page="home"] .home-archive-row{gap:8px;padding:12px 0}
+}
+@media(max-width:380px){
+body[data-page="home"] .home-hero-refresh h1{font-size:28px}
+body[data-page="home"] .home-instructor-clean{grid-template-columns:105px minmax(0,1fr);gap:11px}
+body[data-page="home"] .home-instructor-photo,body[data-page="home"] .home-instructor-photo img{height:145px}
+body[data-page="home"] .home-instructor-copy h2{font-size:19px}
+}
