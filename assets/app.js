@@ -285,71 +285,14 @@ function initPrograms(){
 const reviewRows=(Array.isArray(window.GGM_PUBLIC_REVIEWS)?window.GGM_PUBLIC_REVIEWS:[]).filter(x=>x&&x.approved===true&&x.id&&x.excerpt&&archiveRecords.some(e=>e.id===x.eventId));
 function setupDialog(dialog,close,restore){close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{const target=restore();if(target&&document.contains(target))target.focus({preventScroll:true})});dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}})}
 function initArchive(){
- const root=$('#history'),filters=$('#filters'),years=$('#archive-year'),ps=$('#archive-program'),search=$('#archive-search'),count=$('#archive-count');
- if(!root||!filters||!years||!ps||!search||!count)return;
- const params=new URLSearchParams(location.search);
- const legacyEvent=archiveRecords.find(x=>x.id===params.get('event'));
- if(legacyEvent){location.replace(eventUrl(legacyEvent.id));return}
- const cities=['전체',...new Set(archiveRecords.map(x=>x.city))];
- let city=cities.includes(params.get('city'))?params.get('city'):'전체';
- let view=params.get('view')==='list'?'list':'grid';
- for(const p of programs){const o=el('option',p.name);o.value=p.id;ps.append(o)}
- if(programs.some(p=>p.id===params.get('program')))ps.value=params.get('program');
- if([...years.options].some(x=>x.value===params.get('year')))years.value=params.get('year');
- search.value=(params.get('q')||'').slice(0,120);search.maxLength=120;
- const gridButton=$('#archive-grid'),listButton=$('#archive-list'),shareStatus=$('#archive-share-status');
- function filterUrl(){
-  const next=new URL(location.href);
-  const values={city:city==='전체'?'':city,program:ps.value,year:years.value,q:search.value.trim(),view:view==='list'?'list':''};
-  for(const [key,value] of Object.entries(values)){if(value)next.searchParams.set(key,value);else next.searchParams.delete(key)}
-  return next;
+ const root=$('#history');if(!root)return;
+ // Native <details> cards remain available even if scripts do not run.
+ // Legacy ?event= links open a card here instead of navigating away.
+ const id=new URLSearchParams(location.search).get('event');
+ if(id){
+  const item=[...root.querySelectorAll('[data-event-id]')].find(el=>el.dataset.eventId===id);
+  if(item){item.open=true;requestAnimationFrame(()=>item.scrollIntoView({block:'nearest'}))}
  }
- function syncControls(){
-  for(const b of filters.children)b.setAttribute('aria-pressed',String(b.textContent===city));
-  gridButton.setAttribute('aria-pressed',String(view==='grid'));listButton.setAttribute('aria-pressed',String(view==='list'));
- }
- function reset(){city='전체';years.value='';ps.value='';search.value='';syncControls();render()}
- function render(){
-  const q=search.value.trim().toLocaleLowerCase();
-  const rows=archiveRecords.filter(x=>(city==='전체'||x.city===city)&&(!years.value||(years.value==='unknown'?x.year===null:String(x.year)===years.value))&&(!ps.value||x.program===ps.value)&&(!q||[x.title,x.city,x.partner,x.date].join(' ').toLocaleLowerCase().includes(q))).slice().reverse();
-  root.replaceChildren();count.textContent=rows.length+'건의 교육 기록';root.classList.toggle('archive-cards',view==='grid');
-  if(shareStatus)shareStatus.replaceChildren();
-  const next=filterUrl();if(next.href!==location.href)history.replaceState(history.state,'',next);
-  if(!rows.length){const empty=el('div',null,'archive-empty');empty.append(el('h3','조건에 맞는 교육 기록이 없습니다.'),el('p','지역이나 교육 분야를 바꾸거나 검색어를 짧게 입력해 보세요.'),button('필터 초기화',reset,'cta secondary'));root.append(empty);return}
-  for(const x of rows){
-   const item=el('details',null,'archive-entry archive-entry-expandable');
-   item.name='archive-inline-history';item.dataset.eventId=x.id;
-   const trigger=el('summary',null,'archive-entry-summary');
-   const date=el('div',null,'archive-date-block'),copy=el('div',null,'archive-copy');
-   const art=el('div',null,'archive-cover archive-cover-photo');
-   const img=el('img');img.src='../assets/seminar-classroom-grayscale.webp';img.alt='건강미 세미나 강의 현장 대표 사진';img.width=640;img.height=360;img.loading='lazy';img.decoding='async';art.append(img);
-   date.append(el('small',x.year?String(x.year)+' · 잠정':'연도 확인 중'),el('strong',x.date));
-   copy.append(el('p',x.city+(x.partner?' · '+x.partner:''),'archive-city'),el('h3',x.title));
-   if(x.note)copy.append(el('p',x.note,'note'));
-   const action=el('span',null,'archive-button');
-   action.append(el('span','내용 보기','archive-open-label'),el('span','접기','archive-close-label'),el('span',null,'archive-expand-chevron'));
-   action.lastChild?.setAttribute('aria-hidden','true');
-   trigger.append(art,date,copy,action);
-   const info=archiveDetails[x.id];
-   const panel=el('div',null,'archive-inline-detail');
-   panel.append(el('h4','교육 내용'),el('p',info?.description||'교육 세부 내용은 확인 중입니다.'));
-   if(info?.topics?.length){const ul=el('ul');for(const topic of info.topics)ul.append(el('li',topic));panel.append(ul)}
-   if(info?.note)panel.append(el('p',info.note,'archive-inline-note'));
-   item.append(trigger,panel);root.append(item);
-  }
- }
- filters.replaceChildren();
- for(const c of cities){const b=button(c,()=>{city=c;syncControls();render()});b.setAttribute('aria-pressed',String(c===city));filters.append(b)}
- for(const select of [years,ps])select.addEventListener('change',render);
- search.addEventListener('input',event=>{if(!event.isComposing)render()});search.addEventListener('compositionend',render);
- for(const [control,mode] of [[gridButton,'grid'],[listButton,'list']])control.addEventListener('click',()=>{view=mode;syncControls();render()});
- $('#archive-reset')?.addEventListener('click',reset);
- $('#archive-share')?.addEventListener('click',()=>{
-  const clean=new URL(location.pathname,location.origin),current=filterUrl();
-  for(const key of ['city','program','year','q','view']){const value=current.searchParams.get(key);if(value)clean.searchParams.set(key,value)}
-  copyAddress(clean.href,shareStatus,'현재 검색 결과의 링크를 복사했습니다.');
- });
- syncControls();render();$('.archive-controls').hidden=false;$('.archive-results-head').hidden=false;
 }
 function initReviews(){
  const ev=$('#review-event'),topic=$('#review-topic'),list=$('#review-list'),count=$('#review-count'),more=$('#review-more'),dialog=$('#review-dialog'),toolbar=$('.review-toolbar'),search=$('#review-search'),context=$('#review-context');
