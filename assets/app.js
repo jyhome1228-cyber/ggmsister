@@ -403,7 +403,21 @@ function initEventSharing(){
   await copyAddress(shareUrl,status,'세미나 링크를 복사했습니다.');
  });
 }
+function initPhotoFallbacks(){
+ const imgs=document.querySelectorAll('img[data-fallback-src]');
+ for(const img of imgs){
+  const fallback=()=>{
+   const local=img.getAttribute('data-fallback-src');
+   if(!local||img.getAttribute('src')===local)return;
+   img.removeAttribute('data-fallback-src');
+   img.src=local;
+  };
+  img.addEventListener('error',fallback,{once:true});
+  if(img.complete&&img.naturalWidth===0)fallback();
+ }
+}
 initNav();
+initPhotoFallbacks();
 if(page==='home')initHome();else if(page==='seminar')initPrograms();else if(page==='archive')initArchive();else if(page==='reviews')initReviews();else if(page==='detail'){const status=$('[data-event-date]');if(status){status.textContent=scheduleState(status.dataset.eventDate.replaceAll('-','.'));if(status.dataset.eventDate<today()){const participation=$('#participation .note');if(participation)participation.textContent='안내된 날짜가 지난 일정입니다. 현재 접수 가능한 교육은 새로운 세미나 일정을 확인해 주세요.';}}initEventSharing();}
 })();
 
