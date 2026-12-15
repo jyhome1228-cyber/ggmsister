@@ -1221,3 +1221,64 @@ body[data-page="home"] .home-archive-section .home-archive-row:hover strong{colo
 @media(prefers-reduced-motion:reduce){
  body[data-page="home"] .home-photo-feature:hover img{transform:none}
 }
+
+
+/* Education gallery / educator: final two-column alignment and natural photo treatment */
+@media(min-width:721px){
+ body[data-page="home"] .home-photo-grid,
+ body[data-page="home"] .home-instructor-feature{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ body[data-page="home"] .home-photo-grid{gap:18px}
+ body[data-page="home"] .home-instructor-feature{column-gap:0}
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy{
+  padding-left:clamp(24px,3vw,42px);
+ }
+}
+body[data-page="home"] .home-photo-feature:nth-child(2) .home-photo-frame{
+ background:#e9eef2;
+}
+body[data-page="home"] .home-photo-feature:nth-child(2) .home-photo-frame img{
+ object-position:50% 48%;
+ filter:saturate(.82) brightness(1.075) contrast(1.045);
+ image-rendering:auto;
+}
+body[data-page="home"] .home-photo-feature:nth-child(2) .home-photo-frame::after{
+ background:rgba(105,130,157,.045);
+ mix-blend-mode:multiply;
+}
+body[data-page="home"] .home-photo-frame img{
+ transform:translateZ(0);will-change:auto;
+}
+body[data-page="home"] .home-photo-feature figcaption{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
+ column-gap:15px;row-gap:4px;
+ padding:11px 2px 0;
+}
+body[data-page="home"] .home-photo-feature figcaption span{
+ text-align:right;white-space:normal;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-photo{
+ align-self:stretch;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy{
+ justify-content:center;
+}
+body[data-page="home"] .home-instructor-feature .home-instructor-proof{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+}
+@media(max-width:720px){
+ body[data-page="home"] .home-photo-grid{grid-template-columns:1fr;gap:18px}
+ body[data-page="home"] .home-photo-feature figcaption{
+  grid-template-columns:1fr;gap:3px;
+ }
+ body[data-page="home"] .home-photo-feature figcaption span{text-align:left}
+ body[data-page="home"] .home-instructor-feature{
+  grid-template-columns:120px minmax(0,1fr);
+ }
+}
+@media(max-width:380px){
+ body[data-page="home"] .home-instructor-feature{
+  grid-template-columns:100px minmax(0,1fr);
+ }
+}
