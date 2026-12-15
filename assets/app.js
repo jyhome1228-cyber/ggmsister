@@ -271,9 +271,8 @@ function initArchive(){
   if(!rows.length){const empty=el('div',null,'archive-empty');empty.append(el('h3','조건에 맞는 교육 기록이 없습니다.'),el('p','지역이나 교육 분야를 바꾸거나 검색어를 짧게 입력해 보세요.'),button('필터 초기화',reset,'cta secondary'));root.append(empty);return}
   for(const x of rows){
    const item=link('',eventUrl(x.id),'archive-entry'),date=el('div',null,'archive-date-block'),copy=el('div',null,'archive-copy');
-   const program=programs.find(p=>p.id===x.program),art=el('div',null,'archive-cover'),src=x.poster||x.photos[0];
-   if(src){const img=el('img');img.src=src;img.alt=x.title+' 현장';img.loading='lazy';art.append(img)}
-   else{art.append(el('span',program?program.en:'Seminar','archive-cover-category'),el('strong',x.city==='미확인'?'건강미 세미나':x.city+' 세미나','archive-cover-city'),el('span',x.date,'archive-cover-date'));art.classList.add('archive-cover-text')}
+   const art=el('div',null,'archive-cover archive-cover-photo');
+   const img=el('img');img.src='../assets/seminar-classroom-grayscale.webp';img.alt='건강미 세미나 강의 현장 대표 사진';img.width=640;img.height=360;img.loading='lazy';img.decoding='async';art.append(img);
    date.append(el('small',x.year?String(x.year)+' · 잠정':'연도 확인 중'),el('strong',x.date));copy.append(el('p',x.city+(x.partner?' · '+x.partner:''),'archive-city'),el('h3',x.title));if(x.note)copy.append(el('p',x.note,'note'));
    item.setAttribute('aria-label',x.title+' '+x.date+' 상세 보기');item.dataset.eventId=x.id;item.append(art,date,copy,el('span','상세 보기','archive-button'));root.append(item);
   }
