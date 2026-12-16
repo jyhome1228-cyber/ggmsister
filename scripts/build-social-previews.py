@@ -33,7 +33,7 @@ font = font_factory()
 BG = "#FFFFFF"
 DARK = "#213243"
 BLUE = "#69829D"
-PALE = "#E4EBF2"
+PALE = "#EEF3F7"
 CAPTION = "#64778B"
 
 def base():
@@ -69,7 +69,7 @@ def instructor():
 def main():
     im, d = base()
     src = Image.open(ASSETS / "home-yuha-seminar.webp").convert("RGB")
-    src = ImageOps.fit(src, (520, H), method=Image.Resampling.LANCZOS, centering=(0.72, 0.5))
+    src = ImageOps.fit(src, (520, H), method=Image.Resampling.LANCZOS, centering=(0.94, 0.5))
     src = ImageEnhance.Color(src).enhance(0.14)
     im.paste(src, (680, 0))
     overlay = Image.new("RGBA", (520, H), (105,130,157,38))
