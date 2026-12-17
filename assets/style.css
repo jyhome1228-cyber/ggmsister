@@ -1967,3 +1967,9 @@ body.public-site .site-main :is(h2,h3,p,li,dd){word-break:keep-all;overflow-wrap
  body.public-site #seminar .seminar-past-item{padding:15px}
  body.public-site .corporate-page .corporate-form fieldset,body.public-site .corporate-page .corporate-sidebar-inner{padding:20px}
 }
+
+/* Match final repeated items as well as their siblings. */
+body.public-site #seminar .program-list-selectable .program-info-body .related-events .event:last-child{border:1px solid var(--site-card-line);border-radius:8px;padding:14px}
+body.public-site #seminar .seminar-faq details{border:1px solid var(--site-card-line);border-radius:var(--site-card-radius);background:#fff;padding:0 20px;margin-bottom:12px}
+body.public-site #seminar .seminar-faq details:last-child{border:1px solid var(--site-card-line)}
+body.public-site #seminar #program-title{scroll-margin-top:100px}
