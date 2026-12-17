@@ -1282,3 +1282,151 @@ body[data-page="home"] .home-instructor-feature .home-instructor-proof{
   grid-template-columns:100px minmax(0,1fr);
  }
 }
+
+/* 2026-12-17 — editorial hierarchy and responsive rhythm */
+body.public-site{--shell:1440px;--gutter:clamp(22px,4vw,56px);--radius:5px;--title:clamp(23px,2.1vw,29px);--line:#dfe5e9;--brand-dark:#475f77;color:#242b32;letter-spacing:-.03em;font-size:16px;line-height:1.75}
+body.public-site :is(h1,h2,h3,h4,p,blockquote,figcaption){word-break:keep-all;overflow-wrap:break-word}
+body.public-site :is(h1,h2,h3){letter-spacing:-.035em;text-wrap:balance}
+body.public-site p{text-wrap:pretty}
+body.public-site .cta{border-radius:4px;font-size:15px;min-height:46px}
+body.public-site .text-link{font-size:14px;text-decoration:none;border-bottom:1px solid #9caebf;line-height:1.5;padding-bottom:2px}
+body.public-site .text-link:hover{border-color:currentColor}
+body.public-site .footer-inner{padding-block:40px 28px;gap:26px}
+body.public-site .site-footer{background:#f5f7f9}
+body.public-site .footer-meta{color:#506172;font-size:13px}
+body.public-site .site-main>section[id]{padding-block:clamp(40px,5vw,72px)}
+body.public-site #instructor-title,body.public-site #seminar-title,body.public-site #archive-title,body.public-site #reviews .review-page-head h1,body.public-site #corporate-title{font-size:clamp(29px,2.7vw,38px);line-height:1.35;font-weight:680;margin:0 0 12px}
+body.public-site #reviews .review-page-head h1::after{display:none}
+body.public-site #seminar>.page-description,body.public-site #archive>.page-description,body.public-site .instructor-page-head>p,body.public-site #reviews .review-page-head p:not(.review-assurance),body.public-site .corporate-page-heading>p:last-child{font-size:16px;color:#465462;line-height:1.75;max-width:760px}
+body.public-site #archive .page-description{margin-bottom:32px}
+body.public-site .instructor-page-head,body.public-site #reviews .review-page-head,body.public-site .corporate-page-heading{margin-bottom:36px}
+body.public-site .program-detail{gap:clamp(24px,5vw,64px);padding-block:36px}
+body.public-site .program-intro p,body.public-site .program-topic-list li{font-size:15px;line-height:1.8}
+body.public-site .instructor-block .section-heading p{color:#465462;font-size:15px;line-height:1.75}
+body.public-site #archive .archive-cards{gap:30px 20px}
+body.public-site #archive .archive-cards .archive-copy h3{font-size:19px;line-height:1.5}
+body.public-site #archive .archive-cover-photo{border-radius:4px}
+body.public-site #archive .archive-cover-photo img{filter:saturate(.82)}
+body.public-site #archive .archive-cover-photo::after{background:rgba(105,130,157,.08)}
+body.public-site .review-card .review-card-quote{font-size:15px;line-height:1.8;color:#303b45}
+body.public-site .corporate-page .corporate-step{border:0;border-radius:0;background:none;width:auto;height:auto;color:#475f77;font-size:13px}
+body[data-page="home"] .home-hero-refresh.home-hero-photo{min-height:440px;border-radius:5px;margin-top:28px}
+body[data-page="home"] .home-hero-photo>.hero-copy{min-height:440px;padding:clamp(32px,4.3vw,64px);max-width:650px}
+body[data-page="home"] .home-hero-photo h1,body[data-page="home"] .home-hero-photo h1 span{font-size:clamp(32px,3.2vw,44px);line-height:1.35;font-weight:680;letter-spacing:-.045em;color:#fff}
+body[data-page="home"] .home-hero-photo .hero-kicker{font-size:14px;color:#e0e8ef;margin-bottom:16px}
+body[data-page="home"] .home-hero-photo .hero-description{font-size:16px;line-height:1.8;max-width:480px;color:#edf2f6}
+body[data-page="home"] .home-hero-photo .hero-actions .cta{font-size:15px;min-height:46px;border-radius:4px}
+body[data-page="home"] .home-hero-photo .hero-secondary-link{font-size:14px}
+body[data-page="home"] .home-next-line{margin:16px 0 0;border:0}
+body[data-page="home"] #next-seminar.next-seminar-inline{display:grid;grid-template-columns:minmax(175px,.65fr) minmax(0,1.7fr) auto;grid-template-areas:"top city footer" "date title footer" "date desc footer";align-items:center;gap:4px 30px;min-height:142px;padding:24px 28px;background:#eef3f7;border:1px solid #dce5ed;border-radius:4px}
+body[data-page="home"] #next-seminar .next-top{grid-area:top;flex-wrap:wrap}
+body[data-page="home"] #next-seminar .next-label{font-size:13px;color:#475f77}
+body[data-page="home"] #next-seminar .next-city{grid-area:city;display:block;font-size:14px;font-weight:600;color:#475f77}
+body[data-page="home"] #next-seminar .next-date{grid-area:date;font-size:16px;white-space:normal;color:#273c50}
+body[data-page="home"] #next-seminar h2{grid-area:title;font-size:22px;color:#24384a;text-wrap:wrap}
+body[data-page="home"] #next-seminar .next-description{grid-area:desc;display:block;font-size:14px;line-height:1.7;margin:0;color:#465462}
+body[data-page="home"] #next-seminar .next-footer{grid-area:footer;display:flex;flex-direction:column-reverse;align-items:stretch;gap:8px}
+body[data-page="home"] #next-seminar .next-footer .cta{background:#475f77;color:white;padding:10px 17px;border-radius:4px;min-height:44px;font-size:14px;text-decoration:none;text-align:center}
+body[data-page="home"] #next-seminar .next-footer .cta:hover{background:#30485f;color:#fff}
+body[data-page="home"] #next-seminar .next-time{display:block;text-align:center;font-size:13px;color:#475f77}
+body[data-page="home"] .home-section{padding-block:52px}
+body[data-page="home"] .home-heading{align-items:flex-end;margin-bottom:24px;gap:12px}
+body[data-page="home"] .home-heading h2{font-size:clamp(23px,2.1vw,29px);line-height:1.4;font-weight:680}
+body[data-page="home"] .home-heading .text-link{font-size:14px}
+body[data-page="home"] .home-heading .home-section-intro{font-size:15px;line-height:1.7;color:#465462;margin:7px 0 0}
+body[data-page="home"] .home-programs{gap:18px}
+body[data-page="home"] .home-program-card{border-radius:4px;border-color:#d9e2e9;border-top:3px solid #69829d;padding:28px 26px;min-height:216px}
+body[data-page="home"] .home-program-card .program-need{font-size:13px;margin-bottom:12px}
+body[data-page="home"] .home-program-card h3{font-size:20px;line-height:1.5;margin-bottom:12px}
+body[data-page="home"] .home-program-card>p:not(.program-need){font-size:15px;line-height:1.75;margin-bottom:22px;color:#465462}
+body[data-page="home"] .home-program-card .program-link{font-size:14px;text-decoration:none}
+body[data-page="home"] .home-photo-section{padding-top:12px;padding-bottom:52px}
+body[data-page="home"] .home-photo-section .home-heading{margin-bottom:24px}
+body[data-page="home"] .home-photo-grid{gap:20px}
+body[data-page="home"] .home-photo-frame{border-radius:4px}
+body[data-page="home"] .home-photo-feature figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 0 0}
+body[data-page="home"] .home-photo-feature figcaption strong{font-size:16px;color:#242b32}
+body[data-page="home"] .home-photo-feature figcaption span{color:#465462;font-size:14px;text-align:left}
+body[data-page="home"] .home-instructor-feature{padding:0;background:#f1f5f8;border:1px solid #dfe6ec;border-radius:4px;overflow:hidden}
+body[data-page="home"] .home-instructor-feature .home-instructor-photo{height:340px;background:#e8eef3;padding-top:20px}
+body[data-page="home"] .home-instructor-feature .home-instructor-photo img{height:320px}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy{padding:32px clamp(26px,4vw,56px);border:0}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy h2{font-size:27px}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy .eyebrow{font-size:13px}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy p.home-instructor-lead{font-size:20px;line-height:1.5}
+body[data-page="home"] .home-instructor-feature .home-instructor-copy p.home-instructor-desc{font-size:15px;line-height:1.75;color:#465462;display:block;overflow:visible;max-width:440px}
+body[data-page="home"] .home-instructor-feature .home-instructor-actions .cta,body[data-page="home"] .home-instructor-feature .home-instructor-outline{font-size:14px;min-height:44px;border-radius:4px}
+body[data-page="home"] .home-instructor-feature .home-instructor-proof{background:#fff}
+body[data-page="home"] .home-instructor-feature .home-instructor-fact{padding:20px 10px;min-height:100px}
+body[data-page="home"] .home-instructor-feature .fact-icon{display:none}
+body[data-page="home"] .home-instructor-feature .fact-text{align-items:center;text-align:center}
+body[data-page="home"] .home-instructor-feature .fact-text strong{font-size:24px}
+body[data-page="home"] .home-instructor-feature .fact-text span{font-size:14px;color:#465462}
+body[data-page="home"] .home-archive-section{padding-block:52px}
+body[data-page="home"] .home-archive-section .home-heading{margin-bottom:24px}
+body[data-page="home"] .home-archive-section .home-archive-row{padding:17px 4px;min-height:64px;grid-template-columns:80px 65px minmax(0,1fr) 80px}
+body[data-page="home"] .home-archive-section .home-archive-date{font-size:17px}
+body[data-page="home"] .home-archive-section .home-archive-city,body[data-page="home"] .home-archive-section .home-archive-more{font-size:14px}
+body[data-page="home"] .home-archive-section .home-archive-row strong{font-size:16px}
+body[data-page="home"] .home-review-section{padding-top:0}
+body[data-page="home"] .home-review-section .home-review-grid{gap:16px}
+body[data-page="home"] .home-review-section .home-review-card{background:#f7f9fa;border-radius:4px;padding:23px;min-height:230px}
+body[data-page="home"] .home-review-section .home-review-card blockquote{font-size:15px;line-height:1.8;color:#303942;-webkit-line-clamp:5;margin:14px 0 18px}
+body[data-page="home"] .home-review-section .home-review-card-foot>span{font-size:12px;color:#465462}
+body[data-page="home"] .home-review-animate{animation:none;opacity:1;transform:none}
+body[data-page="home"] .home-corporate-strip{background:#eaf0f5;border:0;border-radius:4px;padding:30px 34px;margin:0 0 54px;gap:24px;align-items:center}
+body[data-page="home"] .home-corporate-strip .eyebrow{font-size:13px;margin-bottom:8px}
+body[data-page="home"] .home-corporate-strip h2{font-size:24px;margin-bottom:7px}
+body[data-page="home"] .home-corporate-strip p:not(.eyebrow){font-size:15px;color:#465462;margin:0}
+body[data-page="home"] .home-corporate-strip>.cta{flex-shrink:0}
+@media(min-width:721px){body.public-site .header-inner{min-height:80px}body.public-site #site-nav a{font-size:15px}}
+@media(max-width:1000px){
+ body[data-page="home"] #next-seminar.next-seminar-inline{grid-template-columns:minmax(135px,.65fr) minmax(0,1.45fr) auto;gap:4px 16px;padding:20px}
+ body[data-page="home"] .home-program-card{padding:22px 18px}
+ body[data-page="home"] .home-program-card h3{font-size:18px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy{padding:26px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-photo{height:auto;min-height:320px}
+}
+@media(max-width:720px){
+ body.public-site{--gutter:20px}
+ body.public-site .site-main>section[id]{padding-block:36px 44px}
+ body.public-site .footer-inner{padding-block:28px 20px}
+ body.public-site .instructor-page-head,body.public-site #reviews .review-page-head,body.public-site .corporate-page-heading{margin-bottom:24px}
+ body[data-page="home"] .home-hero-refresh.home-hero-photo{min-height:360px;margin-top:16px}
+ body[data-page="home"] .home-hero-photo>.hero-copy{min-height:360px;padding:26px 22px}
+ body[data-page="home"] .home-hero-photo h1,body[data-page="home"] .home-hero-photo h1 span{font-size:30px}
+ body[data-page="home"] .home-hero-photo .hero-description{font-size:15px}
+ body[data-page="home"] .home-hero-photo .hero-kicker{font-size:12px}
+ body[data-page="home"] .home-hero-photo .hero-actions{gap:12px}
+ body[data-page="home"] #next-seminar.next-seminar-inline{grid-template-columns:1fr;grid-template-areas:"top" "city" "date" "title" "desc" "footer";gap:8px;padding:20px}
+ body[data-page="home"] #next-seminar .next-footer{flex-direction:row;align-items:center;justify-content:space-between;margin-top:8px;flex-wrap:wrap}
+ body[data-page="home"] #next-seminar .next-footer .cta{width:auto}
+ body[data-page="home"] .home-section{padding-block:36px}
+ body[data-page="home"] .home-heading{align-items:flex-start;gap:10px;margin-bottom:18px}
+ body[data-page="home"] .home-heading>.text-link{white-space:normal;text-align:right;max-width:105px;font-size:13px}
+ body[data-page="home"] .home-program-card{min-height:0;padding:22px}
+ body[data-page="home"] .home-program-card>p:not(.program-need){margin-bottom:12px}
+ body[data-page="home"] .home-program-card .program-link{margin-top:0}
+ body[data-page="home"] .home-photo-section{padding-top:0;padding-bottom:36px}
+ body[data-page="home"] .home-instructor-feature{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:0}
+ body[data-page="home"] .home-instructor-feature .home-instructor-photo{grid-column:1;grid-row:1;height:250px;min-height:0;padding-top:14px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-photo img{height:236px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy{grid-column:1;grid-row:2;padding:24px 22px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy h2{font-size:24px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy h2 span{display:inline-block}
+ body[data-page="home"] .home-instructor-feature .home-instructor-copy p.home-instructor-lead{font-size:18px}
+ body[data-page="home"] .home-instructor-feature .home-instructor-proof{grid-row:3}
+ body[data-page="home"] .home-instructor-feature .home-instructor-fact{padding:15px 6px;min-height:82px}
+ body[data-page="home"] .home-instructor-feature .fact-text strong{font-size:19px}
+ body[data-page="home"] .home-instructor-feature .fact-text span{font-size:11px}
+ body[data-page="home"] .home-archive-section .home-archive-row{grid-template-columns:50px 38px minmax(0,1fr);gap:7px;min-height:64px;padding:14px 0}
+ body[data-page="home"] .home-archive-section .home-archive-date{font-size:14px}
+ body[data-page="home"] .home-archive-section .home-archive-city{font-size:12px}
+ body[data-page="home"] .home-archive-section .home-archive-row strong{font-size:14px}
+ body[data-page="home"] .home-archive-section .home-archive-more{display:none}
+ body[data-page="home"] .home-review-section{padding-top:0}
+ body[data-page="home"] .home-review-section .home-review-card{min-height:0;padding:20px}
+ body[data-page="home"] .home-corporate-strip{align-items:flex-start;padding:24px 20px;margin-bottom:36px}
+ body[data-page="home"] .home-corporate-strip h2{font-size:21px}
+}
+@media(max-width:380px){body[data-page="home"] .home-hero-photo h1,body[data-page="home"] .home-hero-photo h1 span{font-size:27px}body[data-page="home"] .home-hero-photo>.hero-copy{padding:22px 18px}body[data-page="home"] .home-instructor-feature .home-instructor-actions .cta,body[data-page="home"] .home-instructor-feature .home-instructor-outline{font-size:13px;padding:8px 10px}}
