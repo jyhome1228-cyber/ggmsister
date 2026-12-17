@@ -2226,3 +2226,6 @@ body.public-site :is(#archive-filter-reset,#review-reset){border-radius:var(--si
  body.public-site[data-page="home"] .home-instructor-feature .home-instructor-photo{height:260px;max-width:100%}
  body.public-site[data-page="home"] .home-instructor-feature .home-instructor-copy{padding:20px 0 0}
 }
+
+/* Flat home sections use whitespace; only actual cards own a border. */
+body.public-site[data-page="home"] .home-section:not(.home-instructor-feature){border-bottom:0}
