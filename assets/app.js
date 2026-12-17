@@ -209,7 +209,7 @@ function initHomeReviews(){
   const e=archiveRecords.find(y=>y.id===x.eventId);
   const c=el('article',null,'home-review-card');
   const head=el('div',null,'home-review-card-head');
-  const stars=el('span','★★★★★','home-review-stars');stars.setAttribute('aria-hidden','true');
+  const stars=el('span','“','home-review-stars');stars.setAttribute('aria-hidden','true');
   head.append(el('span',x.topic||'수강 후기','home-review-topic'),stars);
   const foot=el('div',null,'home-review-card-foot');
   const a=link('후기 읽기',url('reviews','?event='+encodeURIComponent(x.eventId)+'&review='+encodeURIComponent(x.id)),'home-review-card-link');
@@ -337,6 +337,7 @@ function initArchive(){
  for(const id of [...new Set(cards.map(x=>x.event.program))])option(program,id,programLabels[id]||id);
  for(const value of [...new Set(cards.map(x=>x.event.year))].filter(v=>v!==null))option(year,String(value),yearLabel(value));
  function apply(){
+  syncFilters.forEach(sync=>sync());
   const q=query.value.trim().toLocaleLowerCase();let visible=0;
   for(const {card,event:e} of cards){
    const valid=(!region.value||region.value===e.city)&&(!program.value||program.value===e.program)&&(!year.value||year.value===(e.year===null?'unknown':String(e.year)))&&(!q||[e.title,e.city,e.partner,e.date,programLabels[e.program],card.textContent].filter(Boolean).join(' ').toLocaleLowerCase().includes(q));
@@ -348,6 +349,7 @@ function initArchive(){
  setFrom(program,params.get('program'));setFrom(region,params.get('region'));setFrom(year,params.get('year'));
  const eventId=params.get('event'),selected=cards.find(x=>x.event.id===eventId);
  if(selected){region.value='';program.value='';year.value='';}
+ const syncFilters=[region,program,year].map(enhanceFilterSelect);
  for(const select of [region,program,year])select.addEventListener('change',apply);
  query.addEventListener('input',e=>{if(!e.isComposing)apply()});query.addEventListener('compositionend',apply);
  const reset=()=>{region.value='';program.value='';year.value='';query.value='';apply()};
@@ -355,7 +357,7 @@ function initArchive(){
  toolbar.hidden=false;count.hidden=false;apply();
  if(selected){selected.card.open=true;requestAnimationFrame(()=>selected.card.scrollIntoView({block:'nearest'}))}
 }
-function enhanceReviewSelect(select){
+function enhanceFilterSelect(select){
  const label=select.closest('label');if(!label)return ()=>{};
  const name=label.textContent.replace(select.textContent,'').trim()||'필터';
  const wrapper=el('div',null,'review-select-wrap'),trigger=button(' ',()=>toggle(menu.hidden),'review-select-trigger');
@@ -366,7 +368,6 @@ function enhanceReviewSelect(select){
  function toggle(open){menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(open){const active=menu.querySelector('[aria-pressed="true"]');(active||menu.firstElementChild)?.focus();}}
  for(const option of select.options){const item=button(option.textContent,()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));toggle(false);trigger.focus()},'review-select-option');item.dataset.value=option.value;menu.append(item)}
  select.hidden=true;label.insertAdjacentElement('afterend',wrapper);wrapper.append(el('span',name,'review-select-label'),trigger,menu);label.hidden=true;
- trigger.addEventListener('click',()=>{});
  wrapper.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);trigger.focus();e.preventDefault()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(menu.hidden){toggle(true);return}const items=[...menu.children],idx=items.indexOf(document.activeElement);items[(idx+(e.key==='ArrowDown'?1:-1)+items.length)%items.length]?.focus()}});
  document.addEventListener('click',e=>{if(!wrapper.contains(e.target))toggle(false)});
  wrapper.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrapper.contains(e.relatedTarget))toggle(false)});
@@ -393,7 +394,7 @@ function initReviews(){
   last=trigger;
   const root=$('#review-detail');root.replaceChildren();
   const title=el('h3',x.title||'수강생 후기');title.id='review-dialog-title';
-  root.append(el('p','★ 수강생이 전한 후기','review-detail-origin'),el('p',x.topic||'수강 후기','review-tag'),title,el('p',label(x),'note'));
+  root.append(el('p','수강생이 전한 후기','review-detail-origin'),el('p',x.topic||'수강 후기','review-tag'),title,el('p',label(x),'note'));
   const content=el('div',null,'review-full-text');
   for(const paragraph of (x.body||x.excerpt).split(/\n\s*\n/).map(s=>s.replace(/\n/g,' ').trim()).filter(Boolean))content.append(el('p',paragraph,'review-paragraph'));
   root.append(content);
@@ -405,8 +406,8 @@ function initReviews(){
  function card(x){
   const c=el('article',null,'review-card');c.dataset.reviewId=x.id;
   const header=el('div',null,'review-card-head');
-  const origin=el('span',null,'review-origin');origin.append(el('span','★','review-origin-icon'),' 실제 수강 후기');
-  const stars=el('span','★★★★★','review-card-stars');stars.setAttribute('aria-hidden','true');
+  const origin=el('span',null,'review-origin');origin.append(el('span','✓','review-origin-icon'),' 실제 수강 후기');
+  const stars=el('span','“','review-card-stars');stars.setAttribute('aria-hidden','true');
   header.append(origin,stars);
   c.append(header,el('span',x.topic||'수강 후기','review-tag'),el('blockquote',x.excerpt,'review-card-quote'));
   const foot=el('div',null,'review-card-foot');
@@ -435,7 +436,7 @@ function initReviews(){
   }
   for(const x of rows.slice(0,limit))list.append(card(x));
  }
- const syncFilters=[enhanceReviewSelect(ev),enhanceReviewSelect(topic)];
+ const syncFilters=[enhanceFilterSelect(ev),enhanceFilterSelect(topic)];
  function refresh(){syncFilters.forEach(sync=>sync());limit=pageSize;showContext(archiveRecords.find(e=>e.id===ev.value));render()}
  for(const select of [ev,topic])select.addEventListener('change',refresh);
  search.maxLength=120;
