@@ -279,8 +279,32 @@ function initPrograms(){
  if(p.id==='ems')actions.append(link('수강 후기 보기',url('reviews','?event=busan-ems-1123'),'text-link'));
  detail.append(actions);card.append(intro,detail);root.append(card);
  }
- const target=location.hash.slice(1);
- if(/^program-[a-z]+$/.test(target)){const node=document.getElementById(target);if(node)requestAnimationFrame(()=>node.scrollIntoView({block:'start'}))}
+ // Present the catalogue as a selectable index and a single complete programme.
+ if(jump){
+  const cards=[...root.querySelectorAll('.program-detail')], links=[...jump.querySelectorAll('a')];
+  for(const card of cards){
+   const intro=card.querySelector('.program-intro'),detail=card.querySelector('.program-content');
+   const title=intro?.querySelector('h3');if(title){title.classList.add('program-panel-title');card.prepend(title)}
+   const related=detail?.querySelector('.program-related');if(related){related.open=true;card.append(related)}
+   const actions=detail?.querySelector('.program-actions');if(actions&&actions.childElementCount)card.append(actions);else actions?.remove();
+  }
+  root.classList.add('program-list-selectable');jump.classList.add('program-index-selectable');
+  function selectProgram(id){
+   const current=cards.find(c=>c.id===id)||cards[0];if(!current)return;
+   cards.forEach(card=>{card.hidden=card!==current});
+   links.forEach(a=>{const selected=a.hash==='#'+current.id;a.setAttribute('aria-controls',a.hash.slice(1));if(selected)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  }
+  const validHash=()=>cards.some(card=>'#'+card.id===location.hash);
+  selectProgram(validHash()?location.hash.slice(1):cards[0]?.id);
+  links.forEach(a=>a.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();const id=a.hash.slice(1);selectProgram(id);
+   if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+  }));
+  const syncHash=()=>{if(validHash())selectProgram(location.hash.slice(1));else if(!location.hash)selectProgram(cards[0]?.id)};
+  window.addEventListener('hashchange',syncHash);window.addEventListener('popstate',syncHash);
+  if(validHash())requestAnimationFrame(()=>jump.closest('.program-selector-layout')?.scrollIntoView({block:'start'}));
+ }
 }
 const reviewRows=(Array.isArray(window.GGM_PUBLIC_REVIEWS)?window.GGM_PUBLIC_REVIEWS:[]).filter(x=>x&&x.approved===true&&x.id&&x.excerpt&&archiveRecords.some(e=>e.id===x.eventId));
 function setupDialog(dialog,close,restore){close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{const target=restore();if(target&&document.contains(target))target.focus({preventScroll:true})});dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}})}
