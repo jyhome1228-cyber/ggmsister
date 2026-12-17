@@ -1859,3 +1859,17 @@ body.public-site .instructor-profile-layout .instructor-portrait{display:block;w
 body.public-site .instructor-profile-layout .instructor-bio{padding-top:0}
 @media(max-width:900px){body.public-site .instructor-profile-layout{grid-template-columns:minmax(200px,290px) minmax(0,1fr);gap:32px}}
 @media(max-width:720px){body.public-site .instructor-profile-layout{grid-template-columns:1fr;gap:24px}body.public-site .instructor-profile-layout .instructor-portrait-panel{width:min(100%,310px);margin:0 auto}}
+
+/* Instructor sections: whitespace replaces repeated horizontal rules. */
+body.public-site #instructor .instructor-block .section-heading{border:0;padding-bottom:0;margin-bottom:28px}
+body.public-site #instructor .instructor-disclosure-grid{border:0;gap:24px 40px;align-items:start}
+body.public-site #instructor .instructor-edu-item{border:0}
+body.public-site #instructor .instructor-edu-item summary{padding:12px 0;min-height:0;align-items:flex-start;gap:14px}
+body.public-site #instructor .instructor-edu-item .instructor-expand-mark,body.public-site #instructor .instructor-history-item .instructor-history-more{border:0;border-radius:0;align-self:center}
+body.public-site #instructor .instructor-edu-body{padding:8px 16px 12px 0}
+body.public-site #instructor .instructor-history-list{border:0;display:grid;gap:12px;max-width:1080px}
+body.public-site #instructor .instructor-history-item{border:0}
+body.public-site #instructor .instructor-history-item>summary{min-height:64px;padding:10px 0;gap:24px;grid-template-columns:78px minmax(0,1fr) 26px}
+body.public-site #instructor .instructor-history-heading strong{font-size:16px;font-weight:600}
+body.public-site #instructor .instructor-philosophy{border:0;padding-top:0}
+@media(max-width:720px){body.public-site #instructor .instructor-block .section-heading{margin-bottom:18px}body.public-site #instructor .instructor-disclosure-grid{gap:12px}body.public-site #instructor .instructor-edu-item summary{padding:12px 0}body.public-site #instructor .instructor-history-list{gap:8px}body.public-site #instructor .instructor-history-item>summary{grid-template-columns:58px minmax(0,1fr) 24px;gap:12px;min-height:60px}body.public-site #instructor .instructor-philosophy .instructor-pillars article{border:0}}
