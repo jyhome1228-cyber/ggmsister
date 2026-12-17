@@ -1679,3 +1679,7 @@ body.public-site .corporate-page .corporate-step{display:none}
 @media(prefers-reduced-motion:reduce){body.public-site *{scroll-behavior:auto}}
 
 @media(max-width:720px){body.public-site[data-page="home"] .home-program-card>p:not(.program-need){grid-area:auto}body.public-site[data-page="home"] .home-review-section .home-review-grid{grid-template-columns:1fr}}
+
+/* Keep the instructor visible in the actual lecture photograph. */
+body.public-site[data-page="home"] .home-hero-photo .home-hero-photo-image{object-position:100% center}
+body.public-site[data-page="home"] .home-hero-photo :is(h1,h1 span,p,a){text-shadow:none}
