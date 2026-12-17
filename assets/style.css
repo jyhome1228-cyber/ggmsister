@@ -1430,3 +1430,16 @@ body[data-page="home"] .home-corporate-strip>.cta{flex-shrink:0}
  body[data-page="home"] .home-corporate-strip h2{font-size:21px}
 }
 @media(max-width:380px){body[data-page="home"] .home-hero-photo h1,body[data-page="home"] .home-hero-photo h1 span{font-size:27px}body[data-page="home"] .home-hero-photo>.hero-copy{padding:22px 18px}body[data-page="home"] .home-instructor-feature .home-instructor-actions .cta,body[data-page="home"] .home-instructor-feature .home-instructor-outline{font-size:13px;padding:8px 10px}}
+
+/* Single-event layout and readable biography line length */
+body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child){grid-template-columns:minmax(0,1fr)}
+body.public-site #seminar .seminar-schedule .schedule-card{border-radius:4px}
+body.public-site .instructor-editorial-photo .instructor-bio p.instructor-profile-summary{max-width:560px;line-height:1.8;font-size:15px;text-wrap:pretty}
+@media(min-width:721px){
+ body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child) .schedule-card{grid-template-columns:130px minmax(0,1fr);align-items:center;padding:25px 30px}
+ body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child) .schedule-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center}
+ body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child) .schedule-copy .schedule-card-top{grid-area:1/1;margin:0}
+ body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child) .schedule-copy h3{grid-area:2/1;margin:0;font-size:22px}
+ body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child) .schedule-copy .schedule-time{grid-area:1/2;margin:0;text-align:center}
+ body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child) .schedule-copy .schedule-link{grid-area:2/2;padding:10px 16px;background:#475f77;border-radius:4px;color:#fff;text-decoration:none;text-align:center;font-size:14px}
+}
