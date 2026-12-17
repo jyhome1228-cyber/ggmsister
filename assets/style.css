@@ -1532,3 +1532,6 @@ body.public-site #seminar .program-audience p{font-size:15px}
  body.public-site #seminar .seminar-faq{margin-top:36px}
  body.public-site #seminar .seminar-faq summary{font-size:15px}
 }
+
+/* final detail button spacing */
+body.public-site .event-next-step>.text-link,body.public-site .participation-panel>.text-link{display:table;margin-top:13px}
