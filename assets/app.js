@@ -165,7 +165,7 @@ function renderNextSeminar(){
  const copy=el('div',null,'next-banner-copy');
  copy.append(el('h2',title),el('p',meta.description,'next-description'));
  const foot=el('div',null,'next-footer');foot.append(link('교육 내용·참여 안내',eventUrl(meta.id),'cta'));
- const close=button('×',()=>{if(banner)banner.hidden=true;else root.hidden=true;try{sessionStorage.setItem(key,'1')}catch(e){}},'next-dismiss');close.setAttribute('aria-label','다가오는 세미나 배너 닫기');close.title='닫기';
+ const close=button('×',()=>{if(banner)banner.hidden=true;else root.hidden=true;try{sessionStorage.setItem(key,'1')}catch(e){}const next=$('#home-program-title');if(next){next.tabIndex=-1;next.focus({preventScroll:true})}},'next-dismiss');close.setAttribute('aria-label','다가오는 세미나 배너 닫기');close.title='닫기';
  root.append(dateBlock,copy,foot,close);
 }
 
