@@ -154,13 +154,21 @@ function renderSchedule(root){
  }
 }
 function renderNextSeminar(){
- const root=$('#next-seminar'),item=upcomingEvents()[0];if(!root)return;if(!item){root.setAttribute('aria-label','세미나 안내');return}
- const [date,city,title]=item,meta=scheduleMeta[date];root.replaceChildren();
- const top=el('div',null,'next-top');top.append(el('p','가장 가까운 세미나','next-label'),el('span',scheduleState(date),'next-state'));
+ const root=$('#next-seminar'),item=upcomingEvents()[0];if(!root)return;
+ const banner=root.closest('.home-next-line');if(!item){if(banner)banner.hidden=true;return}
+ const [date,city,title]=item,meta=scheduleMeta[date],key='ggm-next-dismissed:'+date;
+ try{if(sessionStorage.getItem(key)==='1'){if(banner)banner.hidden=true;return}}catch(e){}
+ root.replaceChildren();
+ const dateBlock=el('div',null,'next-date-block');
  const time=el('time',displayDate(date),'next-date');time.dateTime=date.replaceAll('.','-');
- root.append(top,el('p',city+' 세미나','next-city'),time,el('h2',title),el('p',meta.description,'next-description'));
- const foot=el('div',null,'next-footer');foot.append(link('교육 내용과 참여 안내',eventUrl(meta.id),'cta'),el('span',meta.time,'next-time'));root.append(foot);
+ dateBlock.append(el('p','곧 열리는 세미나','next-label'),time,el('span',city+' · '+meta.time,'next-time'));
+ const copy=el('div',null,'next-banner-copy');
+ copy.append(el('h2',title),el('p',meta.description,'next-description'));
+ const foot=el('div',null,'next-footer');foot.append(link('교육 내용·참여 안내',eventUrl(meta.id),'cta'));
+ const close=button('×',()=>{if(banner)banner.hidden=true;else root.hidden=true;try{sessionStorage.setItem(key,'1')}catch(e){}},'next-dismiss');close.setAttribute('aria-label','다가오는 세미나 배너 닫기');close.title='닫기';
+ root.append(dateBlock,copy,foot,close);
 }
+
 function events(root,items,kind='related'){
  if(!root)return;root.replaceChildren();
  if(!items.length){root.append(el('p','등록된 일정이 없습니다.','empty-message'));return}
@@ -347,6 +355,23 @@ function initArchive(){
  toolbar.hidden=false;count.hidden=false;apply();
  if(selected){selected.card.open=true;requestAnimationFrame(()=>selected.card.scrollIntoView({block:'nearest'}))}
 }
+function enhanceReviewSelect(select){
+ const label=select.closest('label');if(!label)return ()=>{};
+ const name=label.textContent.replace(select.textContent,'').trim()||'필터';
+ const wrapper=el('div',null,'review-select-wrap'),trigger=button(' ',()=>toggle(menu.hidden),'review-select-trigger');
+ const menu=el('div',null,'review-select-menu');menu.hidden=true;menu.id=select.id+'-options';menu.setAttribute('role','group');menu.setAttribute('aria-label',name+' 선택');
+ trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls',menu.id);
+ const value=el('span',null,'review-select-value'),chevron=el('span',null,'review-select-chevron');chevron.setAttribute('aria-hidden','true');trigger.replaceChildren(value,chevron);
+ function sync(){value.textContent=select.selectedOptions[0]?.textContent||'';trigger.setAttribute('aria-label',name+': '+value.textContent);for(const item of menu.children){const active=item.dataset.value===select.value;item.setAttribute('aria-pressed',String(active));}}
+ function toggle(open){menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(open){const active=menu.querySelector('[aria-pressed="true"]');(active||menu.firstElementChild)?.focus();}}
+ for(const option of select.options){const item=button(option.textContent,()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));toggle(false);trigger.focus()},'review-select-option');item.dataset.value=option.value;menu.append(item)}
+ select.hidden=true;label.insertAdjacentElement('afterend',wrapper);wrapper.append(el('span',name,'review-select-label'),trigger,menu);label.hidden=true;
+ trigger.addEventListener('click',()=>{});
+ wrapper.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);trigger.focus();e.preventDefault()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(menu.hidden){toggle(true);return}const items=[...menu.children],idx=items.indexOf(document.activeElement);items[(idx+(e.key==='ArrowDown'?1:-1)+items.length)%items.length]?.focus()}});
+ document.addEventListener('click',e=>{if(!wrapper.contains(e.target))toggle(false)});
+ wrapper.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrapper.contains(e.relatedTarget))toggle(false)});
+ sync();return sync;
+}
 function initReviews(){
  const ev=$('#review-event'),topic=$('#review-topic'),list=$('#review-list'),count=$('#review-count'),more=$('#review-more'),dialog=$('#review-dialog'),toolbar=$('.review-toolbar'),search=$('#review-search'),context=$('#review-context');
  if(!ev||!topic||!list||!count||!more||!dialog||!search)return;
@@ -410,7 +435,8 @@ function initReviews(){
   }
   for(const x of rows.slice(0,limit))list.append(card(x));
  }
- function refresh(){limit=pageSize;showContext(archiveRecords.find(e=>e.id===ev.value));render()}
+ const syncFilters=[enhanceReviewSelect(ev),enhanceReviewSelect(topic)];
+ function refresh(){syncFilters.forEach(sync=>sync());limit=pageSize;showContext(archiveRecords.find(e=>e.id===ev.value));render()}
  for(const select of [ev,topic])select.addEventListener('change',refresh);
  search.maxLength=120;
  search.addEventListener('input',e=>{if(!e.isComposing)refresh()});
