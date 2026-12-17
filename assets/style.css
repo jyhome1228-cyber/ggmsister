@@ -1712,4 +1712,4 @@ body.public-site #site-nav a.nav-cta:focus-visible,
 body.public-site #site-nav a.nav-cta[aria-current="page"]{background:transparent;color:inherit;-webkit-text-fill-color:currentColor;opacity:1;border:0;border-bottom:2px solid transparent;border-radius:0;padding:25px 0 23px;min-height:0;font:inherit;font-size:15px;font-weight:550;line-height:inherit;grid-column:auto;text-align:left;margin:0}
 body.public-site #site-nav a.nav-cta:hover,body.public-site #site-nav a.nav-cta[aria-current="page"]{color:var(--brand-dark);border-bottom-color:var(--brand)}
 body.public-site #site-nav a.nav-cta[aria-current="page"]{font-weight:650}
-@media(max-width:720px){body.public-site #site-nav a.nav-cta,body.public-site #site-nav a.nav-cta:hover,body.public-site #site-nav a.nav-cta:focus-visible,body.public-site #site-nav a.nav-cta[aria-current="page"]{padding:10px 4px;min-height:44px;font-size:15px}}
+@media(max-width:900px){body.public-site #site-nav a.nav-cta,body.public-site #site-nav a.nav-cta:hover,body.public-site #site-nav a.nav-cta:focus-visible,body.public-site #site-nav a.nav-cta[aria-current="page"]{padding:10px 4px;min-height:44px;font-size:15px}}
