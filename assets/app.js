@@ -6,40 +6,40 @@ const programs=[
     "id": "consultation",
     "en": "Skin Consultation & Care",
     "name": "상담차트 판독법 & 재생프로그램",
-    "desc": "상담차트의 정보를 이해하고 피부 관리 프로그램의 구성과 실기를 함께 살펴보는 교육입니다.",
+    "desc": "상담차트에 담긴 고객 정보를 이해하고, 상담에서 피부 관리 계획으로 이어지는 과정을 배웁니다. 재생프로그램 실기를 통해 현장 적용 방법을 함께 살펴봅니다.",
     "topics": [
       "상담차트 판독과 고객 상담",
       "재생프로그램 실기",
       "현장 관리 계획과 상담의 연결"
     ],
-    "audience": "피부 상담과 관리 프로그램 구성에 관심 있는 에스테틱 종사자",
+    "audience": "피부 상담의 기초를 체계적으로 정리하고 관리 프로그램 구성 역량을 높이고 싶은 테라피스트 및 에스테틱 종사자",
     "match": "상담차트 판독법 + 재생프로그램"
   },
   {
     "id": "fascia",
     "en": "Consultation & Fascia Technique",
     "name": "상담차트 판독법 & 근막 테크닉",
-    "desc": "고객 상담과 근막 관리 실기라는 두 가지 교육 주제를 함께 다룹니다.",
+    "desc": "고객 상담 내용을 바탕으로 관리 방향을 생각하고, 근막 관리의 기본 원리와 실무 테크닉을 함께 다루는 교육입니다.",
     "topics": [
       "상담차트 판독법",
       "근막 관리 테크닉",
       "고객별 관리 방향에 대한 이해"
     ],
-    "audience": "상담 역량과 바디케어 실무를 함께 발전시키고 싶은 종사자",
+    "audience": "고객 상담과 바디케어 실무를 연결하고 근막 관리 테크닉을 학습하고 싶은 에스테틱 종사자",
     "match": "근막 테크닉"
   },
   {
     "id": "ems",
     "en": "Terranova EMS Body Care",
     "name": "테라노바 EMS 바디케어",
-    "desc": "에너지 기기 이론과 실제 사용 및 응용 경험을 연결하는 실무 중심 교육입니다.",
+    "desc": "테라노바 EMS의 기기 이론과 활용, 바디케어 실기를 연결하는 교육입니다. 고객 상담과 관리 프로그램 응용, 샵 운영 경험도 함께 다룹니다.",
     "topics": [
       "EMS 기기 이론과 활용 이해",
       "근막 및 바디케어 실기",
       "고객 안내와 관리 프로그램 응용",
       "샵 운영 경험과 질의응답"
     ],
-    "audience": "테라노바 사용자 또는 EMS 바디케어를 배우고 싶은 에스테틱 종사자",
+    "audience": "테라노바 사용자, EMS 기기 이론과 현장 활용을 배우고 싶은 에스테틱 종사자",
     "match": "테라노바 EMS"
   },
   {
@@ -286,13 +286,35 @@ const reviewRows=(Array.isArray(window.GGM_PUBLIC_REVIEWS)?window.GGM_PUBLIC_REV
 function setupDialog(dialog,close,restore){close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{const target=restore();if(target&&document.contains(target))target.focus({preventScroll:true})});dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}})}
 function initArchive(){
  const root=$('#history');if(!root)return;
- // Native <details> cards remain available even if scripts do not run.
- // Legacy ?event= links open a card here instead of navigating away.
- const id=new URLSearchParams(location.search).get('event');
- if(id){
-  const item=[...root.querySelectorAll('[data-event-id]')].find(el=>el.dataset.eventId===id);
-  if(item){item.open=true;requestAnimationFrame(()=>item.scrollIntoView({block:'nearest'}))}
+ const params=new URLSearchParams(location.search);
+ const cards=[...root.querySelectorAll('[data-event-id]')].map(card=>({card,event:archiveRecords.find(e=>e.id===card.dataset.eventId)})).filter(x=>x.event);
+ const region=$('#archive-region'),program=$('#archive-program'),year=$('#archive-year'),query=$('#archive-search'),count=$('#archive-filter-count'),empty=$('#archive-filter-empty'),toolbar=$('#archive-filter-bar');
+ if(!region||!program||!year||!query||!count||!empty||!toolbar)return;
+ const programLabels={consultation:'상담차트·재생프로그램',fascia:'근막 테크닉',ems:'EMS 바디케어',collab:'기업 협업'};
+ const cityLabel=v=>v==='미확인'?'지역 확인 중':v;
+ const yearLabel=v=>v===null?'연도 확인 중':String(v);
+ const option=(select,value,label)=>{const o=el('option',label);o.value=value;select.append(o)};
+ for(const city of [...new Set(cards.map(x=>x.event.city))])option(region,city,cityLabel(city));
+ for(const id of [...new Set(cards.map(x=>x.event.program))])option(program,id,programLabels[id]||id);
+ for(const value of [...new Set(cards.map(x=>x.event.year))])option(year,value===null?'unknown':String(value),yearLabel(value));
+ function apply(){
+  const q=query.value.trim().toLocaleLowerCase();let visible=0;
+  for(const {card,event:e} of cards){
+   const valid=(!region.value||region.value===e.city)&&(!program.value||program.value===e.program)&&(!year.value||year.value===(e.year===null?'unknown':String(e.year)))&&(!q||[e.title,e.city,e.partner,e.date,programLabels[e.program],card.textContent].filter(Boolean).join(' ').toLocaleLowerCase().includes(q));
+   card.hidden=!valid;if(!valid)card.open=false;else visible++;
+  }
+  count.textContent=visible+'건의 교육 이력';empty.hidden=visible>0;
  }
+ const setFrom=(select,value)=>{if(value&&[...select.options].some(x=>x.value===value))select.value=value};
+ setFrom(program,params.get('program'));setFrom(region,params.get('region'));setFrom(year,params.get('year'));
+ const eventId=params.get('event'),selected=cards.find(x=>x.event.id===eventId);
+ if(selected){region.value='';program.value='';year.value='';}
+ for(const select of [region,program,year])select.addEventListener('change',apply);
+ query.addEventListener('input',e=>{if(!e.isComposing)apply()});query.addEventListener('compositionend',apply);
+ const reset=()=>{region.value='';program.value='';year.value='';query.value='';apply()};
+ $('#archive-filter-reset')?.addEventListener('click',reset);$('#archive-empty-reset')?.addEventListener('click',reset);
+ toolbar.hidden=false;count.hidden=false;apply();
+ if(selected){selected.card.open=true;requestAnimationFrame(()=>selected.card.scrollIntoView({block:'nearest'}))}
 }
 function initReviews(){
  const ev=$('#review-event'),topic=$('#review-topic'),list=$('#review-list'),count=$('#review-count'),more=$('#review-more'),dialog=$('#review-dialog'),toolbar=$('.review-toolbar'),search=$('#review-search'),context=$('#review-context');
