@@ -67,10 +67,9 @@ const programs=[
     "match": "엘코스메틱|리시 컴퍼니|TALK. TOUCH. TECH."
   }
 ];
-const past=[['08.24','대구','상담차트 판독법 + 재생프로그램 실기','프로핏'],['09.21','대구','상담차트 판독법 + 재생프로그램 실기 2차 앵콜','프로핏'],['10.07','부산','엘코스메틱 세미나',''],['10.20','미확인','리시 컴퍼니 세미나',''],['11.02','대구','테라노바 EMS 바디케어 세미나',''],['11.03','광주','상담차트 판독법 + 근막 테크닉 세미나','뷰티슬림'],['11.23','부산','테라노바 EMS 바디케어 세미나','']];
-const future=[['2026.12.14','대구','문제성 피부 건강미 테크닉','예정'],['2027.01.11','부산','TALK. TOUCH. TECH.','L COSMETIC · 예정']];
+const past=[['08.24','대구','상담차트 판독법 + 재생프로그램 실기','프로핏'],['09.21','대구','상담차트 판독법 + 재생프로그램 실기 2차 앵콜','프로핏'],['10.07','부산','엘코스메틱 세미나',''],['10.20','미확인','리시 컴퍼니 세미나',''],['11.02','대구','테라노바 EMS 바디케어 세미나',''],['11.03','광주','상담차트 판독법 + 근막 테크닉 세미나','뷰티슬림'],['11.23','부산','테라노바 EMS 바디케어 세미나',''],['12.14','대구','문제성 피부 건강미 테크닉','']];
+const future=[['2027.01.11','부산','TALK. TOUCH. TECH.','L COSMETIC · 예정']];
 const scheduleMeta={
- '2026.12.14':{id:'daegu-skin-1214',time:'시간 추후 안내',description:'문제성 피부 관리에 관한 건강미의 테크닉을 살펴보는 교육입니다.'},
  '2027.01.11':{id:'busan-talk-0111',time:'11:00–17:00',description:'고객 상담, 관리 테크닉과 AI 마케팅을 다루는 협업 세미나입니다.'}
 };
 
@@ -81,9 +80,11 @@ const archiveMeta=[
 {id:'rici-1020',year:2026,program:'collab',partner:'리시 컴퍼니'},
 {id:'daegu-ems-1102',year:2026,program:'ems'},
 {id:'gwangju-1103',year:2026,program:'fascia',partner:'뷰티슬림'},
-{id:'busan-ems-1123',year:2026,program:'ems',reviewPending:true}
+{id:'busan-ems-1123',year:2026,program:'ems',reviewPending:true},
+{id:'daegu-skin-1214',year:2026,program:'skin'}
 ];
 const archiveDetails={
+  "daegu-skin-1214": {"description":"대구에서 진행한 문제성 피부 건강미 테크닉 교육입니다.","topics":["문제성 피부 건강미 테크닉"]},
   "busan-ems-1123": {
     "description": "기기 이론과 실기, 고객 상담 및 샵 운영을 다룬 부산 테라노바 EMS 교육입니다.",
     "topics": [
@@ -123,7 +124,7 @@ const archiveDetails={
     ]
   },
   "profit-0824": {
-    "description": "대구 프로핏에서 대구에서 진행한 상담차트 판독법과 재생프로그램 실기 교육입니다.",
+    "description": "대구 프로핏에서 진행한 상담차트 판독법과 재생프로그램 실기 교육입니다.",
     "topics": [
       "상담차트 판독법",
       "재생프로그램 실기"
@@ -329,7 +330,7 @@ function initArchive(){
  const cards=[...root.querySelectorAll('[data-event-id]')].map(card=>({card,event:archiveRecords.find(e=>e.id===card.dataset.eventId)})).filter(x=>x.event);
  const region=$('#archive-region'),program=$('#archive-program'),year=$('#archive-year'),query=$('#archive-search'),count=$('#archive-filter-count'),empty=$('#archive-filter-empty'),toolbar=$('#archive-filter-bar');
  if(!region||!program||!year||!query||!count||!empty||!toolbar)return;
- const programLabels={consultation:'상담차트·재생프로그램',fascia:'근막 테크닉',ems:'EMS 바디케어',collab:'기업 협업'};
+ const programLabels={consultation:'상담차트·재생프로그램',fascia:'근막 테크닉',ems:'EMS 바디케어',skin:'문제성 피부',collab:'기업 협업'};
  const cityLabel=v=>v;
  const yearLabel=v=>String(v);
  const option=(select,value,label)=>{const o=el('option',label);o.value=value;select.append(o)};
