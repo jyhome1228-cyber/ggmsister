@@ -286,12 +286,12 @@ function initPrograms(){
    const intro=card.querySelector('.program-intro'),detail=card.querySelector('.program-content');
    const title=intro?.querySelector('h3');if(title){title.classList.add('program-panel-title');card.prepend(title)}
    const desc=intro?.querySelector(':scope > p'),audience=intro?.querySelector('.program-audience'),topics=detail?.querySelector('.program-topic-list'),topicTitle=detail?.querySelector('h4'),related=detail?.querySelector('.program-related'),actions=detail?.querySelector('.program-actions'),upcoming=detail?.querySelector('.program-upcoming');
-   function section(label,content){const row=el('section',null,'program-info-section');row.append(el('h4',label));const body=el('div',null,'program-info-body');if(content)body.append(content);row.append(body);card.append(row);return row;}
-   if(desc)section('교육 소개',desc);
-   if(topics)section(topicTitle?.textContent||'주요 교육 주제',topics);
-   if(audience){const p=audience.querySelector('p');if(p)section('추천 대상',p)}
-   if(upcoming)section('다가오는 교육',upcoming);
-   if(related){const events=related.querySelector('.related-events');if(events)section(related.querySelector('summary')?.textContent||'관련 세미나',events)}
+   function section(label,content,kind){const row=el('section',null,'program-info-section program-section-'+kind);row.append(el('h4',label));const body=el('div',null,'program-info-body');if(content)body.append(content);row.append(body);card.append(row);return row;}
+   if(desc)section('교육 소개',desc,'intro');
+   if(topics)section(topicTitle?.textContent||'주요 교육 주제',topics,'topics');
+   if(audience){const p=audience.querySelector('p');if(p)section('추천 대상',p,'audience')}
+   if(upcoming)section('다가오는 교육',upcoming,'upcoming');
+   if(related){const events=related.querySelector('.related-events');if(events)section(related.querySelector('summary')?.textContent||'관련 세미나',events,'related')}
    if(actions&&actions.childElementCount)card.append(actions);
    intro?.remove();detail?.remove();
   }
