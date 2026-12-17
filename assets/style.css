@@ -1885,3 +1885,85 @@ body.public-site #instructor .instructor-history-item>summary{padding:20px 24px;
 body.public-site #instructor .instructor-history-body{padding:0 24px 24px 126px}
 body.public-site #instructor .instructor-edu-item>summary:focus-visible,body.public-site #instructor .instructor-history-item>summary:focus-visible{outline-offset:-3px}
 @media(max-width:720px){body.public-site #instructor .instructor-disclosure-grid{gap:14px}body.public-site #instructor .instructor-edu-item summary{padding:20px;min-height:0}body.public-site #instructor .instructor-edu-body{padding:0 20px 20px}body.public-site #instructor .instructor-history-list{gap:10px}body.public-site #instructor .instructor-history-item>summary{padding:16px 18px;min-height:76px}body.public-site #instructor .instructor-history-body{padding:0 18px 20px 88px}}
+
+
+/* Unified white-outline cards — shared with the review and instructor grids. */
+body.public-site{--site-card-radius:10px;--site-card-line:#dbe2e8;--site-card-gap:20px;--site-card-padding:24px;--site-card-hover:#aebdca}
+body.public-site .section-heading{border-bottom:0}
+body.public-site :is(.closing-cta,.participation-guide,.event-next-step,.event-review-panel,.home-review-summary,.review-detail-quote),
+body.public-site .event-detail .event-facts,
+body.public-site .apply-page :is(.apply-event,.apply-next,.apply-footer),
+body.public-site .event-learning-card,
+body.public-site .participation-panel,
+body.public-site[data-page="home"] :is(.home-corporate-strip,.home-program-card),
+body.public-site[data-page="home"] #next-seminar.next-seminar-inline,
+body.public-site #seminar .seminar-schedule .schedule-card,
+body.public-site #seminar .seminar-past-item,
+body.public-site #archive .archive-cards .archive-entry-expandable,
+body.public-site #instructor .instructor-philosophy .instructor-pillars article{
+  background:#fff;border:1px solid var(--site-card-line);border-radius:var(--site-card-radius);box-shadow:none;padding:var(--site-card-padding);
+}
+body.public-site :is(.closing-cta,.participation-guide,.home-corporate-strip,.apply-footer){gap:24px;align-items:center}
+body.public-site #instructor .instructor-philosophy{border:0;padding:0}
+body.public-site #instructor .instructor-philosophy .instructor-pillars{gap:var(--site-card-gap);padding:0 0 24px;align-items:stretch}
+body.public-site #instructor .instructor-philosophy .instructor-pillars article{gap:14px;min-height:190px}
+body.public-site #instructor .instructor-philosophy .instructor-pillars p{max-width:none;word-break:keep-all;overflow-wrap:break-word}
+body.public-site #instructor .instructor-philosophy .instructor-pillars article:last-child{border:1px solid var(--site-card-line)}
+body.public-site[data-page="home"] .home-programs{gap:var(--site-card-gap);border:0}
+body.public-site[data-page="home"] .home-program-card{padding:24px 28px;min-height:110px}
+body.public-site[data-page="home"] .home-program-card:hover,
+body.public-site #seminar .seminar-past-item:hover,
+body.public-site #archive .archive-cards .archive-entry-expandable:hover{background:#fff;border-color:var(--site-card-hover);transform:none;box-shadow:none}
+body.public-site[data-page="home"] .home-hero-photo-frame,
+body.public-site[data-page="home"] .home-photo-frame,
+body.public-site .seminar-page-hero-photo{border-radius:var(--site-card-radius);overflow:hidden}
+body.public-site[data-page="home"] .home-archive-row{border:1px solid var(--site-card-line);border-radius:var(--site-card-radius);padding:18px 22px;margin-bottom:10px;background:#fff}
+body.public-site #archive .archive-cards{gap:var(--site-card-gap);align-items:start}
+body.public-site #archive .archive-cards .archive-entry-expandable{overflow:hidden;padding:0}
+body.public-site #archive .archive-cards .archive-entry-summary{padding:0 0 20px}
+body.public-site #archive .archive-cards .archive-copy{padding:4px 20px 0;min-height:106px}
+body.public-site #archive .archive-cards .archive-entry-summary .archive-button{margin:0 20px}
+body.public-site #archive .archive-cards .archive-inline-detail{background:#fff;padding:20px;border:0}
+body.public-site #archive .archive-filter-bar,body.public-site #reviews .review-toolbar{border:1px solid var(--site-card-line);border-radius:var(--site-card-radius);padding:20px;background:#fff}
+body.public-site #seminar .seminar-schedule{border:0;padding:0}
+body.public-site #seminar .seminar-schedule .schedule-grid{gap:var(--site-card-gap)}
+body.public-site #seminar .program-selector-layout{border:0;column-gap:24px;grid-template-columns:minmax(180px,245px) minmax(0,1fr);align-items:start}
+body.public-site #seminar .program-jump{border:1px solid var(--site-card-line);border-radius:var(--site-card-radius);padding:12px 18px;gap:4px;align-self:start}
+body.public-site #seminar .program-jump-link,body.public-site #seminar .program-jump-link:last-child{border:0;border-radius:0;box-shadow:none;padding:14px 4px;margin:0;min-height:48px;background:transparent}
+body.public-site #seminar .program-jump-link[aria-current="true"]{box-shadow:inset 0 -2px #69829d;color:#354d64}
+body.public-site #seminar .program-list-selectable .program-detail{border:1px solid var(--site-card-line);border-radius:var(--site-card-radius);padding:30px;gap:20px;background:#fff}
+body.public-site #seminar .program-list-selectable .program-detail[hidden]{display:none}
+body.public-site #seminar .program-panel-title{border:0;padding:0;margin:0 0 4px}
+body.public-site #seminar .program-info-section{border:0;padding:0;gap:20px;align-items:start}
+body.public-site #seminar .program-list-selectable .program-related{border:0;margin:0;padding:0}
+body.public-site #seminar .program-list-selectable .related-events{gap:12px}
+body.public-site #seminar .program-list-selectable .related-events .event{border:1px solid var(--site-card-line);border-radius:8px;padding:14px;min-width:0}
+body.public-site #seminar .program-list-selectable .program-actions{margin:0}
+body.public-site #seminar .seminar-past-list{gap:12px}
+body.public-site #seminar .seminar-past-item{padding:18px 20px;min-width:0}
+body.public-site .corporate-page .corporate-form fieldset{border:1px solid var(--site-card-line);border-radius:var(--site-card-radius);padding:24px;background:#fff}
+body.public-site .corporate-page .corporate-sidebar-inner{border:1px solid var(--site-card-line);border-radius:var(--site-card-radius);padding:24px;background:#fff}
+body.public-site .corporate-page .corporate-sidebar-line{border-color:var(--site-card-line)}
+body.public-site :is(.site-main input:not([type="checkbox"]):not([type="radio"]),.site-main select,.site-main textarea){border-radius:8px}
+body.public-site .site-main .cta,body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child) .schedule-copy .schedule-link{border-radius:7px}
+body.public-site .site-main :is(h2,h3,p,li,dd){word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:1000px){
+ body.public-site #seminar .program-selector-layout{grid-template-columns:minmax(150px,190px) minmax(0,1fr);column-gap:20px}
+ body.public-site #seminar .program-list-selectable .program-detail{padding:24px}
+}
+@media(max-width:720px){
+ body.public-site{--site-card-padding:20px;--site-card-gap:14px}
+ body.public-site #instructor .instructor-philosophy .instructor-pillars{grid-template-columns:1fr}
+ body.public-site #instructor .instructor-philosophy .instructor-pillars article{min-height:0}
+ body.public-site[data-page="home"] .home-program-card{padding:20px;min-height:0}
+ body.public-site[data-page="home"] #next-seminar.next-seminar-inline{padding:20px}
+ body.public-site[data-page="home"] .home-archive-row{padding:14px}
+ body.public-site #archive .archive-cards .archive-copy{min-height:0}
+ body.public-site #seminar .program-selector-layout{display:block}
+ body.public-site #seminar .program-jump{padding:8px 14px;margin:0 0 14px;gap:16px;overflow-x:auto}
+ body.public-site #seminar .program-jump-link,body.public-site #seminar .program-jump-link:last-child{min-height:42px;padding:8px 2px;font-size:14px}
+ body.public-site #seminar .program-list-selectable .program-detail{padding:20px;gap:20px}
+ body.public-site #seminar .program-info-section{grid-template-columns:1fr;gap:8px}
+ body.public-site #seminar .seminar-past-item{padding:15px}
+ body.public-site .corporate-page .corporate-form fieldset,body.public-site .corporate-page .corporate-sidebar-inner{padding:20px}
+}
