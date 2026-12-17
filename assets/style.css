@@ -1713,3 +1713,80 @@ body.public-site #site-nav a.nav-cta[aria-current="page"]{background:transparent
 body.public-site #site-nav a.nav-cta:hover,body.public-site #site-nav a.nav-cta[aria-current="page"]{color:var(--brand-dark);border-bottom-color:var(--brand)}
 body.public-site #site-nav a.nav-cta[aria-current="page"]{font-weight:650}
 @media(max-width:900px){body.public-site #site-nav a.nav-cta,body.public-site #site-nav a.nav-cta:hover,body.public-site #site-nav a.nav-cta:focus-visible,body.public-site #site-nav a.nav-cta[aria-current="page"]{padding:10px 4px;min-height:44px;font-size:15px}}
+
+/* Seminar catalogue — editorial hero, programme index, selected programme */
+body.public-site #seminar .seminar-page-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,78px);align-items:center;margin:0 0 32px}
+body.public-site #seminar .seminar-page-hero-copy{min-width:0;max-width:560px;padding:12px 0}
+body.public-site #seminar .seminar-page-hero h1{font-size:clamp(29px,2.7vw,38px);font-weight:620;letter-spacing:-.04em;line-height:1.3;margin:0 0 24px}
+body.public-site #seminar .seminar-hero-lead{font-size:clamp(22px,2.1vw,29px);font-weight:570;line-height:1.44;letter-spacing:-.035em;margin:0 0 18px;color:#28343d}
+body.public-site #seminar .seminar-page-hero-copy>p:not(.seminar-hero-lead){font-size:16px;line-height:1.8;color:#404c56;margin:0 0 24px;max-width:470px}
+body.public-site #seminar .seminar-page-hero-photo{margin:0;aspect-ratio:16/9;overflow:hidden;background:#fff}
+body.public-site #seminar .seminar-page-hero-photo img{width:100%;height:100%;display:block;object-fit:cover}
+body.public-site #seminar>.page-quick-links{display:flex;gap:clamp(20px,4vw,48px);align-items:center;flex-wrap:wrap;border-block:1px solid var(--editorial-rule);margin:0;padding:0}
+body.public-site #seminar>.page-quick-links a,body.public-site #seminar>.page-quick-links a:first-child{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:#29343c;padding:16px 0;font-size:15px;line-height:1.5;font-weight:550;min-height:0}
+body.public-site #seminar>.page-quick-links a:hover{color:var(--brand-dark);border-bottom-color:var(--brand)}
+body.public-site #seminar .seminar-schedule{margin:44px 0 68px;padding:0 0 32px;border:0;border-bottom:1px solid var(--editorial-rule)}
+body.public-site #seminar .program-catalog{margin:0 0 72px;scroll-margin-top:104px}
+body.public-site #seminar .program-heading{display:flex;justify-content:space-between;align-items:baseline;gap:16px 36px;margin:0 0 26px}
+body.public-site #seminar .program-heading h2{font-size:clamp(24px,2.05vw,29px);font-weight:620;line-height:1.4;margin:0}
+body.public-site #seminar .program-heading p{font-size:15px;line-height:1.7;margin:0;max-width:560px;color:#48545e}
+body.public-site #seminar .program-selector-layout{display:grid;grid-template-columns:minmax(180px,245px) minmax(0,1fr);column-gap:clamp(32px,5vw,76px);border-block:1px solid var(--editorial-rule);scroll-margin-top:96px}
+body.public-site #seminar .program-jump{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:20px 0 32px;border-right:1px solid var(--editorial-rule)}
+body.public-site #seminar .program-jump-link,body.public-site #seminar .program-jump-link:last-child{display:flex;align-items:center;justify-content:flex-start;min-height:58px;text-align:left;background:none;border:0;border-radius:0;grid-column:auto;border-bottom:1px solid var(--editorial-rule);padding:13px 18px 13px 0;margin-right:24px;font-size:16px;line-height:1.5;font-weight:500;color:#404d56;word-break:keep-all}
+body.public-site #seminar .program-jump-link:last-child{border-bottom:0}
+body.public-site #seminar .program-jump-link:hover,body.public-site #seminar .program-jump-link[aria-current="true"]{background:none;color:#26394c;font-weight:650}
+body.public-site #seminar .program-jump-link[aria-current="true"]{box-shadow:inset 0 -2px #69829d}
+body.public-site #seminar .program-list{min-width:0;border:0}
+body.public-site #seminar .program-list-selectable .program-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:26px 42px;align-items:start;padding:34px 0 38px;border:0;scroll-margin-top:100px}
+body.public-site #seminar .program-list-selectable .program-detail[hidden]{display:none}
+body.public-site #seminar .program-panel-title{grid-column:1/-1;font-size:clamp(23px,2vw,30px);line-height:1.4;font-weight:620;margin:0;padding-bottom:16px;border-bottom:1px solid var(--editorial-rule);word-break:keep-all}
+body.public-site #seminar .program-list-selectable .program-intro>p{font-size:16px;line-height:1.85;max-width:100%;margin:0}
+body.public-site #seminar .program-list-selectable .program-audience{background:transparent;border:0;border-top:1px solid var(--editorial-rule);padding:18px 0 0;margin:22px 0 0}
+body.public-site #seminar .program-list-selectable .program-audience h4,body.public-site #seminar .program-list-selectable .program-content h4{font-size:16px;font-weight:600;color:#25333e;margin:0 0 10px}
+body.public-site #seminar .program-list-selectable .program-audience p{font-size:15px;line-height:1.75;margin:0;color:#44515a}
+body.public-site #seminar .program-list-selectable .program-topic-list{margin:0}
+body.public-site #seminar .program-list-selectable .program-topic-list li{font-size:15px;line-height:1.7;padding-block:4px}
+body.public-site #seminar .program-list-selectable .program-related{grid-column:1/-1;min-width:0;border-top:1px solid var(--editorial-rule);margin:0;padding:14px 0 0}
+body.public-site #seminar .program-list-selectable .program-related summary{font-size:16px;color:#26343f;font-weight:600;padding:4px 0 13px;cursor:pointer}
+body.public-site #seminar .program-list-selectable .related-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding:0}
+body.public-site #seminar .program-list-selectable .related-events .event{padding:14px 0;grid-template-columns:minmax(64px,92px) minmax(0,1fr);border-top:1px solid var(--editorial-rule);background:none}
+body.public-site #seminar .program-list-selectable .related-events .event-copy strong{font-size:15px;line-height:1.5;word-break:keep-all;font-weight:550}
+body.public-site #seminar .program-list-selectable .program-actions{grid-column:1/-1;margin:0;gap:24px}
+body.public-site #seminar .program-list-selectable .program-upcoming{background:transparent;border:0;border-bottom:1px solid var(--editorial-rule);padding:0 0 16px;margin:0 0 20px;border-radius:0}
+body.public-site #seminar .program-catalog-note{margin:16px 0 0}
+body.public-site #seminar .seminar-past-compact{margin:0 0 64px}
+body.public-site #seminar .seminar-past-item:hover{background:none}
+body.public-site #seminar .seminar-past-item-info strong{font-size:16px;font-weight:550}
+body.public-site #seminar .seminar-faq{margin-bottom:52px}
+body.public-site #seminar .seminar-faq summary{font-size:16px;font-weight:550}
+/* Shared finishing details: consistent hierarchy, no decorative fills. */
+body.public-site .site-main :is(h2,h3,h4){word-break:keep-all;text-wrap:pretty}
+body.public-site #archive .archive-cards .archive-copy{min-height:106px}
+body.public-site #archive .archive-cards .archive-copy h3{font-weight:600}
+body.public-site[data-page="home"] .home-program-card{padding-block:28px}
+body.public-site[data-page="home"] .home-program-card h3{font-weight:600}
+body.public-site[data-page="home"] .home-program-card .program-link{white-space:normal}
+body.public-site[data-page="home"] .home-photo-feature figcaption strong{font-weight:600}
+@media(max-width:1000px){body.public-site #seminar .program-selector-layout{grid-template-columns:minmax(150px,190px) minmax(0,1fr);column-gap:30px}body.public-site #seminar .program-list-selectable .program-detail{gap:22px 25px}body.public-site #seminar .program-list-selectable .related-events{grid-template-columns:1fr}}
+@media(max-width:720px){
+ body.public-site #seminar .seminar-page-hero{grid-template-columns:1fr;gap:20px;margin-bottom:24px}
+ body.public-site #seminar .seminar-page-hero-copy{padding:0}
+ body.public-site #seminar .seminar-page-hero h1{margin-bottom:16px}
+ body.public-site #seminar .seminar-page-hero-copy>p:not(.seminar-hero-lead){font-size:15px;margin-bottom:15px}
+ body.public-site #seminar>.page-quick-links{gap:0 20px}
+ body.public-site #seminar>.page-quick-links a,body.public-site #seminar>.page-quick-links a:first-child{font-size:14px;padding:11px 0}
+ body.public-site #seminar .seminar-schedule{margin:32px 0 44px;padding-bottom:24px}
+ body.public-site #seminar .program-heading{display:block;margin-bottom:20px}
+ body.public-site #seminar .program-heading p{margin-top:7px}
+ body.public-site #seminar .program-selector-layout{display:block;scroll-margin-top:78px}
+ body.public-site #seminar .program-jump{display:flex;flex-direction:row;overflow-x:auto;gap:20px;border:0;border-bottom:1px solid var(--editorial-rule);padding:0;scrollbar-width:thin}
+ body.public-site #seminar .program-jump-link,body.public-site #seminar .program-jump-link:last-child{flex-shrink:0;white-space:nowrap;min-height:48px;padding:11px 0;margin:0;font-size:14px;border:0;box-shadow:none}
+ body.public-site #seminar .program-jump-link[aria-current="true"]{box-shadow:inset 0 -2px #69829d}
+ body.public-site #seminar .program-list-selectable .program-detail{grid-template-columns:1fr;gap:22px;padding:26px 0}
+ body.public-site #seminar .program-panel-title{font-size:23px;padding-bottom:12px}
+ body.public-site #seminar .program-list-selectable .program-intro>p{font-size:15px}
+ body.public-site #seminar .program-list-selectable .program-audience{margin-top:16px}
+ body.public-site #seminar .program-list-selectable .related-events{grid-template-columns:1fr}
+ body.public-site #seminar .program-catalog,body.public-site #seminar .seminar-past-compact{margin-bottom:44px}
+ body.public-site #archive .archive-cards .archive-copy{min-height:0}
+}
