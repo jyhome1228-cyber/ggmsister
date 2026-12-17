@@ -1443,3 +1443,92 @@ body.public-site .instructor-editorial-photo .instructor-bio p.instructor-profil
  body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child) .schedule-copy .schedule-time{grid-area:1/2;margin:0;text-align:center}
  body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child) .schedule-copy .schedule-link{grid-area:2/2;padding:10px 16px;background:#475f77;border-radius:4px;color:#fff;text-decoration:none;text-align:center;font-size:14px}
 }
+
+/* Phase 2 — program content, archive discovery and unified event information */
+body.public-site .detail-breadcrumb{margin:0 0 24px;line-height:1.6;font-size:13px;color:#506172}
+body.public-site #event-detail{padding-top:42px}
+body.public-site .event-detail-hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,76px);background:#eef3f7;border:1px solid #dee6ed;border-radius:4px;padding:clamp(30px,4vw,52px)}
+body.public-site .event-detail-hero h1{font-size:clamp(28px,2.8vw,39px);line-height:1.38;max-width:720px;margin:10px 0 16px;text-wrap:balance}
+body.public-site .event-detail-hero>div>p:not(.eyebrow){font-size:16px;line-height:1.8;max-width:590px;color:#374858;margin-bottom:0}
+body.public-site .event-detail-hero .eyebrow{font-size:14px;margin-bottom:8px}
+body.public-site .event-facts{border:1px solid #dce4eb;border-radius:4px;padding:16px 22px;background:#fff}
+body.public-site .event-facts>div{grid-template-columns:72px minmax(0,1fr);gap:10px;padding:13px 0}
+body.public-site .event-facts dt{font-size:14px;color:#465f76}
+body.public-site .event-facts dd{font-size:15px;font-weight:550;line-height:1.65}
+body.public-site .event-facts .event-time{display:block;color:#465f76;font-size:14px;font-weight:400;margin-top:3px}
+body.public-site .event-actions{margin-top:24px;gap:10px;align-items:center;flex-wrap:wrap}
+body.public-site .event-detail-body{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,4vw,56px);padding-block:42px;align-items:start}
+body.public-site .event-detail-body h2,body.public-site .event-related h2,body.public-site .event-review-panel h2{font-size:clamp(22px,2vw,27px);line-height:1.45;margin-bottom:18px}
+body.public-site .event-detail-body p{line-height:1.8}
+body.public-site .event-detail-body p:not(.note):not(.eyebrow):not(.event-learning-label){font-size:15px;color:#465462}
+body.public-site .event-learning-grid{gap:12px}
+body.public-site .event-learning-card{background:#fff;border:1px solid #dae3eb;border-radius:4px;padding:20px}
+body.public-site .event-learning-card p:not(.event-learning-label){margin:8px 0 0}
+body.public-site .event-learning-card .event-learning-label{color:#506780;font-size:13px;letter-spacing:.01em;margin-bottom:8px}
+body.public-site .event-learning-card h3{font-size:19px;line-height:1.5}
+body.public-site .participation-panel,body.public-site .event-next-step,body.public-site .event-review-panel{border-radius:4px;background:#f4f7f9;padding:26px;border:1px solid #dfe6eb}
+body.public-site .participation-panel .participation-facts>div{padding-block:12px}
+body.public-site .event-section-nav{margin-top:22px}
+body.public-site .event-topic-list li{font-size:16px;line-height:1.8}
+body.public-site .event-related{padding-block:30px}
+body.public-site .apply-page .apply-hero{display:block;padding:28px 0 32px;background:none;border:0}
+body.public-site .apply-page .apply-hero h1{font-size:clamp(29px,2.7vw,38px);line-height:1.4;margin-bottom:12px}
+body.public-site .apply-page .apply-hero p{font-size:16px;max-width:680px;margin-bottom:0}
+body.public-site .apply-page .apply-event,body.public-site .apply-page .apply-next,body.public-site .apply-page .apply-footer{border-radius:4px}
+body.public-site #archive .archive-filter-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.5fr) auto;align-items:end;gap:14px;padding:20px;background:#f2f5f8;border:1px solid #e0e7ed;border-radius:4px;margin-bottom:22px}
+body.public-site #archive .archive-filter-bar label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650;color:#364b60;min-width:0}
+body.public-site #archive .archive-filter-bar :is(input,select){min-width:0;width:100%;min-height:44px;padding:9px 11px;background:#fff;border:1px solid #cdd8e2;border-radius:4px;font-size:14px}
+body.public-site #archive .archive-filter-bar button{min-height:44px;border-radius:4px;background:#fff}
+body.public-site #archive .archive-filter-count{font-size:14px;color:#465462;margin:0 0 16px;font-weight:600}
+body.public-site #archive .archive-filter-empty{padding:48px 16px;text-align:center;background:#f7f9fb}
+body.public-site #archive .archive-cards{align-items:start;gap:24px 20px}
+body.public-site #archive .archive-cards .archive-entry-expandable{border:1px solid #dce4eb;border-radius:4px;overflow:hidden;background:#fff}
+body.public-site #archive .archive-cards .archive-entry-summary{padding:0 0 18px;gap:12px}
+body.public-site #archive .archive-cards .archive-copy{padding:0 18px;min-height:94px}
+body.public-site #archive .archive-cards .archive-entry-summary .archive-button{margin:0 18px;font-size:14px}
+body.public-site #archive .archive-cover-text{aspect-ratio:16/7;border-radius:0;background:#e8eef3;padding:22px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:8px 12px;align-items:center}
+body.public-site #archive .archive-cover-text[data-category="ems"]{background:#dce7ef}
+body.public-site #archive .archive-cover-text[data-category="fascia"]{background:#e7edf1}
+body.public-site #archive .archive-cover-text[data-category="consultation"]{background:#eef2f5}
+body.public-site #archive .archive-cover-text[data-category="collab"]{background:#dfe8ed}
+body.public-site #archive .archive-cover-category{grid-column:1/-1;font-size:13px;color:#3e5871;font-weight:600}
+body.public-site #archive .archive-cover-city{font-size:clamp(21px,1.9vw,28px);color:#283b4d;line-height:1.35;min-width:0}
+body.public-site #archive .archive-cover-date{font-size:20px;white-space:nowrap;color:#475f77;font-weight:600}
+body.public-site #archive .archive-inline-detail{border-radius:0;padding:20px 18px}
+body.public-site #archive .archive-inline-detail p,body.public-site #archive .archive-inline-detail li{font-size:14px;line-height:1.75}
+body.public-site #archive .archive-inline-detail .archive-detail-link{margin-top:15px}
+body.public-site #seminar .seminar-faq{margin:48px 0 32px}
+body.public-site #seminar .seminar-faq>.section-heading{margin-bottom:20px}
+body.public-site #seminar .seminar-faq details{border-top:1px solid #dfe6ec}
+body.public-site #seminar .seminar-faq details:last-child{border-bottom:1px solid #dfe6ec}
+body.public-site #seminar .seminar-faq summary{display:flex;justify-content:space-between;gap:16px;align-items:center;cursor:pointer;font-weight:600;font-size:16px;line-height:1.6;padding:19px 4px;list-style:none}
+body.public-site #seminar .seminar-faq summary::-webkit-details-marker{display:none}
+body.public-site #seminar .seminar-faq summary::after{content:'+';color:#475f77;font-size:21px;font-weight:400;flex:none}
+body.public-site #seminar .seminar-faq details[open] summary::after{content:'−'}
+body.public-site #seminar .seminar-faq details>p{padding:0 4px 20px;margin:0;color:#465462;font-size:15px;line-height:1.8;max-width:780px}
+body.public-site #seminar .program-detail{gap:clamp(26px,4vw,60px)}
+body.public-site #seminar .program-intro>p{max-width:550px;line-height:1.8}
+body.public-site #seminar .program-audience{border:0;border-left:3px solid #69829d;background:#f2f5f8;border-radius:0;padding:16px 20px}
+body.public-site #seminar .program-audience h4{font-size:14px;color:#475f77}
+body.public-site #seminar .program-audience p{font-size:15px}
+@media(max-width:1000px){body.public-site #archive .archive-filter-bar{grid-template-columns:repeat(2,minmax(0,1fr))}body.public-site #archive .archive-filter-bar button{width:100%}}
+@media(max-width:720px){
+ body.public-site #event-detail{padding-top:26px}
+ body.public-site .detail-breadcrumb{margin-bottom:18px;font-size:12px}
+ body.public-site .event-detail-hero,body.public-site .event-detail-body{grid-template-columns:1fr;gap:22px}
+ body.public-site .event-detail-hero{padding:24px 20px}
+ body.public-site .event-detail-hero h1{font-size:27px}
+ body.public-site .event-detail-hero>div>p:not(.eyebrow){font-size:15px}
+ body.public-site .event-facts{padding:10px 16px}
+ body.public-site .event-facts>div{grid-template-columns:60px minmax(0,1fr);padding:11px 0}
+ body.public-site .event-detail-body{padding:28px 0}
+ body.public-site .participation-panel,body.public-site .event-next-step,body.public-site .event-review-panel{padding:22px 20px}
+ body.public-site #archive .archive-filter-bar{padding:14px;gap:10px}
+ body.public-site #archive .archive-filter-bar label:nth-child(4){grid-column:1/-1}
+ body.public-site #archive .archive-filter-bar button{grid-column:1/-1}
+ body.public-site #archive .archive-cover-text{aspect-ratio:16/6}
+ body.public-site #archive .archive-cover-city{font-size:24px}
+ body.public-site #archive .archive-cards .archive-copy{min-height:0}
+ body.public-site #seminar .seminar-faq{margin-top:36px}
+ body.public-site #seminar .seminar-faq summary{font-size:15px}
+}
