@@ -1704,3 +1704,12 @@ body.public-site #archive .archive-filter-empty,body.public-site #review-highlig
 body.public-site .instructor-history-tags span,body.public-site #reviews .review-card>.review-tag,body.public-site #reviews .review-origin,body.public-site #review-detail>.review-tag{background:transparent;border:0;padding:0;border-radius:0}
 body.public-site .site-footer{background:#fff;border-top:1px solid var(--editorial-rule)}
 @media(max-width:720px){body.public-site[data-page="home"] .home-hero-photo>.hero-copy{padding:24px 0}body.public-site #archive .archive-filter-bar,body.public-site #reviews .review-toolbar{padding:16px 0}body.public-site #archive .archive-inline-detail{padding:20px 0 24px}}
+
+/* Navigation is a single typographic row; schedule is not a separate CTA. */
+body.public-site #site-nav a.nav-cta,
+body.public-site #site-nav a.nav-cta:hover,
+body.public-site #site-nav a.nav-cta:focus-visible,
+body.public-site #site-nav a.nav-cta[aria-current="page"]{background:transparent;color:inherit;-webkit-text-fill-color:currentColor;opacity:1;border:0;border-bottom:2px solid transparent;border-radius:0;padding:25px 0 23px;min-height:0;font:inherit;font-size:15px;font-weight:550;line-height:inherit;grid-column:auto;text-align:left;margin:0}
+body.public-site #site-nav a.nav-cta:hover,body.public-site #site-nav a.nav-cta[aria-current="page"]{color:var(--brand-dark);border-bottom-color:var(--brand)}
+body.public-site #site-nav a.nav-cta[aria-current="page"]{font-weight:650}
+@media(max-width:720px){body.public-site #site-nav a.nav-cta,body.public-site #site-nav a.nav-cta:hover,body.public-site #site-nav a.nav-cta:focus-visible,body.public-site #site-nav a.nav-cta[aria-current="page"]{padding:10px 4px;min-height:44px;font-size:15px}}
