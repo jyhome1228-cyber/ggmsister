@@ -1683,3 +1683,24 @@ body.public-site .corporate-page .corporate-step{display:none}
 /* Keep the instructor visible in the actual lecture photograph. */
 body.public-site[data-page="home"] .home-hero-photo .home-hero-photo-image{object-position:100% center}
 body.public-site[data-page="home"] .home-hero-photo :is(h1,h1 span,p,a){text-shadow:none}
+
+/* White editorial surfaces — no tinted text panels */
+body.public-site #archive .archive-inline-detail{background:transparent;border-radius:0;padding:22px 0 27px;border-top:1px solid var(--editorial-rule)}
+body.public-site #archive .archive-inline-detail h4{margin:0 0 12px}
+body.public-site #archive .archive-inline-detail p{margin-bottom:12px}
+body.public-site #archive .archive-inline-detail .archive-detail-link{margin-top:18px}
+body.public-site #archive .archive-list:not(.archive-cards) .archive-inline-detail{padding-inline:0}
+body.public-site #archive .archive-filter-bar,body.public-site #reviews .review-toolbar{background:#fff;padding:20px 0;border:0;border-top:1px solid var(--editorial-rule);border-bottom:1px solid var(--editorial-rule);border-radius:0}
+body.public-site[data-page="home"] .home-hero-refresh.home-hero-photo,body.public-site[data-page="home"] .home-instructor-feature .home-instructor-photo,body.public-site .instructor-editorial-photo .instructor-portrait-panel{background:#fff}
+body.public-site[data-page="home"] .home-hero-photo>.hero-copy{padding-left:0}
+body.public-site[data-page="home"] .home-corporate-strip{background:#fff;color:#20282e;border-top:1px solid var(--editorial-rule);padding:32px 0}
+body.public-site[data-page="home"] .home-corporate-strip h2{color:#20282e}
+body.public-site[data-page="home"] .home-corporate-strip p:not(.eyebrow){color:#394650}
+body.public-site[data-page="home"] .home-corporate-strip .cta{background:#435a70;color:#fff;border:1px solid #435a70}
+body.public-site[data-page="home"] .home-program-card:hover,body.public-site .home-archive-row:hover{background:transparent}
+body.public-site #seminar .seminar-schedule,body.public-site #seminar .program-audience,body.public-site .event-detail-hero,body.public-site .participation-panel,body.public-site .event-next-step,body.public-site .event-review-panel,body.public-site .corporate-page .corporate-intro,body.public-site :is(.closing-cta,.participation-guide,.program-upcoming,.instructor-philosophy,.instructor-brand-panel,.review-context,.review-detail-quote,.review-empty,.archive-empty,.schedule-empty,.home-review-summary){background:#fff;border-radius:0;box-shadow:none;border:0;border-top:1px solid var(--editorial-rule);padding:24px 0}
+body.public-site #seminar .seminar-schedule::before{content:none}
+body.public-site #archive .archive-filter-empty,body.public-site #review-highlight .review-card{background:#fff}
+body.public-site .instructor-history-tags span,body.public-site #reviews .review-card>.review-tag,body.public-site #reviews .review-origin,body.public-site #review-detail>.review-tag{background:transparent;border:0;padding:0;border-radius:0}
+body.public-site .site-footer{background:#fff;border-top:1px solid var(--editorial-rule)}
+@media(max-width:720px){body.public-site[data-page="home"] .home-hero-photo>.hero-copy{padding:24px 0}body.public-site #archive .archive-filter-bar,body.public-site #reviews .review-toolbar{padding:16px 0}body.public-site #archive .archive-inline-detail{padding:20px 0 24px}}
