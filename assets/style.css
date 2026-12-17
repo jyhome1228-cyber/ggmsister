@@ -2175,3 +2175,54 @@ body.public-site :is(.event-detail-hero h1,.archive-copy h3,.archive-entry-summa
  body.public-site #seminar .program-info-body>p{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
  body.public-site #seminar .program-info-body .program-topic-list li{word-break:keep-all;overflow-wrap:break-word}
 }
+
+/* Unified card and control radius; independent programme selection buttons. */
+body.public-site{--site-card-radius:10px;--site-control-radius:10px}
+body.public-site #seminar .program-selector-layout{gap:16px}
+body.public-site #seminar .program-jump{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0;margin:0;border:0;border-radius:0;background:transparent;overflow:visible}
+body.public-site #seminar .program-jump-link,body.public-site #seminar .program-jump-link:last-child{
+ display:flex;align-items:center;justify-content:center;min-width:0;min-height:54px;margin:0;padding:12px 10px;grid-column:auto;
+ border:1px solid var(--site-card-line);border-radius:var(--site-control-radius);background:#fff;color:#35424c;
+ box-shadow:none;text-decoration:none;font-size:15px;font-weight:550;line-height:1.45;text-align:center;text-wrap:balance;white-space:normal;transition:background .16s,border-color .16s,color .16s
+}
+body.public-site #seminar .program-jump-link:hover{border-color:#69829d;background:#f7f9fa;color:#354d64;box-shadow:none}
+body.public-site #seminar .program-jump-link[aria-current="true"]{border-color:#435a70;background:#435a70;color:#fff;font-weight:650;box-shadow:none}
+body.public-site #seminar .program-jump-link:focus-visible{outline:2px solid #69829d;outline-offset:3px}
+body.public-site[data-page="home"] .home-instructor-feature{
+ display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto;grid-template-areas:"portrait bio";
+ align-items:center;gap:clamp(24px,4vw,60px);padding:32px 44px;min-height:0;height:auto;
+ background:#fff;border:1px solid var(--site-card-line);border-radius:var(--site-card-radius);overflow:hidden;box-shadow:none
+}
+body.public-site[data-page="home"] .home-instructor-feature .home-instructor-photo{grid-area:portrait;height:340px;min-height:0;width:100%;padding:0;margin:0;background:#fff;border:0;align-self:center;overflow:hidden}
+body.public-site[data-page="home"] .home-instructor-feature .home-instructor-photo img{height:100%;max-width:100%;object-fit:contain;object-position:center bottom}
+body.public-site[data-page="home"] .home-instructor-feature .home-instructor-copy{grid-area:bio;align-self:center;padding:18px 0;margin:0;border:0;min-width:0}
+body.public-site[data-page="home"] :is(.home-instructor-feature,.home-hero-photo .home-hero-photo-frame,#next-seminar.next-seminar-inline,.home-program-card,.home-photo-frame,.home-archive-row,.home-corporate-strip),
+body.public-site[data-page="home"] .home-review-section .home-review-card,
+body.public-site #seminar :is(.program-detail,.schedule-card,.seminar-past-item,.seminar-faq details),
+body.public-site #seminar .program-list-selectable .program-info-body .related-events .event,
+body.public-site #archive :is(.archive-entry-expandable,.archive-filter-bar),
+body.public-site #reviews :is(.review-card,.review-toolbar),
+body.public-site #instructor :is(.instructor-edu-item,.instructor-history-item,.instructor-pillars article,.instructor-portrait-panel),
+body.public-site .corporate-page :is(.corporate-form fieldset,.corporate-sidebar-inner,.corporate-draft-notice),
+body.public-site .apply-page :is(.apply-event,.apply-next,.apply-footer),
+body.public-site :is(.event-learning-card,.seminar-page-hero-photo,.closing-cta,.participation-guide,.event-next-step,.event-review-panel,.participation-panel,.home-review-summary,.review-detail-quote){
+ border-radius:var(--site-card-radius)
+}
+body.public-site #archive .archive-cards .archive-entry-expandable{overflow:hidden}
+body.public-site .site-main :is(.cta,.home-instructor-outline,.hero-secondary,.schedule-link,.review-select-trigger,.review-select-menu,input:not([type="checkbox"]):not([type="radio"]),select,textarea),
+body.public-site[data-page="home"] .home-hero-photo .hero-actions .cta,
+body.public-site[data-page="home"] .home-instructor-feature .home-instructor-actions .cta,
+body.public-site[data-page="home"] .home-instructor-feature .home-instructor-outline,
+body.public-site[data-page="home"] #next-seminar .next-footer .cta,
+body.public-site #seminar .seminar-schedule .schedule-grid:has(>:only-child) .schedule-copy .schedule-link,
+body.public-site :is(#archive .archive-filter-bar,#reviews .review-toolbar) :is(input,select,.review-select-trigger),
+body.public-site :is(#archive-filter-reset,#review-reset){border-radius:var(--site-control-radius)}
+@media(max-width:900px){body.public-site[data-page="home"] .home-instructor-feature{gap:28px;padding:26px 28px}body.public-site[data-page="home"] .home-instructor-feature .home-instructor-photo{height:310px}}
+@media(max-width:720px){
+ body.public-site #seminar .program-jump{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0}
+ body.public-site #seminar .program-jump-link,body.public-site #seminar .program-jump-link:last-child{grid-column:span 2;font-size:13px;min-height:48px;padding:9px 5px}
+ body.public-site #seminar .program-jump-link:nth-child(n+4){grid-column:span 3}
+ body.public-site[data-page="home"] .home-instructor-feature{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"portrait" "bio";gap:0;padding:18px 18px 24px}
+ body.public-site[data-page="home"] .home-instructor-feature .home-instructor-photo{height:260px;max-width:100%}
+ body.public-site[data-page="home"] .home-instructor-feature .home-instructor-copy{padding:20px 0 0}
+}
