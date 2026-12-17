@@ -1873,3 +1873,15 @@ body.public-site #instructor .instructor-history-item>summary{min-height:64px;pa
 body.public-site #instructor .instructor-history-heading strong{font-size:16px;font-weight:600}
 body.public-site #instructor .instructor-philosophy{border:0;padding-top:0}
 @media(max-width:720px){body.public-site #instructor .instructor-block .section-heading{margin-bottom:18px}body.public-site #instructor .instructor-disclosure-grid{gap:12px}body.public-site #instructor .instructor-edu-item summary{padding:12px 0}body.public-site #instructor .instructor-history-list{gap:8px}body.public-site #instructor .instructor-history-item>summary{grid-template-columns:58px minmax(0,1fr) 24px;gap:12px;min-height:60px}body.public-site #instructor .instructor-philosophy .instructor-pillars article{border:0}}
+
+/* Instructor cards share the same white, rounded outline as review cards. */
+body.public-site #instructor .instructor-disclosure-grid{gap:20px;align-items:start}
+body.public-site #instructor .instructor-edu-item,body.public-site #instructor .instructor-history-item{border:1px solid #dbe2e8;border-radius:10px;background:#fff;box-shadow:none;overflow:hidden}
+body.public-site #instructor .instructor-edu-item:hover,body.public-site #instructor .instructor-history-item:hover,body.public-site #instructor .instructor-edu-item[open],body.public-site #instructor .instructor-history-item[open]{border-color:#aebdca}
+body.public-site #instructor .instructor-edu-item summary{padding:24px;min-height:114px;align-items:center}
+body.public-site #instructor .instructor-edu-body{padding:0 24px 24px}
+body.public-site #instructor .instructor-history-list{max-width:none;gap:12px}
+body.public-site #instructor .instructor-history-item>summary{padding:20px 24px;min-height:84px}
+body.public-site #instructor .instructor-history-body{padding:0 24px 24px 126px}
+body.public-site #instructor .instructor-edu-item>summary:focus-visible,body.public-site #instructor .instructor-history-item>summary:focus-visible{outline-offset:-3px}
+@media(max-width:720px){body.public-site #instructor .instructor-disclosure-grid{gap:14px}body.public-site #instructor .instructor-edu-item summary{padding:20px;min-height:0}body.public-site #instructor .instructor-edu-body{padding:0 20px 20px}body.public-site #instructor .instructor-history-list{gap:10px}body.public-site #instructor .instructor-history-item>summary{padding:16px 18px;min-height:76px}body.public-site #instructor .instructor-history-body{padding:0 18px 20px 88px}}
